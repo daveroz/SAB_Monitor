@@ -36,7 +36,7 @@ open tab is clay on the cards' near-black; what floats over the map (the legend,
 never a line. Every button with words is a pill; round buttons are discs. Sage means "fine"; clay with a word means
 "needs a look" (rain now, a station raining near you); the stations' triangles are Nova's too since 3.3.1
 (`public/marks/`: the IDIGER's shape and ranges, lit at the foot, in Nova's families a little deeper so that neighbouring ranges differ at 18 px), and the base map is turned to
-greys.
+warm charcoal, a step lighter than the head and the bar.
 
 Type is Futura 100 in its four cuts, at Budgetwise's sizes: Bold for the page's title (34) and buttons, Text Medium
 for labels, section titles (13) and switches (12), Text Book for what's read (rows 16, details and notes 13), Medium,
@@ -76,7 +76,7 @@ phone's setting). Every chart starts with Nova's brief flash, at its speed. With
   local build, a build without the secret) the app shows Jost (`public/fonts/jost/`, an open face drawn after
   Futura).
 - The page: `Header.tsx` (the head), the map with its round buttons and panels (`SABMap.tsx`), the
-  legend card (`StationLegendTable.tsx`), a station's card (`StationDetailsModal.tsx`), and the tab bar (Lluvias,
+  foot panel and its legend (`FootPanel.tsx`), a station in it (`StationDetails.tsx`), and the tab bar (Lluvias,
   Temperatura, Humedad) in `App.tsx`.
 
 ## Spanish and English

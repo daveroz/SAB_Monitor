@@ -764,12 +764,10 @@ a:focus-visible,
   color: var(--ring) !important;
 }
 
-/* Esri's dark tiles, turned to greys and darkened into the room so the stations read over them. */
-.dark-tiles,
-.dark-tiles .leaflet-tile,
-img.dark-tiles,
-.leaflet-tile-pane img.dark-tiles {
-  filter: grayscale(1) brightness(0.62) contrast(1.12) !important;
+/* Esri's dark tiles, turned to warm charcoal: the land about #1f1f1d, a step over the black head and the bar. On the
+   layer alone: Leaflet puts the class there, and on its tiles as well the filter would darken them twice. */
+.dark-tiles {
+  filter: grayscale(1) brightness(0.59) contrast(1.235) sepia(0.15) !important;
 }
 .labels-tiles,
 .labels-tiles .leaflet-tile,
