@@ -38,9 +38,12 @@ interface SABMapProps {
   stations: Station[];
   allStations: Station[];
   currentSensorType: SensorTypeId;
-  selectedStation: Station | null;
-  onSelectStation: (station: Station | null) => void;
-  onOpenStationHistory: (station: Station) => void;
+  /** The station you tapped, and which tap it was: a new one brings it into view. */
+  picked: { station: Station; tap: number } | null;
+  onOpenStation: (station: Station) => void;
+  /** The panel over the foot of the map, and whether it's open: what the map shows is centred in what it leaves. */
+  footRef: React.RefObject<HTMLDivElement | null>;
+  footOpen: boolean;
   localidadesGeoJson: any;
   showRadar: boolean;
   onToggleRadar: (show: boolean) => void;
@@ -54,6 +57,9 @@ interface SABMapProps {
   radarMode?: 'animated' | 'live';
   onChangeRadarMode?: (mode: 'animated' | 'live') => void;
 }
+
+/** How far down the head reaches over the map. */
+const HEAD = 120;
 
 /**
  * Where a station's 18 px triangle sits on its coordinates: its centroid, two thirds of the way down (the triangle
@@ -174,9 +180,10 @@ export const SABMap: React.FC<SABMapProps> = ({
   stations,
   allStations,
   currentSensorType,
-  selectedStation,
-  onSelectStation,
-  onOpenStationHistory,
+  picked,
+  onOpenStation,
+  footRef,
+  footOpen,
   localidadesGeoJson,
   showRadar,
   onToggleRadar,
@@ -218,6 +225,13 @@ export const SABMap: React.FC<SABMapProps> = ({
   const [isLocating, setIsLocating] = useState(false);
   const [hasLocation, setHasLocation] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
+
+  /** The map's centre that puts a place in the middle of what shows between the head and the panel at the foot. */
+  const centreFor = useCallback((map: L.Map, lat: number, lng: number, zoom = map.getZoom()) => {
+    const foot = footRef.current?.offsetHeight ?? 0;
+    const off = (foot - HEAD) / 2;
+    return map.unproject(map.project([lat, lng], zoom).add([0, off]), zoom);
+  }, [footRef]);
 
   const onLocationChangeRef = useRef(onLocationChange);
   useEffect(() => {
@@ -359,7 +373,7 @@ export const SABMap: React.FC<SABMapProps> = ({
             // Check if user is in Bogotá or nearby metropolitan region (within 70 km)
             if (distToBogota <= 70000) {
               // Smoothly pan to location keeping current zoom level intact (no zoom in)
-              map.panTo([latitude, longitude], {
+              map.panTo(centreFor(map, latitude, longitude), {
                 duration: 1.0,
               });
 
@@ -408,7 +422,7 @@ export const SABMap: React.FC<SABMapProps> = ({
         maximumAge: 20000,
       }
     );
-  }, [setLocatingState, onLocationChange]);
+  }, [setLocatingState, onLocationChange, centreFor]);
 
   // Initialize Map
   useEffect(() => {
@@ -457,6 +471,7 @@ export const SABMap: React.FC<SABMapProps> = ({
     const markersGroup = L.layerGroup().addTo(map);
     markersGroupRef.current = markersGroup;
 
+    map.setView(centreFor(map, initialLat, initialLng, initialZoom), initialZoom, { animate: false });
     mapInstanceRef.current = map;
 
     // Automatically activate GPS detection by default (without zooming in)
@@ -738,11 +753,8 @@ export const SABMap: React.FC<SABMapProps> = ({
           iconSize: [18, 18],
           iconAnchor: TRIANGLE_ANCHOR,
           popupAnchor: [0, -TRIANGLE_ANCHOR[1]],
-          // Only the hover's scale is animated: Leaflet places a marker with its transform, and a transition on that
-          // made the triangles trail the map while it moved and zoomed.
-          className: isRaining
-            ? 'transition-[scale] hover:scale-125 drop-shadow-sm animate-blink'
-            : 'transition-[scale] hover:scale-125 drop-shadow-sm',
+          // No scale and no transition on it: Leaflet places the image with its transform, so either one moves it.
+          className: isRaining ? 'drop-shadow-sm animate-blink' : 'drop-shadow-sm',
         });
       }
 
@@ -769,39 +781,50 @@ export const SABMap: React.FC<SABMapProps> = ({
         { direction: 'top', offset: [0, -TRIANGLE_ANCHOR[1]], opacity: 0.95 }
       );
 
-      // Click on station directly opens the station summary modal (no duplicate popup balloon)
+      // A tap opens the station in the panel at the foot (no balloon over it)
       marker.on('click', () => {
         try {
           marker.closeTooltip();
         } catch {}
-        onSelectStation(station);
-        onOpenStationHistory(station);
+        onOpenStation(station);
       });
 
       marker.addTo(markersGroup);
       markerByStationIdRef.current.set(station.IDSENSOR, marker);
     });
-  }, [stations, currentSensorType, onSelectStation, onOpenStationHistory]);
+  }, [stations, currentSensorType, onOpenStation]);
 
-  // Focus station when selectedStation changes (preserving current zoom, no unwanted zoom in)
+  // The tapped station's triangle is larger, with an ecru edge, over the rest
+  const pickedId = picked?.station.IDSENSOR;
   useEffect(() => {
-    if (!selectedStation || !mapInstanceRef.current) return;
-    const marker = markerByStationIdRef.current.get(selectedStation.IDSENSOR);
-    if (marker && selectedStation.LATITUD != null && selectedStation.LONGITUD != null) {
-      const currentZoom = mapInstanceRef.current.getZoom();
-      mapInstanceRef.current.setView([selectedStation.LATITUD, selectedStation.LONGITUD], currentZoom, {
-        animate: true,
-      });
-      if (!marker.isPopupOpen()) {
-        marker.openPopup();
-      }
+    markerByStationIdRef.current.forEach((marker, id) => {
+      marker.getElement()?.classList.toggle('sab-picked', id === pickedId);
+      marker.setZIndexOffset(id === pickedId ? 1000 : 0);
+    });
+  }, [pickedId, stations, currentSensorType, onOpenStation]);
+
+  // A tap brings its station to the middle of what the panel leaves (the zoom stays); opening or hiding the panel moves
+  // the map by half of what it took, so what was in the middle still is
+  const tap = picked?.tap;
+  const seen = useRef({ tap, foot: 0 });
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    const foot = footRef.current?.offsetHeight ?? 0;
+    const was = seen.current;
+    seen.current = { tap, foot };
+    if (!map || !was.foot) return;
+    if (picked && tap !== was.tap && picked.station.LATITUD != null && picked.station.LONGITUD != null) {
+      map.setView(centreFor(map, Number(picked.station.LATITUD), Number(picked.station.LONGITUD)), map.getZoom(), { animate: true });
+    } else if (foot !== was.foot) {
+      map.panBy([0, (foot - was.foot) / 2], { animate: true });
     }
-  }, [selectedStation]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tap, footOpen, currentSensorType]);
 
   // Reset view to all Bogotá (matching inicio.html)
   const handleResetView = () => {
     if (!mapInstanceRef.current) return;
-    mapInstanceRef.current.setView([4.6457, -74.0957], 11, { animate: true });
+    mapInstanceRef.current.setView(centreFor(mapInstanceRef.current, 4.6457, -74.0957, 11), 11, { animate: true });
   };
 
   return (
@@ -812,11 +835,12 @@ export const SABMap: React.FC<SABMapProps> = ({
         className="w-full h-full z-0 outline-none focus:outline-none focus:ring-0 select-none"
         aria-label={T('Mapa de Bogotá')}
       />
-      {/* A faint veil of the stage's haze over the map, under the stations */}
+      {/* Under the head the map comes out of black, with no edge */}
+      <div className="nv-fade absolute top-0 left-0 right-0 z-10" aria-hidden="true" />
 
       {/* The map's buttons: a column of discs on the ground at the right, white while their panel is open or while
           they show you */}
-      <div className="absolute top-4 right-[var(--page)] z-20 flex flex-col items-end gap-3">
+      <div className="absolute top-[72px] right-[var(--page)] z-20 flex flex-col items-end gap-3">
         <button
           type="button"
           onClick={() => {
@@ -868,7 +892,7 @@ export const SABMap: React.FC<SABMapProps> = ({
       </div>
 
       {/* The panels open beside the buttons: cards with no frame, kept apart from the map by their shadow */}
-      <div className="absolute top-4 right-[calc(var(--page)+56px)] left-[var(--page)] z-40 flex flex-col items-end gap-3 pointer-events-none">
+      <div className="absolute top-[124px] right-[calc(var(--page)+56px)] left-[var(--page)] z-40 flex flex-col items-end gap-3 pointer-events-none">
         {/* Can't find you: needs a look */}
         {locationError && (
           <div className="nv-card pointer-events-auto max-w-xs px-4 py-3.5 flex items-center gap-3 animate-fade-in">
@@ -1008,7 +1032,7 @@ export const SABMap: React.FC<SABMapProps> = ({
 
       {/* The radar's time: live, or the last hours playing */}
       {showRadar && currentSensorType === 5 && radarFrames.length > 0 && (
-        <div className="absolute top-4 left-[var(--page)] z-10 w-[200px]">
+        <div className="absolute top-[124px] left-[var(--page)] z-20 w-[200px]">
           <Segmented
             className="nv-float"
             label="Radar"

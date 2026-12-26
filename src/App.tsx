@@ -8,8 +8,7 @@ import { NovaIcon } from './components/NovaIcon';
 import { Header, ClosestStationInfo } from './components/Header';
 import { Stage } from './components/Stage';
 import { SABMap } from './components/SABMap';
-import { StationLegendTable } from './components/StationLegendTable';
-import { StationDetailsModal } from './components/StationDetailsModal';
+import { FootPanel } from './components/FootPanel';
 import { StationDirectoryTable } from './components/StationDirectoryTable';
 import { fetchStations, fetchLocalidadesGeoJson } from './services/sabApi';
 import { useRainAlert } from './hooks/useRainAlert';
@@ -39,8 +38,11 @@ export default function App() {
   const [selectedLocality, setSelectedLocality] = useState<string>('TODAS');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const [selectedStation, setSelectedStation] = useState<Station | null>(null);
-  const [stationForHistory, setStationForHistory] = useState<Station | null>(null);
+  // The station you tapped (each tap counts, so tapping it again finds it again), and whether the panel at the foot
+  // shows what's under its bar: that station, or the legend
+  const [picked, setPicked] = useState<{ station: Station; tap: number } | null>(null);
+  const [footOpen, setFootOpen] = useState<boolean>(false);
+  const footRef = useRef<HTMLDivElement>(null);
 
   // GPS User Location & Closest Station
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
@@ -168,7 +170,9 @@ export default function App() {
     setCurrentSensorType(typeId);
     setSelectedCategory('ALL');
     setOnlyRaining(false);
-    setSelectedStation(null);
+    // the legend stays open from tab to tab; a station belongs to the tab it was tapped on
+    if (picked) setFootOpen(false);
+    setPicked(null);
   };
 
   const handleResetFilters = () => {
@@ -178,10 +182,23 @@ export default function App() {
     setSearchQuery('');
   };
 
-  const handleSelectStationOnMap = (st: Station) => {
-    setSelectedStation(st);
+  const handleOpenStation = useCallback((station: Station) => {
+    setPicked((was) => ({ station, tap: (was?.tap ?? 0) + 1 }));
+    setFootOpen(true);
     setViewMode('map');
+  }, []);
+
+  const handleCloseStation = () => {
+    setPicked(null);
+    setFootOpen(false);
   };
+
+  // The tapped station as it reads now: the lists come again every minute
+  const openedStation = picked ? allStations.find((s) => s.IDSENSOR === picked.station.IDSENSOR) ?? picked.station : null;
+  const openedDistance =
+    openedStation && userLocation && openedStation.LATITUD != null && openedStation.LONGITUD != null
+      ? formatDistance(getDistanceInMeters(userLocation.lat, userLocation.lng, Number(openedStation.LATITUD), Number(openedStation.LONGITUD)))
+      : undefined;
 
   const handleTriggerGps = () => {
     setTriggerGpsKey((prev) => prev + 1);
@@ -192,7 +209,7 @@ export default function App() {
       {/* The room behind everything: black */}
       <Stage />
 
-      {/* Top Main Navigation Header */}
+      {/* The head, over the map: it fades from black into it (SABMap) */}
       <Header
         currentSensorType={currentSensorType}
         stats={stats}
@@ -211,9 +228,10 @@ export default function App() {
               stations={displayedStations}
               allStations={allStations}
               currentSensorType={currentSensorType}
-              selectedStation={selectedStation}
-              onSelectStation={setSelectedStation}
-              onOpenStationHistory={(st) => setStationForHistory(st)}
+              picked={picked}
+              onOpenStation={handleOpenStation}
+              footRef={footRef}
+              footOpen={footOpen}
               localidadesGeoJson={localidadesGeoJson}
               showRadar={showRadar}
               onToggleRadar={setShowRadar}
@@ -228,9 +246,9 @@ export default function App() {
               onChangeRadarMode={setRadarMode}
             />
 
-            {/* The legend and filters, a card over the foot of the map */}
-            <div className="absolute bottom-4 left-[var(--page)] right-[var(--page)] sm:left-auto sm:w-96 z-20">
-              <StationLegendTable
+            {/* What matters now, and under it the legend or the station you tapped */}
+            <div className="absolute bottom-0 left-0 right-0 sm:left-auto sm:right-[var(--page)] sm:w-[400px] z-20" ref={footRef}>
+              <FootPanel
                 currentSensorType={currentSensorType}
                 stats={stats}
                 selectedCategory={selectedCategory}
@@ -242,7 +260,12 @@ export default function App() {
                 nearestDistance={closestStationInfo?.distanceFormatted}
                 isLocatingGps={isLocatingGps}
                 onTriggerGps={handleTriggerGps}
-                onSelectStation={handleSelectStationOnMap}
+                onSelectStation={handleOpenStation}
+                station={openedStation}
+                stationDistance={openedDistance}
+                onCloseStation={handleCloseStation}
+                open={footOpen}
+                onToggle={() => setFootOpen((o) => !o)}
               />
             </div>
           </div>
@@ -251,8 +274,8 @@ export default function App() {
           <StationDirectoryTable
             stations={allStations}
             currentSensorType={currentSensorType}
-            onSelectStationOnMap={handleSelectStationOnMap}
-            onOpenStationHistory={(st) => setStationForHistory(st)}
+            onSelectStationOnMap={handleOpenStation}
+            onOpenStationHistory={handleOpenStation}
           />
         )}
       </main>
@@ -277,13 +300,6 @@ export default function App() {
           );
         })}
       </nav>
-
-      {/* A station's card */}
-      <StationDetailsModal
-        station={stationForHistory}
-        currentSensorType={currentSensorType}
-        onClose={() => setStationForHistory(null)}
-      />
     </div>
   );
 }
