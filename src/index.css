@@ -280,7 +280,7 @@ a:focus-visible,
   .nv-bar.nv-bottom {
     background: var(--card);
   }
-  /* the head: its kicker, the page's title, a line, and the round button opposite */
+  /* the head: the page's title, a line, and the round button opposite */
   .nv-head {
     display: flex;
     justify-content: space-between;
@@ -299,7 +299,7 @@ a:focus-visible,
     margin-bottom: -0.3em;
   }
   /* the title, and beside it what the page switches: it takes the room that's left, and fits itself to it */
-  .nv-titled { display: flex; align-items: center; margin-top: 8px; }
+  .nv-titled { display: flex; align-items: center; min-height: 44px; } /* on the round button's line */
   .nv-titled .nv-title { margin-top: 0; }
   .nv-beside { flex: 1; min-width: 0; margin: -8px 0 -8px 16px; container-type: inline-size; }
   .nv-head .nv-sub {

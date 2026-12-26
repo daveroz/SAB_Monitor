@@ -42,7 +42,7 @@ Type is Futura 100 in its four cuts, at Budgetwise's sizes: Bold for the page's 
 for labels, section titles (13) and switches (12), Text Book for what's read (rows 16, details and notes 13), Medium,
 the display cut, for figures. The page's margin, rows, switches (44 px tall) and dialogs are Budgetwise's.
 
-- The map (since 4.0) fills the screen down to the tab bar. The head lies over it: kicker, the page's title, a line, and
+- The map (since 4.0) fills the screen down to the tab bar. The head lies over it: the page's title, a line, and
   the refresh button opposite; under it the map comes out of black with no edge. The map's buttons go on in a column
   under the refresh button; on rain, the radar's switch (live or animated; the half in use says its time) is beside the title,
   whatever else is open.
@@ -61,7 +61,7 @@ the display cut, for figures. The page's margin, rows, switches (44 px tall) and
   says so: nothing is ever drawn that isn't a reading.
 
 Changing tab, a white light glides along the tab bar and the head puts itself together: the title wipes in, the
-kicker and the line light up, all within 1.2 s of the touch. A round button's
+line under it lights up, all within 1.2 s of the touch. A round button's
 edge lights once round. Buttons, tabs and switches give a light tick (the phone's own touch feedback, so it follows the
 phone's setting). Every chart starts with Nova's brief flash, at its speed. With "remove animations" on, nothing moves.
 

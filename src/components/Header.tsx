@@ -24,7 +24,7 @@ interface HeaderProps {
 }
 
 /**
- * The head of the page, over the map, which fades to black under it: what it is (a kicker), the page's name and a line saying what's there,
+ * The head of the page, over the map, which fades to black under it: the page's name and a line saying what's there,
  * the refresh button opposite. What
  * matters right now is on the card at the foot of the map (FootPanel), so the map has the room. When a tab opens,
  * the head puts itself together, timed from the touch.
@@ -53,7 +53,6 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="absolute top-0 left-0 right-0 z-30 select-none pointer-events-none" ref={head}>
       <div className="nv-head pb-4">
         <div className="flex-1 min-w-0">
-          <p className="nv-kicker">SAB · Bogotá</p>
           <div className="nv-titled">
             <h1 className="nv-title">{T(type.shortName)}</h1>
             <div className="nv-beside" ref={besideRef} />
