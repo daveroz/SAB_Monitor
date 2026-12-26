@@ -43,22 +43,28 @@ the display cut, for figures. The page's margin, rows, switches (44 px tall) and
 
 - The head: kicker, the page's title, a line, and the refresh button opposite; then what matters now as readings on
   the ground, the nearest station's a button.
-- The legend: a card over the foot of the map; open, it shows today's lowest, average and highest (in the figures'
-  face) and the ranges as rows, the chosen one on a lighter ground with its name in ecru.
+- The legend: a card over the foot of the map, its head on the tab's light (since 3.3; Nova's one sweep from the top
+  right: rain navy, temperature sand, humidity spruce) with the figure that matters: where it has rained most today, or
+  the city's average. Open, it shows the lowest and highest and the ranges as rows, each with a bar of how many stations
+  are in it, the chosen one on a lighter ground.
 - The map's panels (the base map, the radar) are cards with section titles, settings as rows with their switch.
-- A station's card is a dialog over the page dimmed to 72%: its head with the round button that closes it, then one
-  list a step lighter: its reading (today's rain and the latest reading, whether it's raining, the category; or the
-  temperature or humidity, the station's state and the category), then the station itself.
+- A station's card is a dialog over the page dimmed to 72%: its head on the
+  tab's light with its name, its reading and category, and the round button that closes it; then its last six hours
+  (since 3.3): rain added up every half hour as columns, temperature and humidity as a line, touch or slide to read a
+  moment; then the station itself, one list a step lighter.
+- The six hours come from the SAB as the card opens (`ServletLecturas`). When it has none or doesn't answer, the card
+  says so: nothing is ever drawn that isn't a reading.
 
 Changing tab, a white light glides along the tab bar and the head puts itself together: the title wipes in, the
 kicker and the line light up, the readings arrive one after another, all within 1.2 s of the touch. A round button's
 edge lights once round. Buttons, tabs and switches give a light tick (the phone's own touch feedback, so it follows the
-phone's setting). With "remove animations" on, nothing moves.
+phone's setting). Every chart starts with Nova's brief flash, at its speed. With "remove animations" on, nothing moves.
 
 - `src/index.css`: Nova's tokens and kit (its `tokens/nova.css`, prefixed `nv-`): cards, dialogs, buttons, readings,
   lists, the switch, the slider, the tab bar; Tailwind's colours and corners mapped to Nova's.
 - `src/nova/`: `motion.js` (Nova's motion, as in Nova_Visuals), `kit.ts` (the tick, the touch's time, the head
-  assembling), `Segmented.tsx` (the switch: tap or swipe).
+  assembling, a line being drawn), `Segmented.tsx` (the switch: tap or swipe), `Chart.tsx` (the columns and the line;
+  the readings behind them are sorted in `src/utils/history.ts`). `public/light/`: the three lights, as Budgetwise's.
 - `assets/android-native/FeelPlugin.java`: the tick, through Android's haptic feedback.
 - `public/fonts/`: Futura 100 (Text Book, Text Medium, Bold, Medium), never in the repository: it's a licensed face,
   so `.github/futura100.tar.enc` holds the four cuts locked with AES-256 (the same web cuts as Budgetwise's) and the

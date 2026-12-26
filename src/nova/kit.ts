@@ -18,10 +18,29 @@ interface MotionApi {
   light(els: Els, delay?: number, step?: number): void;
   focus(els: Els, delay?: number, duration?: number): void;
   cascade(els: Els, delay?: number, step?: number, duration?: number): void;
+  /** Bars light up from the left, columns grow from the ground, a line is drawn: each with the flash every chart starts with. */
+  lightRows(bars: Els, when: 'page' | 'panel' | 'seen'): void;
+  grow(els: Els, delay?: number, step?: number, duration?: number | ((i: number) => number)): void;
+  reveal(els: Els, delay?: number, duration?: number): void;
   still(): boolean;
   SETTLED: number;
 }
 export const Motion = (window as unknown as { Motion: MotionApi }).Motion;
+
+/* A line's start, which Nova's motion.js leaves to each app: drawn from the left, with the same flash as the bars. */
+Motion.reveal = (els, delay = 0, duration = 740) => {
+  if (!els || Motion.still()) return;
+  for (const el of els instanceof Element ? [els] : Array.from(els)) {
+    el.animate(
+      [
+        { clipPath: 'inset(-20px 100% -20px 0)', filter: 'brightness(2.05)' },
+        { clipPath: 'inset(-20px 0 -20px 0)', filter: 'brightness(1.75)', offset: 0.55 },
+        { clipPath: 'inset(-20px 0 -20px 0)', filter: 'brightness(1)' },
+      ],
+      { duration, delay, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' },
+    );
+  }
+};
 
 /* The phone's own touch feedback, through the app's FeelPlugin (assets/android-native/FeelPlugin.java). */
 const FeelNative = registerPlugin<{ feel(o: { kind: Feel }): Promise<void> }>('Feel');

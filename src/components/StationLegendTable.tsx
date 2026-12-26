@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, Check, RotateCcw, Thermometer, CloudRain, Droplets } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ChevronDown, ChevronUp, Check, RotateCcw } from 'lucide-react';
 import {
   SABStats,
   RainCategoryKey,
@@ -8,6 +8,8 @@ import {
   HUMIDITY_CATEGORIES,
 } from '../utils/sabLogic';
 import { SensorTypeId } from '../types/sab';
+import { Motion, touchedAt } from '../nova/kit';
+import { TONE } from '../nova/Chart';
 
 interface StationLegendTableProps {
   currentSensorType: SensorTypeId;
@@ -31,6 +33,16 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
   // Minimized by default per user request
   const [isCollapsed, setIsCollapsed] = useState(true);
 
+  // The ranges' bars light up as the legend opens, and with the page when another tab does.
+  const card = useRef<HTMLDivElement>(null);
+  const was = useRef(currentSensorType);
+  useEffect(() => {
+    const when = was.current === currentSensorType ? 'panel' : 'page';
+    was.current = currentSensorType;
+    const bars = card.current?.querySelectorAll('.nv-rank i');
+    if (!isCollapsed && bars) Motion.at(touchedAt(), () => Motion.lightRows(bars, when));
+  }, [isCollapsed, currentSensorType]);
+
   // Rain Categories (Sensor 5)
   const rainCategories: Array<{
     key: RainCategoryKey;
@@ -42,40 +54,40 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
   }> = [
     {
       key: 'none',
-      label: 'Sin Lluvias',
-      sublabel: '(0.0 mm)',
+      label: 'Sin lluvia',
+      sublabel: '0 mm',
       icon: '/sab-assets/TrianguloGris.png',
       count: stats.noneCount,
       color: '#6b7280',
     },
     {
       key: 'low',
-      label: 'Acumulados Bajos',
-      sublabel: '(0.1 mm - 10 mm)',
+      label: 'Bajos',
+      sublabel: '0.1 a 10 mm',
       icon: '/sab-assets/TrianguloAzul.png',
       count: stats.lowCount,
       color: '#2563eb',
     },
     {
       key: 'moderate',
-      label: 'Acumulados Moderados',
-      sublabel: '(10.1 mm - 30 mm)',
+      label: 'Moderados',
+      sublabel: '10.1 a 30 mm',
       icon: '/sab-assets/TrianguloVerde.png',
       count: stats.moderateCount,
       color: '#16a34a',
     },
     {
       key: 'high',
-      label: 'Acumulados Altos',
-      sublabel: '(30.1 mm - 50 mm)',
+      label: 'Altos',
+      sublabel: '30.1 a 50 mm',
       icon: '/sab-assets/TrianguloNaranja.png',
       count: stats.highCount,
       color: '#ea580c',
     },
     {
       key: 'very_high',
-      label: 'Acumulados Muy Altos',
-      sublabel: '(> 50.1 mm)',
+      label: 'Muy altos',
+      sublabel: 'Más de 50 mm',
       icon: '/sab-assets/TrainguloMorado.png',
       count: stats.veryHighCount,
       color: '#7c3aed',
@@ -117,16 +129,12 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
 
   const hasFilterActive = selectedCategory !== 'ALL' || (currentSensorType === 5 && onlyRaining);
 
-  const HeadIcon = currentSensorType === 1 ? Thermometer : currentSensorType === 2 ? Droplets : CloudRain;
-  const sublabel =
-    currentSensorType === 1
-      ? 'Temperatura en °C'
-      : currentSensorType === 2
-      ? 'Humedad relativa en %'
-      : 'Lluvia acumulada desde las 00:00, en mm';
+  const tone = TONE[currentSensorType];
+  const ranges = currentSensorType === 1 ? tempCategories : currentSensorType === 2 ? humidityCategories : rainCategories;
+  const most = Math.max(1, ...ranges.map((c) => c.count));
 
-  /** A range as a row of the list: its official symbol, its name and range, how many stations; tap to filter. The
-   *  chosen one sits on a lighter ground with its name in clay, at the same weight. */
+  /** A range as a row of the list: its official symbol, its name and range, how many stations; tap to filter. Its bar is
+   *  how many, against the fullest range. The chosen one sits on a lighter ground. */
   const rangeRow = (key: string, icon: string, name: string, detail: string, count: number) => {
     const chosen = selectedCategory === key;
     return (
@@ -138,12 +146,12 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
         onClick={() => onSelectCategory(chosen ? 'ALL' : key)}
       >
         <img src={icon} alt="" className="w-[18px] h-[18px] object-contain shrink-0" />
-        <span className="nv-words">
+        <span className="w-[112px] shrink-0">
           <span className="nv-name block">{name}</span>
           <span className="nv-detail block">{detail}</span>
         </span>
-        <span className={`nv-value ${count === 0 ? '!text-[var(--dim)]' : ''}`}>{count}</span>
-        {chosen && <Check className="w-[18px] h-[18px] text-[var(--light-key)] shrink-0" />}
+        <span className="nv-rank">{count > 0 && <i style={{ '--share': (count / most).toFixed(4) } as React.CSSProperties} />}</span>
+        <span className={`nv-value w-7 !pl-0 ${count === 0 ? '!text-[var(--dim)]' : ''}`}>{count}</span>
       </button>
     );
   };
@@ -153,19 +161,26 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
     place.toLocaleLowerCase('es').replace(/(^|[\s-])(\p{L})/gu, (m, sep: string, c: string, at: number) =>
       at > 0 && /^(de|del|la|las|el|los|y)\b/.test(place.toLocaleLowerCase('es').slice(at + sep.length)) ? m : sep + c.toLocaleUpperCase('es'));
 
-  /** Lowest, average and highest: a label, the figure in the figures' face, where. */
-  const extremes = (unit: string, min: React.ReactNode, avg: React.ReactNode, max: React.ReactNode, minAt?: string, maxAt?: string) => (
-    <div className="grid grid-cols-3 gap-3 px-4 pb-1">
+  /** The figure on the light: today's most rain and where, or the city's average. */
+  const [label, value, unit, detail] =
+    currentSensorType === 1
+      ? ['Promedio en Bogotá', String(stats.averageTemp), '°C', `${stats.totalStations} estaciones`]
+      : currentSensorType === 2
+      ? ['Promedio en Bogotá', String(stats.averageHumidity), '%', `${stats.totalStations} estaciones`]
+      : ['Donde más ha llovido hoy', String(stats.maxRainfall), 'mm', stats.maxRainStation ? named(stats.maxRainStation.LOCALIDAD || 'Bogotá') : `${stats.totalStations} estaciones`];
+
+  /** Lowest and highest, side by side under the average, each with where. */
+  const extremes = (u: string, min: React.ReactNode, max: React.ReactNode, minAt?: string, maxAt?: string) => (
+    <div className="grid grid-cols-2 border-b border-[var(--div)]">
       {[
         ['Mínima', min, minAt || 'Bogotá'],
-        ['Promedio', avg, 'Distrito Capital'],
         ['Máxima', max, maxAt || 'Bogotá'],
-      ].map(([label, value, where], i) => (
-        <div key={i} className={`min-w-0 ${i === 1 ? 'text-center' : i === 2 ? 'text-right' : ''}`}>
-          <div className="nv-label">{label}</div>
-          <div className="nv-fig text-[22px] mt-2.5">
-            {value}
-            <span className="text-[14px] text-[var(--soft)] ml-0.5">{unit}</span>
+      ].map(([name, v, where], i) => (
+        <div key={i} className={`min-w-0 px-4 py-3.5 ${i ? 'border-l border-[var(--div)]' : ''}`}>
+          <div className="nv-label">{name}</div>
+          <div className="nv-fig text-[20px] mt-2.5">
+            {v}
+            <span className="text-[14px] text-[var(--soft)] ml-0.5">{u}</span>
           </div>
           <div className="nv-hint truncate mt-1.5">{named(String(where))}</div>
         </div>
@@ -174,45 +189,42 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
   );
 
   return (
-    <div className="nv-card select-none overflow-hidden">
-      {/* The head: tap to open or close the legend */}
+    <div className={`nv-card select-none overflow-hidden nv-${tone}`} ref={card}>
+      {/* The head, on the tab's light: tap to open or close the legend */}
       <button
         type="button"
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className="nv-row !py-2.5"
+        className="nv-lead w-full flex items-end gap-3 px-4 pt-3.5 pb-3.5 text-left"
         title={isCollapsed ? 'Expandir leyenda' : 'Colapsar leyenda'}
         aria-expanded={!isCollapsed}
       >
-        <span className="nv-disc !w-9 !h-9">
-          <HeadIcon className="!w-[18px] !h-[18px]" />
-        </span>
-        <span className="nv-words">
-          <span className="nv-name block">{stats.totalStations} estaciones</span>
-          <span className="nv-detail block truncate">{sublabel}</span>
+        <span className="flex-1 min-w-0">
+          <span className="nv-label block">{label}</span>
+          <span className="flex items-baseline gap-2 mt-2.5">
+            <span className="nv-fig text-[30px]">{value}</span>
+            <span className="nv-unit text-[15px]">{unit}</span>
+            <span className="nv-detail text-[14px] truncate ml-1">{detail}</span>
+          </span>
         </span>
         {hasFilterActive && <span className="nv-tag">Filtro</span>}
-        {isCollapsed ? <ChevronUp className="!text-[var(--off)]" /> : <ChevronDown className="!text-[var(--off)]" />}
+        {isCollapsed ? <ChevronUp className="w-5 h-5 shrink-0" /> : <ChevronDown className="w-5 h-5 shrink-0" />}
       </button>
 
       {!isCollapsed && (
-        <div className="max-h-[58vh] overflow-y-auto pb-3 nv-page-in">
-          <div className="mx-4 h-px bg-[var(--div)]" />
-
+        <div className="max-h-[min(52vh,calc(100vh-378px))] overflow-y-auto pb-3 nv-page-in">
           {currentSensorType === 1 && (
             <>
-              <p className="nv-section px-4 pt-5 pb-3">Hoy en Bogotá</p>
-              {extremes('°', stats.minTemp, stats.averageTemp, stats.maxTemp, stats.minTempStation?.LOCALIDAD, stats.maxTempStation?.LOCALIDAD)}
-              <p className="nv-section px-4 pt-8 pb-1">Rangos</p>
-              {tempCategories.map((c) => rangeRow(c.key, c.icon, c.range, c.label, c.count))}
+              {extremes('°', stats.minTemp, stats.maxTemp, stats.minTempStation?.LOCALIDAD, stats.maxTempStation?.LOCALIDAD)}
+              <p className="nv-section px-4 pt-6 pb-1">Estaciones por rango</p>
+              {tempCategories.map((c) => rangeRow(c.key, c.icon, c.range.replace(/°C/g, '°').replace(' - ', ' a '), c.label, c.count))}
             </>
           )}
 
           {currentSensorType === 2 && (
             <>
-              <p className="nv-section px-4 pt-5 pb-3">Hoy en Bogotá</p>
-              {extremes('%', stats.minHumidity, stats.averageHumidity, stats.maxHumidity, stats.minHumidityStation?.LOCALIDAD, stats.maxHumidityStation?.LOCALIDAD)}
-              <p className="nv-section px-4 pt-8 pb-1">Rangos</p>
-              {humidityCategories.map((c) => rangeRow(c.key, c.icon, c.range, c.label, c.count))}
+              {extremes('%', stats.minHumidity, stats.maxHumidity, stats.minHumidityStation?.LOCALIDAD, stats.maxHumidityStation?.LOCALIDAD)}
+              <p className="nv-section px-4 pt-6 pb-1">Estaciones por rango</p>
+              {humidityCategories.map((c) => rangeRow(c.key, c.icon, c.range.replace(' - ', ' a '), c.label, c.count))}
             </>
           )}
 
@@ -242,8 +254,8 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
                 <span className={`nv-dot ${stats.activeRainingCount > 0 ? 'nv-attention' : ''}`} />
                 {onlyRaining && <Check className="w-[18px] h-[18px] text-[var(--light-key)] shrink-0" />}
               </button>
-              <p className="nv-section px-4 pt-8 pb-1">Acumulado de hoy</p>
-              {rainCategories.map((c) => rangeRow(c.key, c.icon, c.label, c.sublabel.replace(/[()]/g, ''), c.count))}
+              <p className="nv-section px-4 pt-8 pb-1">Estaciones por lluvia de hoy</p>
+              {rainCategories.map((c) => rangeRow(c.key, c.icon, c.label, c.sublabel, c.count))}
             </>
           )}
 

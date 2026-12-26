@@ -1,5 +1,5 @@
-import React from 'react';
-import { X, Clock, CloudRain, Mountain, Cpu, Thermometer, Droplets, Droplet, MapPin, Activity, Gauge } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Clock, Mountain, Cpu, Droplet, MapPin, Activity } from 'lucide-react';
 import { Station, SensorTypeId } from '../types/sab';
 import {
   formatReadingDateTime,
@@ -8,6 +8,9 @@ import {
   classifyHumidity,
   isCurrentlyRaining,
 } from '../utils/sabLogic';
+import { fetchStationReadings } from '../services/sabApi';
+import { halfHours, recent, type Moment } from '../utils/history';
+import { Area, Columns, TONE } from '../nova/Chart';
 
 interface StationDetailsModalProps {
   station: Station | null;
@@ -20,6 +23,24 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
   currentSensorType = 5,
   onClose,
 }) => {
+  // The last six hours, asked for as the card opens. null while it's on its way, 'none' when the SAB has or gives nothing.
+  const sensor = station?.IDSENSOR;
+  const [history, setHistory] = useState<Moment[] | 'none' | null>(null);
+  useEffect(() => {
+    setHistory(null);
+    if (sensor == null) return;
+    const gone = new AbortController();
+    fetchStationReadings(sensor, gone.signal)
+      .then((list) => {
+        const got = recent(list);
+        if (!gone.signal.aborted) setHistory(got.length > 1 ? got : 'none');
+      })
+      .catch(() => {
+        if (!gone.signal.aborted) setHistory('none');
+      });
+    return () => gone.abort();
+  }, [sensor]);
+
   if (!station) return null;
 
   const { date, time } = formatReadingDateTime(station.FECHALECTURA);
@@ -42,9 +63,10 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
   const tecnologia = station.TIPOTECNOLOGIA || 'Campbell Scientific';
   const tipoSensor = station.TIPOSENSOR || 'IDIGER';
 
-  const HeadIcon = isRain ? CloudRain : isTemp ? Thermometer : Droplets;
-
   const num = (v: unknown) => (v == null || v === '' ? null : Number(v));
+  const figure = num(isRain ? station.ACUMULADODIA ?? 0 : isTemp ? station.VALORLECTURA : station.VALORLECTURA ?? station.HUMEDAD);
+  const unit = isRain ? 'mm' : isTemp ? '°C' : '%';
+  const category = isRain ? rainCategory : isTemp ? tempCategory : humCategory;
   /** A reading with its unit, or "--" when there is none. */
   const reading = (v: number | null, places: number, unit: string) => (v == null || !isFinite(v) ? '--' : `${v.toFixed(places)} ${unit}`);
   /** The station's state: a square dot (clay while it rains, sage otherwise) and its word. */
@@ -68,47 +90,51 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
 
   return (
     <div className="nv-layer animate-fade-in" onClick={onClose}>
-      <div className="nv-dialog" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={stationName}>
-        {/* The head: what it measures, the station's name and where it is, and the round button that closes it */}
-        <div className="flex items-start gap-3.5">
-          <span className="nv-disc">
-            <HeadIcon />
-          </span>
-          <div className="flex-1 min-w-0">
-            <p className="nv-kicker truncate">
-              {localidad} · IDIGER {stationId}
-            </p>
-            <h2 className="nv-title nv-sm mt-2">{stationName}</h2>
+      <div className="nv-dialog !p-0" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={stationName}>
+        {/* The head on the tab's light: where the station is, its name, its reading and what that means */}
+        <div className={`nv-lead nv-${TONE[currentSensorType]} px-4 pt-4 pb-5`}>
+          <div className="flex items-start gap-3.5">
+            <div className="flex-1 min-w-0">
+              <p className="nv-kicker truncate">
+                {localidad} · IDIGER {stationId}
+              </p>
+              <h2 className="nv-title nv-sm mt-2">{stationName}</h2>
+            </div>
+            <button type="button" onClick={onClose} className="nv-btn nv-round" title="Cerrar ventana" aria-label="Cerrar">
+              <X />
+            </button>
           </div>
-          <button type="button" onClick={onClose} className="nv-btn nv-round" title="Cerrar ventana" aria-label="Cerrar">
-            <X />
-          </button>
+          <p className="nv-label mt-6">{isRain ? 'Lluvia hoy' : isTemp ? 'Temperatura' : 'Humedad relativa'}</p>
+          <p className="nv-fig text-[42px] mt-2.5">
+            {figure == null || !isFinite(figure) ? '--' : figure.toFixed(isHum ? 0 : 1)}
+            <span className="nv-unit text-[18px] ml-2">{unit}</span>
+          </p>
+          <p className="nv-detail text-[14px] mt-2.5">
+            {category.label} · {category.rangeLabel}
+          </p>
         </div>
 
-        {/* The station: its reading first (until 3.0.5 a driver display above this list), then the station itself, as
-            one list a step lighter than the dialog */}
-        <p className="nv-section px-0.5 pt-8 pb-3">Estación</p>
-        <div className="nv-inset">
-          {isRain ? (
-            <>
-              {row(CloudRain, 'Lluvia hoy', reading(num(station.ACUMULADODIA ?? 0), 1, 'mm'), 'Acumulado del día')}
-              {row(Droplet, 'Ahora', reading(num(station.VALORLECTURA ?? 0), 1, 'mm'), 'La última lectura')}
-              {row(Activity, 'Estado', state(rainingNow ? 'Lloviendo' : 'Sin lluvia', rainingNow), 'En línea')}
-              {row(Gauge, 'Categoría', rainCategory.label, rainCategory.rangeLabel)}
-            </>
-          ) : isTemp ? (
-            <>
-              {row(Thermometer, 'Temperatura', reading(num(station.VALORLECTURA), 1, '°C'), 'La última lectura')}
-              {row(Activity, 'Estado', state('En línea', false))}
-              {row(Gauge, 'Categoría', tempCategory.label, tempCategory.rangeLabel)}
-            </>
+        <div className="px-4 pb-4">
+        <p className="nv-section pt-6 pb-1">Últimas 6 horas</p>
+        <p className="nv-hint">{isRain ? 'Lluvia cada media hora' : 'Cada lectura de la estación'}</p>
+        <div className="mt-4 min-h-[84px]">
+          {history === null ? (
+            <p className="nv-hint pt-8 text-center">Cargando las lecturas</p>
+          ) : history === 'none' ? (
+            <p className="nv-hint pt-8 text-center">El SAB no tiene o no entregó las lecturas de esta estación.</p>
+          ) : !isRain ? (
+            <Area points={history} tone={TONE[currentSensorType]} say={(v) => (isTemp ? `${v.toFixed(1)}°` : `${Math.round(v)}%`)} label="Las últimas 6 horas" />
+          ) : history.some((m) => m.value > 0) ? (
+            <Columns points={halfHours(history)} tone="navy" say={(v) => `${v.toFixed(1)} mm`} label="Lluvia de las últimas 6 horas, cada media hora" />
           ) : (
-            <>
-              {row(Droplets, 'Humedad relativa', reading(num(station.VALORLECTURA ?? station.HUMEDAD ?? 0), 0, '%'), 'La última lectura')}
-              {row(Activity, 'Estado', state('En línea', false))}
-              {row(Gauge, 'Categoría', humCategory.label, humCategory.rangeLabel)}
-            </>
+            <p className="nv-hint pt-8 text-center">Sin lluvia en las últimas 6 horas.</p>
           )}
+        </div>
+
+        <p className="nv-section pt-7 pb-3">Estación</p>
+        <div className="nv-inset">
+          {isRain && row(Droplet, 'Ahora', reading(num(station.VALORLECTURA ?? 0), 1, 'mm'), 'La última lectura')}
+          {row(Activity, 'Estado', isRain ? state(rainingNow ? 'Lloviendo' : 'Sin lluvia', rainingNow) : state('En línea', false))}
           {row(Mountain, 'Altitud', `${altitud} msnm`, 'Sabana de Bogotá')}
           {row(MapPin, 'Coordenadas', `${lat}, ${lng}`, 'WGS84')}
           {row(Cpu, 'Tecnología', <span className="block max-w-[150px] truncate">{tecnologia}</span>, `Sensor ${tipoSensor}`)}
@@ -117,6 +143,7 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
         <p className="nv-hint px-0.5 pt-3">
           Estación telemétrica oficial del SAB, el Sistema de Alerta de Bogotá (IDIGER).
         </p>
+        </div>
       </div>
     </div>
   );
