@@ -280,7 +280,7 @@ a:focus-visible,
   .nv-bar.nv-bottom {
     background: var(--card);
   }
-  /* the head: its kicker, the page's title, a line, and the round button opposite */
+  /* the head: the page's title, a line, and the round button opposite */
   .nv-head {
     display: flex;
     justify-content: space-between;
@@ -298,6 +298,10 @@ a:focus-visible,
     padding-bottom: 0.3em;
     margin-bottom: -0.3em;
   }
+  /* the title, and beside it what the page switches: it takes the room that's left, and fits itself to it */
+  .nv-titled { display: flex; align-items: center; min-height: 44px; } /* on the round button's line */
+  .nv-titled .nv-title { margin-top: 0; }
+  .nv-beside { flex: 1; min-width: 0; margin: -8px 0 -8px 16px; container-type: inline-size; }
   .nv-head .nv-sub {
     margin-top: 10px;
   }
@@ -602,6 +606,21 @@ a:focus-visible,
   }
   .nv-seg button:focus-visible {
     outline-offset: -3px;
+  }
+  /* the switch beside a title: the half in use says its words, the other only its icon. Lower, but it answers a touch
+     as far as any other */
+  .nv-seg.nv-short { width: max-content; height: 34px; pointer-events: auto; }
+  .nv-seg.nv-short button { position: relative; flex: none; width: 36px; padding: 0; }
+  .nv-seg.nv-short button::after { content: ""; position: absolute; inset: -7px 0; }
+  .nv-seg.nv-short button[aria-pressed="true"] { width: 76px; }
+  .nv-seg.nv-short button:not([aria-pressed="true"]) span { display: none; }
+  @container (max-width: 111px) {
+    .nv-seg.nv-short button { width: 33px; gap: 5px; }
+    .nv-seg.nv-short button[aria-pressed="true"] { width: 67px; }
+  }
+  @container (max-width: 99px) {
+    .nv-seg.nv-short button[aria-pressed="true"] { width: 34px; }
+    .nv-seg.nv-short span { display: none; }
   }
   /* over the map, the switch floats */
   .nv-seg.nv-float {

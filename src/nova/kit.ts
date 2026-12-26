@@ -81,7 +81,7 @@ addEventListener('click', (e) => {
 
 /**
  * The head puts itself together when a tab opens, timed from the touch on the tab, beside the light along the tab bar:
- * the title wipes in, the kicker and the line under the title light up. All
+ * the title wipes in, the line under it lights up. All
  * settled within 1.2 s of the touch.
  */
 export function assembleHead(head: Element | null, t?: number) {

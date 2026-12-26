@@ -43,6 +43,8 @@ export default function App() {
   const [picked, setPicked] = useState<{ station: Station; tap: number } | null>(null);
   const [footOpen, setFootOpen] = useState<boolean>(false);
   const footRef = useRef<HTMLDivElement>(null);
+  // The place beside the page's title, for the radar's switch
+  const [besideTitle, setBesideTitle] = useState<HTMLDivElement | null>(null);
 
   // GPS User Location & Closest Station
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
@@ -217,6 +219,7 @@ export default function App() {
         dataSource={dataSource}
         isLoading={isLoading}
         onRefresh={() => loadData(currentSensorType)}
+        besideRef={setBesideTitle}
       />
 
       {/* Main View Area */}
@@ -231,6 +234,7 @@ export default function App() {
               picked={picked}
               onOpenStation={handleOpenStation}
               footRef={footRef}
+              besideTitle={besideTitle}
               footOpen={footOpen}
               localidadesGeoJson={localidadesGeoJson}
               showRadar={showRadar}

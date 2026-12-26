@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import L from 'leaflet';
 import {
   Layers,
@@ -44,6 +45,8 @@ interface SABMapProps {
   /** The panel over the foot of the map, and whether it's open: what the map shows is centred in what it leaves. */
   footRef: React.RefObject<HTMLDivElement | null>;
   footOpen: boolean;
+  /** The place beside the page's title: the radar's switch goes there. */
+  besideTitle: HTMLElement | null;
   localidadesGeoJson: any;
   showRadar: boolean;
   onToggleRadar: (show: boolean) => void;
@@ -184,6 +187,7 @@ export const SABMap: React.FC<SABMapProps> = ({
   onOpenStation,
   footRef,
   footOpen,
+  besideTitle,
   localidadesGeoJson,
   showRadar,
   onToggleRadar,
@@ -1030,11 +1034,10 @@ export const SABMap: React.FC<SABMapProps> = ({
         )}
       </div>
 
-      {/* The radar's time: live, or the last hours playing */}
-      {showRadar && currentSensorType === 5 && radarFrames.length > 0 && (
-        <div className="absolute top-[124px] left-[var(--page)] z-20 w-[200px]">
+      {/* The radar's time, beside the title: live, or the last hours playing; the half in use says the time */}
+      {besideTitle && showRadar && currentSensorType === 5 && radarFrames.length > 0 && createPortal(
           <Segmented
-            className="nv-float"
+            className="nv-short"
             label="Radar"
             value={isLiveMode ? 'live' : 'loop'}
             onChange={(v) => {
@@ -1053,18 +1056,18 @@ export const SABMap: React.FC<SABMapProps> = ({
               {
                 value: 'live',
                 icon: <Radio />,
-                label: radarFrames[radarFrames.length - 1]?.timeStr || radarScanTime || '--:--',
+                label: <span>{radarFrames[radarFrames.length - 1]?.timeStr || radarScanTime || '--:--'}</span>,
                 title: T('En vivo'),
               },
               {
                 value: 'loop',
                 icon: isPlayingRadar ? <Pause /> : <Play />,
-                label: radarFrames[activeFrameIndex]?.timeStr || '--:--',
+                label: <span>{radarFrames[activeFrameIndex]?.timeStr || '--:--'}</span>,
                 title: T('Animado (2×)'),
               },
             ]}
-          />
-        </div>
+          />,
+        besideTitle,
       )}
     </div>
   );
