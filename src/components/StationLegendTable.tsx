@@ -56,7 +56,7 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
       key: 'none',
       label: 'Sin lluvia',
       sublabel: '0 mm',
-      icon: '/sab-assets/TrianguloGris.png',
+      icon: '/marks/stone.svg',
       count: stats.noneCount,
       color: '#6b7280',
     },
@@ -64,7 +64,7 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
       key: 'low',
       label: 'Bajos',
       sublabel: '0.1 a 10 mm',
-      icon: '/sab-assets/TrianguloAzul.png',
+      icon: '/marks/navy.svg',
       count: stats.lowCount,
       color: '#2563eb',
     },
@@ -72,7 +72,7 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
       key: 'moderate',
       label: 'Moderados',
       sublabel: '10.1 a 30 mm',
-      icon: '/sab-assets/TrianguloVerde.png',
+      icon: '/marks/moss.svg',
       count: stats.moderateCount,
       color: '#16a34a',
     },
@@ -80,7 +80,7 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
       key: 'high',
       label: 'Altos',
       sublabel: '30.1 a 50 mm',
-      icon: '/sab-assets/TrianguloNaranja.png',
+      icon: '/marks/rust.svg',
       count: stats.highCount,
       color: '#ea580c',
     },
@@ -88,7 +88,7 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
       key: 'very_high',
       label: 'Muy altos',
       sublabel: 'Más de 50 mm',
-      icon: '/sab-assets/TrainguloMorado.png',
+      icon: '/marks/plum.svg',
       count: stats.veryHighCount,
       color: '#7c3aed',
     },
@@ -103,13 +103,13 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
     count: number;
     color: string;
   }> = [
-    { key: 't1', label: 'Helada / Muy Frío', range: '-2°C - 2°C', icon: '/sab-assets/11.png', count: stats.tempCategoryCounts?.t1 || 0, color: '#1e3a8a' },
-    { key: 't2', label: 'Frío Intenso', range: '2.1°C - 6°C', icon: '/sab-assets/12.png', count: stats.tempCategoryCounts?.t2 || 0, color: '#2563eb' },
-    { key: 't3', label: 'Frío Moderado', range: '6.1°C - 10°C', icon: '/sab-assets/13.png', count: stats.tempCategoryCounts?.t3 || 0, color: '#0284c7' },
-    { key: 't4', label: 'Templado Frío', range: '10.1°C - 14°C', icon: '/sab-assets/14.png', count: stats.tempCategoryCounts?.t4 || 0, color: '#0d9488' },
-    { key: 't5', label: 'Templado', range: '14.1°C - 18°C', icon: '/sab-assets/15.png', count: stats.tempCategoryCounts?.t5 || 0, color: '#16a34a' },
-    { key: 't6', label: 'Cálido', range: '18.1°C - 22°C', icon: '/sab-assets/16.png', count: stats.tempCategoryCounts?.t6 || 0, color: '#ea580c' },
-    { key: 't7', label: 'Muy Cálido', range: '22.1°C - 26°C+', icon: '/sab-assets/17.png', count: stats.tempCategoryCounts?.t7 || 0, color: '#dc2626' },
+    { key: 't1', label: 'Helada / Muy Frío', range: '-2°C - 2°C', icon: '/marks/heather.svg', count: stats.tempCategoryCounts?.t1 || 0, color: '#1e3a8a' },
+    { key: 't2', label: 'Frío Intenso', range: '2.1°C - 6°C', icon: '/marks/navy.svg', count: stats.tempCategoryCounts?.t2 || 0, color: '#2563eb' },
+    { key: 't3', label: 'Frío Moderado', range: '6.1°C - 10°C', icon: '/marks/spruce.svg', count: stats.tempCategoryCounts?.t3 || 0, color: '#0284c7' },
+    { key: 't4', label: 'Templado Frío', range: '10.1°C - 14°C', icon: '/marks/moss-deep.svg', count: stats.tempCategoryCounts?.t4 || 0, color: '#0d9488' },
+    { key: 't5', label: 'Templado', range: '14.1°C - 18°C', icon: '/marks/ochre.svg', count: stats.tempCategoryCounts?.t5 || 0, color: '#16a34a' },
+    { key: 't6', label: 'Cálido', range: '18.1°C - 22°C', icon: '/marks/rust.svg', count: stats.tempCategoryCounts?.t6 || 0, color: '#ea580c' },
+    { key: 't7', label: 'Muy Cálido', range: '22.1°C - 26°C+', icon: '/marks/chestnut.svg', count: stats.tempCategoryCounts?.t7 || 0, color: '#dc2626' },
   ];
 
   // Humidity Categories (Sensor 2)
@@ -238,7 +238,7 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
                 aria-pressed={onlyRaining}
               >
                 <img
-                  src="/sab-assets/TrianguloAzul.png"
+                  src="/marks/navy.svg"
                   alt=""
                   className={`w-[18px] h-[18px] shrink-0 ${stats.activeRainingCount > 0 ? 'animate-blink' : ''}`}
                 />

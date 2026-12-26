@@ -76,23 +76,23 @@ export const HowToConsultModal: React.FC<HowToConsultModalProps> = ({ isOpen, on
               </strong>
               <div className="grid grid-cols-2 gap-1.5 mt-2 text-xs">
                 <div className="flex items-center gap-1.5 bg-white p-1.5 rounded border border-slate-200">
-                  <img src="/sab-assets/TrianguloGris.png" className="w-3.5 h-3.5" alt="" />
+                  <img src="/marks/stone.svg" className="w-3.5 h-3.5" alt="" />
                   <span>Sin lluvias (0.0 mm)</span>
                 </div>
                 <div className="flex items-center gap-1.5 bg-white p-1.5 rounded border border-slate-200">
-                  <img src="/sab-assets/TrianguloAzul.png" className="w-3.5 h-3.5" alt="" />
+                  <img src="/marks/navy.svg" className="w-3.5 h-3.5" alt="" />
                   <span>Bajos (0.1 - 10 mm)</span>
                 </div>
                 <div className="flex items-center gap-1.5 bg-white p-1.5 rounded border border-slate-200">
-                  <img src="/sab-assets/TrianguloVerde.png" className="w-3.5 h-3.5" alt="" />
+                  <img src="/marks/moss.svg" className="w-3.5 h-3.5" alt="" />
                   <span>Moderados (10.1 - 30 mm)</span>
                 </div>
                 <div className="flex items-center gap-1.5 bg-white p-1.5 rounded border border-slate-200">
-                  <img src="/sab-assets/TrianguloNaranja.png" className="w-3.5 h-3.5" alt="" />
+                  <img src="/marks/rust.svg" className="w-3.5 h-3.5" alt="" />
                   <span>Altos (30.1 - 50 mm)</span>
                 </div>
                 <div className="flex items-center gap-1.5 bg-white p-1.5 rounded border border-slate-200 col-span-2">
-                  <img src="/sab-assets/TrainguloMorado.png" className="w-3.5 h-3.5" alt="" />
+                  <img src="/marks/plum.svg" className="w-3.5 h-3.5" alt="" />
                   <span>Muy Altos (&gt; 50.1 mm)</span>
                 </div>
               </div>
