@@ -47,7 +47,10 @@ touch feedback, so it follows the phone's setting). With "remove animations" on,
 - `src/nova/`: `motion.js` (Nova's motion, as in Nova_Visuals), `kit.ts` (the tick, the touch's time, the ring),
   `Readout.tsx` (a display's framed readout; kept with Nova's kit, unused since 3.0.5), `Segmented.tsx` (the switch: tap or swipe).
 - `assets/android-native/FeelPlugin.java`: the tick, through Android's haptic feedback.
-- `public/fonts/`: Futura 100 Text Medium and Bold.
+- `public/fonts/`: Futura 100 Text Medium and Bold, never in the repository (since 3.0.6): it's a licensed face, so
+  `.github/futura100.tar.enc` holds the two cuts locked with AES-256 and the APK build unlocks them here with the
+  `FUTURA100_KEY` secret, the same one the other Nova apps use. Without them (a local build, a build without the
+  secret) the app shows the system's sans.
 - The page: `Header.tsx` (kicker, name, a line, refresh; framed readings), the map with its round buttons and panels
   (`SABMap.tsx`), the legend card (`StationLegendTable.tsx`), a station's card (`StationDetailsModal.tsx`), and the
   tab bar (Lluvias, Temperatura, Humedad) in `App.tsx`.

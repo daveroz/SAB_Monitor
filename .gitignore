@@ -3,3 +3,5 @@ dist/
 android/
 package-lock.json
 __pycache__/
+# Futura 100 is licensed: only .github/futura100.tar.enc is committed; the APK build unlocks the cuts here
+public/fonts/futura100-*
