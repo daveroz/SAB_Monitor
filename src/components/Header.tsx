@@ -19,6 +19,8 @@ interface HeaderProps {
   dataSource: 'live' | 'cache';
   isLoading: boolean;
   onRefresh: () => void;
+  /** Given the place beside the title, where the map puts the radar's switch on rain. */
+  besideRef: (place: HTMLDivElement | null) => void;
 }
 
 /**
@@ -34,6 +36,7 @@ export const Header: React.FC<HeaderProps> = ({
   dataSource,
   isLoading,
   onRefresh,
+  besideRef,
 }) => {
   const type = SENSOR_TYPES.find((t) => t.id === currentSensorType) ?? SENSOR_TYPES[0];
   const head = useRef<HTMLElement>(null);
@@ -51,7 +54,10 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="nv-head pb-4">
         <div className="flex-1 min-w-0">
           <p className="nv-kicker">SAB · Bogotá</p>
-          <h1 className="nv-title">{T(type.shortName)}</h1>
+          <div className="nv-titled">
+            <h1 className="nv-title">{T(type.shortName)}</h1>
+            <div className="nv-beside" ref={besideRef} />
+          </div>
           <p className="nv-sub truncate">{line}</p>
         </div>
         <button

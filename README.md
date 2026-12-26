@@ -44,7 +44,8 @@ the display cut, for figures. The page's margin, rows, switches (44 px tall) and
 
 - The map (since 4.0) fills the screen down to the tab bar. The head lies over it: kicker, the page's title, a line, and
   the refresh button opposite; under it the map comes out of black with no edge. The map's buttons go on in a column
-  under the refresh button; on rain, the radar's switch (live or animated) is under the title, whatever else is open.
+  under the refresh button; on rain, the radar's switch (live or animated; the half in use says its time) is beside the title,
+  whatever else is open.
 - The foot: a bar, edge to edge on the tab bar, on the tab's light (Nova's one sweep from the top right: rain navy,
   temperature sand, humidity spruce) with what matters now: the nearest station's reading under a clay label (tap it to
   open that station; without your location, to find it), then the city's average, lowest and highest, or for rain how many
