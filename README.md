@@ -42,19 +42,21 @@ Type is Futura 100 in its four cuts, at Budgetwise's sizes: Bold for the page's 
 for labels, section titles (13) and switches (12), Text Book for what's read (rows 16, details and notes 13), Medium,
 the display cut, for figures. The page's margin, rows, switches (44 px tall) and dialogs are Budgetwise's.
 
-- The head: kicker, the page's title, a line, and the refresh button opposite. Nothing else, so the map has the room.
-- The legend: a low card over the foot of the map (since 3.4), its head on the tab's light (Nova's one sweep from the top
-  right: rain navy, temperature sand, humidity spruce) with what matters now: the nearest station's reading, marked by a clay edge and label (tap it to
-  see it on the map; without your location, to find it), then the city's average, lowest and highest, or for rain how
-  many stations have rain and today's most. The rest of the head opens the legend: where those were read, and the
-  ranges as rows, each with a bar of how many stations are in it, the chosen one on a lighter ground. Closed with a range
-  chosen, a line says which, and clears it.
+- The map (since 4.0) fills the screen down to the tab bar. The head lies over it: kicker, the page's title, a line, and
+  the refresh button opposite; under it the map comes out of black with no edge. The map's buttons go on in a column
+  under the refresh button; on rain, the radar's switch (live or animated) is under the title, whatever else is open.
+- The foot: a bar, edge to edge on the tab bar, on the tab's light (Nova's one sweep from the top right: rain navy,
+  temperature sand, humidity spruce) with what matters now: the nearest station's reading under a clay label (tap it to
+  open that station; without your location, to find it), then the city's average, lowest and highest, or for rain how many
+  stations have rain and today's most. The app opens with only the bar.
+  - Tap the bar and the legend opens under it: where those were read, and the ranges as one-line rows, each with a bar of
+    how many stations are in it; tap one to see only those. Hidden with a range chosen, a line says which, and clears it.
+  - Tap a station and it takes the legend's place: its locality and how far it is, its name, its reading, its last six
+    hours (rain added up every half hour as columns, temperature and humidity as a line; touch or slide to read a moment)
+    and three facts. The map moves so the station is in the middle of what's left, its triangle larger with an ecru edge.
+    Tap the bar to hide it to one line, tap the line to open it again; the X lets it go.
 - The map's panels (the base map, the radar) are cards with section titles, settings as rows with their switch.
-- A station's card is a dialog over the page dimmed to 72%: its head, as low
-  as the legend's, on the tab's light with its name, its reading and the round button that closes it; then its last six hours
-  (since 3.3): rain added up every half hour as columns, temperature and humidity as a line, touch or slide to read a
-  moment; then the station itself, one list a step lighter.
-- The six hours come from the SAB as the card opens (`ServletLecturas`). When it has none or doesn't answer, the card
+- The six hours come from the SAB as the station opens (`ServletLecturas`). When it has none or doesn't answer, the panel
   says so: nothing is ever drawn that isn't a reading.
 
 Changing tab, a white light glides along the tab bar and the head puts itself together: the title wipes in, the

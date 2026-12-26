@@ -224,10 +224,21 @@ a:focus-visible,
   .nv-cell .nv-label { font-size: 10px; line-height: 12px; }
   .nv-cell .nv-label .lucide { float: left; width: 11px; height: 11px; margin-right: 4px; }
   .nv-cell .nv-fig { margin-top: 5px; font-size: 18px; line-height: 20px; }
-  /* the one that's yours, the nearest station: a clay edge and a clay label; the city's figures beside it are quieter */
-  .nv-cell.nv-mine { box-shadow: inset 3px 0 0 var(--accent); }
+  /* the one that's yours, the nearest station: a clay label; the city's figures beside it are quieter */
   .nv-lead .nv-mine .nv-label { color: var(--accent); }
   .nv-lead .nv-cell:not(.nv-mine) .nv-fig { color: var(--lead-soft); }
+  /* the panel at the foot of the map: edge to edge, on the tab bar, its shadow up over the map */
+  .nv-foot { box-shadow: 0 -14px 34px rgb(0 0 0 / 0.55); }
+  /* what opens under its bar scrolls when the screen is low */
+  .nv-under { max-height: calc(100vh - 320px); overflow-y: auto; }
+  /* what stays when it's hidden: the station you tapped, or the range you chose */
+  .nv-line { display: flex; align-items: center; gap: 12px; width: 100%; height: 46px; padding: 0 16px 0 var(--page); text-align: left; }
+  /* the head's ground: black, then the map comes out of it with no edge */
+  .nv-fade {
+    height: min(250px, 30vh);
+    pointer-events: none;
+    background: linear-gradient(#000 0, #000 30%, rgb(0 0 0 / 0.92) 42%, rgb(0 0 0 / 0.74) 55%, rgb(0 0 0 / 0.46) 69%, rgb(0 0 0 / 0.2) 84%, rgb(0 0 0 / 0));
+  }
   .nv-lead .nv-label, .nv-lead .nv-kicker { color: var(--lead-label); }
   .nv-lead .nv-detail, .nv-lead .nv-unit { color: var(--lead-soft); }
   .nv-lead > .nv-btn.nv-round, .nv-lead .nv-btn.nv-round { background: rgb(11 10 9 / 0.62); }
@@ -278,6 +289,7 @@ a:focus-visible,
     padding: 16px var(--page) 0;
   }
   .nv-head .nv-title {
+    font-size: min(34px, 8.8vw); /* the longest word fits a 340 px screen */
     margin-top: 8px;
     white-space: nowrap;
     overflow: hidden;
@@ -470,6 +482,13 @@ a:focus-visible,
     color: inherit;
     transition: background-color 360ms ease;
   }
+  /* a row on one line: the legend's */
+  .nv-row.nv-thin { min-height: 46px; padding: 0 var(--page); }
+  .nv-row.nv-thin img { width: 17px; height: 17px; flex: none; }
+  .nv-row.nv-thin .nv-name { font-size: 15px; white-space: nowrap; }
+  .nv-row.nv-thin .nv-detail { margin: 0; white-space: nowrap; }
+  .nv-row.nv-thin .nv-rank { height: 16px; }
+  .nv-row.nv-thin .nv-value { width: 26px; padding: 0; }
   .nv-row + .nv-row::before {
     content: "";
     position: absolute;
@@ -819,6 +838,20 @@ img.map-tiles-light-minimal {
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
+
+/* The station you tapped: its triangle larger, edged in ecru. Rain's triangle is Leaflet's own image,
+   placed by its transform, which a scale would multiply: it gets a size, and its centroid stays on the point. */
+.sab-picked img { scale: 1.8; }
+img.sab-picked {
+  width: 32px !important;
+  height: 32px !important;
+  margin: -21.3px 0 0 -16px !important;
+}
+img.sab-picked,
+.sab-picked img {
+  filter: drop-shadow(0 0 0.7px var(--ink)) drop-shadow(0 0 0.7px var(--ink));
+}
+.sab-picked .sab-value-chip { margin-left: 7px; }
 
 /* The hover card over a station: its name, where and when, its reading. */
 .sab-tip {

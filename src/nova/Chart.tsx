@@ -13,7 +13,7 @@ const STEPS: Record<Tone, [string, string, string]> = {
   spruce: ['#1D2F2F', '#476767', '#618584'],
 };
 const W = 330;
-const H = 132;
+const H = 92;
 const LEFT = 30;
 
 interface ChartProps {
