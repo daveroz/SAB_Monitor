@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { X, Clock, Mountain, Cpu, Droplet, MapPin, Activity } from 'lucide-react';
+import { X, Clock, Mountain, Cpu, Droplet, MapPin, Activity, Gauge } from 'lucide-react';
 import { Station, SensorTypeId } from '../types/sab';
 import {
   formatReadingDateTime,
@@ -92,25 +92,22 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
     <div className="nv-layer animate-fade-in" onClick={onClose}>
       <div className="nv-dialog !p-0" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={stationName}>
         {/* The head on the tab's light: where the station is, its name, its reading and what that means */}
-        <div className={`nv-lead nv-${TONE[currentSensorType]} px-4 pt-4 pb-5`}>
-          <div className="flex items-start gap-3.5">
+        <div className={`nv-lead nv-${TONE[currentSensorType]} px-4 pt-3.5 pb-3.5`}>
+          <div className="flex items-start gap-3">
             <div className="flex-1 min-w-0">
-              <p className="nv-kicker truncate">
+              <p className="nv-label truncate">
                 {localidad} · IDIGER {stationId}
               </p>
-              <h2 className="nv-title nv-sm mt-2">{stationName}</h2>
+              <h2 className="nv-title nv-sm !text-[16px] !leading-[1.2] mt-2">{stationName}</h2>
             </div>
-            <button type="button" onClick={onClose} className="nv-btn nv-round" title="Cerrar ventana" aria-label="Cerrar">
+            <button type="button" onClick={onClose} className="nv-btn nv-round !w-9 !h-9 !min-h-9" title="Cerrar ventana" aria-label="Cerrar">
               <X />
             </button>
           </div>
-          <p className="nv-label mt-6">{isRain ? 'Lluvia hoy' : isTemp ? 'Temperatura' : 'Humedad relativa'}</p>
-          <p className="nv-fig text-[42px] mt-2.5">
-            {figure == null || !isFinite(figure) ? '--' : figure.toFixed(isHum ? 0 : 1)}
-            <span className="nv-unit text-[18px] ml-2">{unit}</span>
-          </p>
-          <p className="nv-detail text-[14px] mt-2.5">
-            {category.label} · {category.rangeLabel}
+          <p className="flex items-baseline gap-2 mt-3.5">
+            <span className="nv-fig text-[30px]">{figure == null || !isFinite(figure) ? '--' : figure.toFixed(isHum ? 0 : 1)}</span>
+            <span className="nv-unit text-[15px]">{unit}</span>
+            <span className="nv-detail text-[14px] truncate ml-1">{isRain ? 'de lluvia hoy' : isTemp ? 'de temperatura' : 'de humedad'}</span>
           </p>
         </div>
 
@@ -135,6 +132,7 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
         <div className="nv-inset">
           {isRain && row(Droplet, 'Ahora', reading(num(station.VALORLECTURA ?? 0), 1, 'mm'), 'La última lectura')}
           {row(Activity, 'Estado', isRain ? state(rainingNow ? 'Lloviendo' : 'Sin lluvia', rainingNow) : state('En línea', false))}
+          {row(Gauge, 'Categoría', category.label, category.rangeLabel)}
           {row(Mountain, 'Altitud', `${altitud} msnm`, 'Sabana de Bogotá')}
           {row(MapPin, 'Coordenadas', `${lat}, ${lng}`, 'WGS84')}
           {row(Cpu, 'Tecnología', <span className="block max-w-[150px] truncate">{tecnologia}</span>, `Sensor ${tipoSensor}`)}

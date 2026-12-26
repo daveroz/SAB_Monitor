@@ -34,8 +34,9 @@ steps of warm grey (Nova's muted, earthy palette since 3.2), no frames. What can
 word in ecru (which is for words and figures only); burnt sienna fills the main action and a round button that's on; the
 open tab is clay on the cards' near-black; what floats over the map (the legend, the panels, the round buttons) is kept apart from it by its shadow,
 never a line. Every button with words is a pill; round buttons are discs. Sage means "fine"; clay with a word means
-"needs a look" (rain now, a station raining near you); the map's official IDIGER symbols keep their colours, and the
-base map is turned to greys.
+"needs a look" (rain now, a station raining near you); the stations' triangles are Nova's too since 3.3.1
+(`public/marks/`: the IDIGER's shape and ranges, lit at the foot, in Nova's families a little deeper so that neighbouring ranges differ at 18 px), and the base map is turned to
+greys.
 
 Type is Futura 100 in its four cuts, at Budgetwise's sizes: Bold for the page's title (34) and buttons, Text Medium
 for labels, section titles (13) and switches (12), Text Book for what's read (rows 16, details and notes 13), Medium,
@@ -48,8 +49,8 @@ the display cut, for figures. The page's margin, rows, switches (44 px tall) and
   the city's average. Open, it shows the lowest and highest and the ranges as rows, each with a bar of how many stations
   are in it, the chosen one on a lighter ground.
 - The map's panels (the base map, the radar) are cards with section titles, settings as rows with their switch.
-- A station's card is a dialog over the page dimmed to 72%: its head on the
-  tab's light with its name, its reading and category, and the round button that closes it; then its last six hours
+- A station's card is a dialog over the page dimmed to 72%: its head, as low
+  as the legend's, on the tab's light with its name, its reading and the round button that closes it; then its last six hours
   (since 3.3): rain added up every half hour as columns, temperature and humidity as a line, touch or slide to read a
   moment; then the station itself, one list a step lighter.
 - The six hours come from the SAB as the card opens (`ServletLecturas`). When it has none or doesn't answer, the card

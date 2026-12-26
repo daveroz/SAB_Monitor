@@ -63,7 +63,7 @@ export const RAIN_CATEGORIES: Record<RainCategoryKey, RainCategoryInfo> = {
     color: '#808080',
     bgColor: '#f3f4f6',
     borderColor: '#9ca3af',
-    iconSrc: '/sab-assets/TrianguloGris.png',
+    iconSrc: '/marks/stone.svg',
   },
   low: {
     key: 'low',
@@ -74,7 +74,7 @@ export const RAIN_CATEGORIES: Record<RainCategoryKey, RainCategoryInfo> = {
     color: '#2563eb',
     bgColor: '#eff6ff',
     borderColor: '#60a5fa',
-    iconSrc: '/sab-assets/TrianguloAzul.png',
+    iconSrc: '/marks/navy.svg',
   },
   moderate: {
     key: 'moderate',
@@ -85,7 +85,7 @@ export const RAIN_CATEGORIES: Record<RainCategoryKey, RainCategoryInfo> = {
     color: '#16a34a',
     bgColor: '#f0fdf4',
     borderColor: '#4ade80',
-    iconSrc: '/sab-assets/TrianguloVerde.png',
+    iconSrc: '/marks/moss.svg',
   },
   high: {
     key: 'high',
@@ -96,7 +96,7 @@ export const RAIN_CATEGORIES: Record<RainCategoryKey, RainCategoryInfo> = {
     color: '#ea580c',
     bgColor: '#fff7ed',
     borderColor: '#fb923c',
-    iconSrc: '/sab-assets/TrianguloNaranja.png',
+    iconSrc: '/marks/rust.svg',
   },
   very_high: {
     key: 'very_high',
@@ -107,7 +107,7 @@ export const RAIN_CATEGORIES: Record<RainCategoryKey, RainCategoryInfo> = {
     color: '#7c3aed',
     bgColor: '#f5f3ff',
     borderColor: '#a78bfa',
-    iconSrc: '/sab-assets/TrainguloMorado.png',
+    iconSrc: '/marks/plum.svg',
   },
 };
 
@@ -141,7 +141,7 @@ export const TEMP_CATEGORIES: Record<TempCategoryKey, TempCategoryInfo> = {
     bgColor: '#eff6ff',
     borderColor: '#3b82f6',
     textColor: '#ffffff',
-    iconSrc: '/sab-assets/11.png',
+    iconSrc: '/marks/heather.svg',
   },
   t2: {
     key: 't2',
@@ -153,7 +153,7 @@ export const TEMP_CATEGORIES: Record<TempCategoryKey, TempCategoryInfo> = {
     bgColor: '#eff6ff',
     borderColor: '#60a5fa',
     textColor: '#ffffff',
-    iconSrc: '/sab-assets/12.png',
+    iconSrc: '/marks/navy.svg',
   },
   t3: {
     key: 't3',
@@ -165,7 +165,7 @@ export const TEMP_CATEGORIES: Record<TempCategoryKey, TempCategoryInfo> = {
     bgColor: '#f0f9ff',
     borderColor: '#38bdf8',
     textColor: '#ffffff',
-    iconSrc: '/sab-assets/13.png',
+    iconSrc: '/marks/spruce.svg',
   },
   t4: {
     key: 't4',
@@ -177,7 +177,7 @@ export const TEMP_CATEGORIES: Record<TempCategoryKey, TempCategoryInfo> = {
     bgColor: '#f0fdfa',
     borderColor: '#2dd4bf',
     textColor: '#ffffff',
-    iconSrc: '/sab-assets/14.png',
+    iconSrc: '/marks/moss-deep.svg',
   },
   t5: {
     key: 't5',
@@ -189,7 +189,7 @@ export const TEMP_CATEGORIES: Record<TempCategoryKey, TempCategoryInfo> = {
     bgColor: '#f0fdf4',
     borderColor: '#4ade80',
     textColor: '#ffffff',
-    iconSrc: '/sab-assets/15.png',
+    iconSrc: '/marks/ochre.svg',
   },
   t6: {
     key: 't6',
@@ -201,7 +201,7 @@ export const TEMP_CATEGORIES: Record<TempCategoryKey, TempCategoryInfo> = {
     bgColor: '#fff7ed',
     borderColor: '#fb923c',
     textColor: '#ffffff',
-    iconSrc: '/sab-assets/16.png',
+    iconSrc: '/marks/rust.svg',
   },
   t7: {
     key: 't7',
@@ -213,7 +213,7 @@ export const TEMP_CATEGORIES: Record<TempCategoryKey, TempCategoryInfo> = {
     bgColor: '#fef2f2',
     borderColor: '#f87171',
     textColor: '#ffffff',
-    iconSrc: '/sab-assets/17.png',
+    iconSrc: '/marks/chestnut.svg',
   },
 };
 
@@ -256,10 +256,10 @@ export interface HumidityCategoryInfo {
 }
 
 export const HUMIDITY_CATEGORIES: Record<HumidityCategoryKey, HumidityCategoryInfo> = {
-  h1: { key: 'h1', label: 'Baja / Aire Seco', rangeLabel: '< 40%', color: '#ea580c', iconSrc: '/sab-assets/TrianguloNaranja.png' },
-  h2: { key: 'h2', label: 'Óptima / Confort', rangeLabel: '40% - 60%', color: '#16a34a', iconSrc: '/sab-assets/TrianguloVerde.png' },
-  h3: { key: 'h3', label: 'Húmedo', rangeLabel: '60.1% - 80%', color: '#2563eb', iconSrc: '/sab-assets/TrianguloAzul.png' },
-  h4: { key: 'h4', label: 'Muy Húmedo / Saturado', rangeLabel: '> 80%', color: '#7c3aed', iconSrc: '/sab-assets/TrainguloMorado.png' },
+  h1: { key: 'h1', label: 'Baja / Aire Seco', rangeLabel: '< 40%', color: '#ea580c', iconSrc: '/marks/rust.svg' },
+  h2: { key: 'h2', label: 'Óptima / Confort', rangeLabel: '40% - 60%', color: '#16a34a', iconSrc: '/marks/moss.svg' },
+  h3: { key: 'h3', label: 'Húmedo', rangeLabel: '60.1% - 80%', color: '#2563eb', iconSrc: '/marks/spruce-deep.svg' },
+  h4: { key: 'h4', label: 'Muy Húmedo / Saturado', rangeLabel: '> 80%', color: '#7c3aed', iconSrc: '/marks/navy.svg' },
 };
 
 export function classifyHumidity(hum: number | null | undefined): HumidityCategoryInfo {
