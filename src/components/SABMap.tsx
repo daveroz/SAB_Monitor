@@ -32,6 +32,7 @@ import {
   isCurrentlyRaining,
   formatReadingDateTime,
 } from '../utils/sabLogic';
+import { T } from '../i18n';
 
 interface SABMapProps {
   stations: Station[];
@@ -237,7 +238,7 @@ export const SABMap: React.FC<SABMapProps> = ({
   // Get current user GPS location and pinpoint on map
   const handleGetLocation = useCallback((shouldCenterAndZoom: boolean = false, silent: boolean = false) => {
     if (typeof window === 'undefined' || !navigator.geolocation) {
-      setLocationError('Tu dispositivo o navegador no soporta geolocalización GPS.');
+      setLocationError(T('Tu dispositivo o navegador no soporta geolocalización GPS.'));
       setTimeout(() => setLocationError(null), 5000);
       return;
     }
@@ -262,7 +263,7 @@ export const SABMap: React.FC<SABMapProps> = ({
 
           if (latitude === null || longitude === null) {
             setLocatingState(false);
-            setLocationError('No se pudieron leer coordenadas GPS válidas.');
+            setLocationError(T('No se pudieron leer coordenadas GPS válidas.'));
             setTimeout(() => setLocationError(null), 5000);
             return;
           }
@@ -326,16 +327,16 @@ export const SABMap: React.FC<SABMapProps> = ({
 
           marker.bindPopup(`
             <div class="px-4 pt-3.5 pb-3 min-w-[220px]">
-              <div class="nv-section">Tu ubicación</div>
+              <div class="nv-section">${T('Tu ubicación')}</div>
               <div class="mt-3 flex justify-between gap-4 text-[13px]">
-                <span class="text-[var(--muted)]">Coordenadas</span>
+                <span class="text-[var(--muted)]">${T('Coordenadas')}</span>
                 <span class="text-[var(--text)]">${latitude.toFixed(5)}, ${longitude.toFixed(5)}</span>
               </div>
               <div class="mt-2 flex justify-between gap-4 text-[13px]">
-                <span class="text-[var(--muted)]">Precisión</span>
+                <span class="text-[var(--muted)]">${T('Precisión')}</span>
                 <span class="text-[var(--text)]">±${Math.round(accuracy)} m</span>
               </div>
-              <div class="nv-hint mt-2.5">Tu posición entre las estaciones del SAB.</div>
+              <div class="nv-hint mt-2.5">${T('Tu posición entre las estaciones del SAB.')}</div>
             </div>
           `);
 
@@ -377,7 +378,7 @@ export const SABMap: React.FC<SABMapProps> = ({
               // User is outside Bogotá (e.g. testing from another city or abroad)
               const km = Math.round(distToBogota / 1000);
               setLocationError(
-                `Tu GPS está a ${km} km de Bogotá. Mostrando las estaciones del SAB en Bogotá.`
+                T('Tu GPS está a {km} km de Bogotá. Mostrando las estaciones del SAB en Bogotá.', { km })
               );
               setTimeout(() => setLocationError(null), 6000);
             }
@@ -385,18 +386,18 @@ export const SABMap: React.FC<SABMapProps> = ({
         } catch (err) {
           console.error('Error handling GPS position:', err);
           setLocatingState(false);
-          setLocationError('Error al procesar coordenadas GPS.');
+          setLocationError(T('Error al procesar coordenadas GPS.'));
           setTimeout(() => setLocationError(null), 5000);
         }
       },
       (err) => {
         setLocatingState(false);
         if (silent) return;
-        let msg = 'No se pudo obtener tu ubicación GPS.';
+        let msg = T('No se pudo obtener tu ubicación GPS.');
         if (err.code === err.PERMISSION_DENIED) {
-          msg = 'Permiso denegado. Habilita el permiso de ubicación en tu navegador.';
+          msg = T('Permiso denegado. Habilita el permiso de ubicación en tu navegador.');
         } else if (err.code === err.TIMEOUT) {
-          msg = 'Se agotó el tiempo de espera al buscar tu señal GPS.';
+          msg = T('Se agotó el tiempo de espera al buscar tu señal GPS.');
         }
         setLocationError(msg);
         setTimeout(() => setLocationError(null), 5000);
@@ -747,7 +748,7 @@ export const SABMap: React.FC<SABMapProps> = ({
 
       const marker = L.marker([station.LATITUD, station.LONGITUD], {
         icon: customIcon,
-        title: station.ESTACION || 'Estación',
+        title: station.ESTACION || T('Estación'),
         riseOnHover: true,
       });
 
@@ -757,7 +758,7 @@ export const SABMap: React.FC<SABMapProps> = ({
           ? `${(Number(station.VALORLECTURA) || 0).toFixed(1)} °C`
           : currentSensorType === 2
           ? `${station.VALORLECTURA ?? 0} %`
-          : `Acumulado: ${station.ACUMULADODIA ?? 0} mm`;
+          : T('Acumulado: {n} mm', { n: station.ACUMULADODIA ?? 0 });
 
       marker.bindTooltip(
         `<div class="sab-tip">
@@ -809,7 +810,7 @@ export const SABMap: React.FC<SABMapProps> = ({
       <div
         ref={mapContainerRef}
         className="w-full h-full z-0 outline-none focus:outline-none focus:ring-0 select-none"
-        aria-label="Mapa de Bogotá"
+        aria-label={T('Mapa de Bogotá')}
       />
       {/* A faint veil of the stage's haze over the map, under the stations */}
 
@@ -823,8 +824,8 @@ export const SABMap: React.FC<SABMapProps> = ({
             setShowRadarControls(false);
           }}
           className={`nv-btn nv-round nv-float ${showBasemapMenu ? 'nv-lit' : ''}`}
-          title="Cambiar mapa base"
-          aria-label="Cambiar mapa base"
+          title={T('Cambiar mapa base')}
+          aria-label={T('Cambiar mapa base')}
           aria-expanded={showBasemapMenu}
         >
           <Layers />
@@ -835,8 +836,8 @@ export const SABMap: React.FC<SABMapProps> = ({
           onClick={() => handleGetLocation(true)}
           disabled={isLocating}
           className={`nv-btn nv-round nv-float ${hasLocation && !isLocating ? 'nv-lit' : ''}`}
-          title="Mi ubicación GPS actual"
-          aria-label="Obtener mi ubicación GPS"
+          title={T('Mi ubicación GPS actual')}
+          aria-label={T('Obtener mi ubicación GPS')}
         >
           {isLocating ? <Loader2 className="animate-spin" /> : hasLocation ? <LocateFixed /> : <Locate />}
         </button>
@@ -845,8 +846,8 @@ export const SABMap: React.FC<SABMapProps> = ({
           type="button"
           onClick={handleResetView}
           className="nv-btn nv-round nv-float"
-          title="Centrar en Bogotá"
-          aria-label="Centrar en Bogotá"
+          title={T('Centrar en Bogotá')}
+          aria-label={T('Centrar en Bogotá')}
         >
           <Compass />
         </button>
@@ -858,8 +859,8 @@ export const SABMap: React.FC<SABMapProps> = ({
             setShowBasemapMenu(false);
           }}
           className={`nv-btn nv-round nv-float ${showRadarControls ? 'nv-lit' : ''}`}
-          title="Ajustes de Radar Meteorológico"
-          aria-label="Ajustes del radar"
+          title={T('Ajustes de Radar Meteorológico')}
+          aria-label={T('Ajustes del radar')}
           aria-expanded={showRadarControls}
         >
           <Sliders />
@@ -878,29 +879,29 @@ export const SABMap: React.FC<SABMapProps> = ({
 
         {showBasemapMenu && (
           <div className="nv-card pointer-events-auto w-full max-w-[300px] px-4 pt-5 pb-4 animate-fade-in">
-            <p className="nv-section pb-3">Mapa</p>
+            <p className="nv-section pb-3">{T('Mapa')}</p>
             <Segmented
-              label="Mapa base"
+              label={T('Mapa base')}
               value={currentBasemap}
               onChange={(v) => setCurrentBasemap(v)}
               options={Object.entries(BASEMAP_TILES).map(([key, config]) => ({
                 value: key as keyof typeof BASEMAP_TILES,
-                label: key === 'satellite' ? 'Satélite' : config.name,
+                label: key === 'satellite' ? T('Satélite') : T(config.name),
               }))}
             />
-            <p className="nv-hint pt-3">Oscuro deja ver mejor las estaciones y el radar.</p>
+            <p className="nv-hint pt-3">{T('Oscuro deja ver mejor las estaciones y el radar.')}</p>
           </div>
         )}
 
         {showRadarControls && (
           <div className="nv-card pointer-events-auto w-full max-w-[300px] pt-5 pb-4 text-[var(--text-soft)] animate-fade-in">
             <div className="flex items-center justify-between px-4 pb-3">
-              <p className="nv-section">Radar IDIGER</p>
+              <p className="nv-section">{T('Radar IDIGER')}</p>
               <button
                 type="button"
                 onClick={() => setShowRadarControls(false)}
                 className="text-[var(--off)] hover:text-[var(--on)] cursor-pointer -m-2 p-2"
-                aria-label="Cerrar"
+                aria-label={T('Cerrar')}
               >
                 <X className="w-[18px] h-[18px]" />
               </button>
@@ -908,15 +909,15 @@ export const SABMap: React.FC<SABMapProps> = ({
 
             <div className="px-4">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[16px] text-[var(--text)]">Reflectividad</span>
+                <span className="text-[16px] text-[var(--text)]">{T('Reflectividad')}</span>
                 <Segmented
                   className="w-[120px] shrink-0"
-                  label="Reflectividad del radar"
+                  label={T('Reflectividad del radar')}
                   value={showRadar ? 'on' : 'off'}
                   onChange={(v) => onToggleRadar(v === 'on')}
                   options={[
-                    { value: 'off', label: 'No' },
-                    { value: 'on', label: 'Sí' },
+                    { value: 'off', label: T('No') },
+                    { value: 'on', label: T('Sí') },
                   ]}
                 />
               </div>
@@ -924,7 +925,7 @@ export const SABMap: React.FC<SABMapProps> = ({
               {showRadar && (
                 <div className="pt-4">
                   <div className="flex justify-between items-baseline">
-                    <span className="nv-label">Opacidad de la nube</span>
+                    <span className="nv-label">{T('Opacidad de la nube')}</span>
                     <span className="nv-fig text-[14px]">{Math.round(radarOpacity * 100)}%</span>
                   </div>
                   <input
@@ -936,21 +937,21 @@ export const SABMap: React.FC<SABMapProps> = ({
                     onChange={(e) => onChangeRadarOpacity(parseFloat(e.target.value))}
                     className="nv-slider mt-1"
                     style={{ '--fill': `${((radarOpacity - 0.1) / 0.9) * 100}%` } as React.CSSProperties}
-                    aria-label="Opacidad de la nube"
+                    aria-label={T('Opacidad de la nube')}
                   />
                 </div>
               )}
 
               <div className="flex items-center justify-between gap-3 pt-4">
-                <span className="text-[16px] text-[var(--text)]">Localidades</span>
+                <span className="text-[16px] text-[var(--text)]">{T('Localidades')}</span>
                 <Segmented
                   className="w-[120px] shrink-0"
-                  label="Polígonos de localidades"
+                  label={T('Polígonos de localidades')}
                   value={showLocalidades ? 'on' : 'off'}
                   onChange={(v) => setShowLocalidades(v === 'on')}
                   options={[
-                    { value: 'off', label: 'No' },
-                    { value: 'on', label: 'Sí' },
+                    { value: 'off', label: T('No') },
+                    { value: 'on', label: T('Sí') },
                   ]}
                 />
               </div>
@@ -961,9 +962,9 @@ export const SABMap: React.FC<SABMapProps> = ({
             <div className="flex items-center gap-3 px-4 pt-4">
               <span className="nv-dot" />
               <span className="flex-1 min-w-0">
-                <span className="block text-[14px] text-[var(--text)]">En vivo, cada 45 s</span>
+                <span className="block text-[14px] text-[var(--text)]">{T('En vivo, cada 45 s')}</span>
                 {radarScanTime && (
-                  <span className="block text-[12px] text-[var(--muted)] mt-1">Último escaneo {radarScanTime}</span>
+                  <span className="block text-[12px] text-[var(--muted)] mt-1">{T('Último escaneo {time}', { time: radarScanTime })}</span>
                 )}
               </span>
               {onRefreshRadar && (
@@ -975,8 +976,8 @@ export const SABMap: React.FC<SABMapProps> = ({
                     setTimeout(() => setIsRadarRefreshing(false), 1200);
                   }}
                   className="nv-btn nv-round"
-                  title="Refrescar capa de radar ahora"
-                  aria-label="Actualizar el radar"
+                  title={T('Refrescar capa de radar ahora')}
+                  aria-label={T('Actualizar el radar')}
                 >
                   <RefreshCw className={isRadarRefreshing ? 'animate-spin' : ''} />
                 </button>
@@ -989,14 +990,14 @@ export const SABMap: React.FC<SABMapProps> = ({
               className="w-full flex items-center justify-between px-4 pt-4 text-[13px] text-[var(--muted)] hover:text-[var(--on)] cursor-pointer"
               aria-expanded={showRadarScale}
             >
-              <span>Escala de reflectividad (dBZ)</span>
+              <span>{T('Escala de reflectividad (dBZ)')}</span>
               {showRadarScale ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </button>
             {showRadarScale && (
               <div className="mx-4 mt-3 p-2 bg-[var(--raised)] flex justify-center">
                 <img
                   src="/sab-assets/barraRadar.png"
-                  alt="Escala de reflectividad radar IDIGER (dBZ)"
+                  alt={T('Escala de reflectividad radar IDIGER (dBZ)')}
                   className="max-h-48 object-contain"
                 />
               </div>
@@ -1029,13 +1030,13 @@ export const SABMap: React.FC<SABMapProps> = ({
                 value: 'live',
                 icon: <Radio />,
                 label: radarFrames[radarFrames.length - 1]?.timeStr || radarScanTime || '--:--',
-                title: 'En vivo',
+                title: T('En vivo'),
               },
               {
                 value: 'loop',
                 icon: isPlayingRadar ? <Pause /> : <Play />,
                 label: radarFrames[activeFrameIndex]?.timeStr || '--:--',
-                title: 'Animado (2×)',
+                title: T('Animado (2×)'),
               },
             ]}
           />

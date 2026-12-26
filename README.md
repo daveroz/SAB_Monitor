@@ -77,6 +77,16 @@ phone's setting). Every chart starts with Nova's brief flash, at its speed. With
   legend card (`StationLegendTable.tsx`), a station's card (`StationDetailsModal.tsx`), and the tab bar (Lluvias,
   Temperatura, Humedad) in `App.tsx`.
 
+## Spanish and English
+
+The app speaks Spanish when the phone is set to Spanish (any region) and English otherwise (since 3.5), notifications
+included. On Android 13 and later its own language can be set in Settings, Apps, SAB Monitor, Language. There's no switch
+in the app. What the SAB sends (stations, localities, technologies) stays as it comes.
+
+- `src/i18n.ts`: the English for every phrase (the Spanish is the key) and which language to show; `src/i18n.test.ts`
+  checks none is missing: `node --test src/i18n.test.ts`.
+- `assets/android-native/Lang.java`: the notifications' words, and the phone's language for the page.
+
 ## The temperature and humidity notification
 
 A notification that stays in the shade with the temperature and humidity at the stations nearest to you (and their

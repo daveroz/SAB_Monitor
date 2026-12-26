@@ -216,14 +216,25 @@ final class RainChecker {
         return "Lluvia muy fuerte";
     }
 
+    /** A status in English, for the alert (it's kept and compared in Spanish). */
+    private static String english(String status) {
+        switch (status) {
+            case "Lluvia leve": return "Light rain";
+            case "Lluvia moderada": return "Moderate rain";
+            case "Lluvia fuerte": return "Heavy rain";
+            case "Lluvia muy fuerte": return "Very heavy rain";
+            default: return "Rain";
+        }
+    }
+
     private static void notifyUser(Context ctx, String status, JSONObject station) {
         NotificationManagerCompat nm = NotificationManagerCompat.from(ctx);
         if (!nm.areNotificationsEnabled()) return;
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel ch = new NotificationChannel(
-                CHANNEL_ID, "Alertas de lluvia", NotificationManager.IMPORTANCE_HIGH);
-            ch.setDescription("Aviso cuando empieza a llover cerca de ti");
+                CHANNEL_ID, Lang.t(ctx, "Alertas de lluvia", "Rain alerts"), NotificationManager.IMPORTANCE_HIGH);
+            ch.setDescription(Lang.t(ctx, "Aviso cuando empieza a llover cerca de ti", "Tells you when it starts raining near you"));
             ctx.getSystemService(NotificationManager.class).createNotificationChannel(ch);
         }
 
@@ -231,15 +242,15 @@ final class RainChecker {
         PendingIntent pi = PendingIntent.getActivity(
             ctx, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-        String name = station.optString("ESTACION", "cercana");
+        String name = station.optString("ESTACION", Lang.t(ctx, "cercana", "nearby"));
         String loc = station.optString("LOCALIDAD", "Bogotá");
         int icon = ctx.getResources().getIdentifier("ic_stat_rain", "drawable", ctx.getPackageName());
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL_ID)
             .setSmallIcon(icon != 0 ? icon : android.R.drawable.ic_dialog_info)
             .setColor(0xFFC18B68)
-            .setContentTitle(status)
-            .setContentText("Estación " + name + " (" + loc + ")")
+            .setContentTitle(Lang.t(ctx, status, english(status)))
+            .setContentText(Lang.t(ctx, "Estación ", "Station ") + name + " (" + loc + ")")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentIntent(pi);

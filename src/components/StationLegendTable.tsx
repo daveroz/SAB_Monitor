@@ -12,6 +12,7 @@ import { SensorTypeId, Station } from '../types/sab';
 import { rainStatusText } from '../utils/rainStatus';
 import { Motion, touchedAt } from '../nova/kit';
 import { TONE } from '../nova/Chart';
+import { T } from '../i18n';
 
 interface StationLegendTableProps {
   currentSensorType: SensorTypeId;
@@ -160,8 +161,8 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
       >
         <img src={icon} alt="" className="w-[18px] h-[18px] object-contain shrink-0" />
         <span className="w-[112px] shrink-0">
-          <span className="nv-name block">{name}</span>
-          <span className="nv-detail block">{detail}</span>
+          <span className="nv-name block">{T(name)}</span>
+          <span className="nv-detail block">{T(detail)}</span>
         </span>
         <span className="nv-rank">{count > 0 && <i style={{ '--share': (count / most).toFixed(4) } as React.CSSProperties} />}</span>
         <span className={`nv-value w-7 !pl-0 ${count === 0 ? '!text-[var(--dim)]' : ''}`}>{count}</span>
@@ -179,7 +180,7 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
     if (!nearest) return null;
     if (currentSensorType === 5) {
       const word = rainStatusText(nearest).replace(/^Lluvia /, '');
-      return word.charAt(0).toUpperCase() + word.slice(1);
+      return T(word.charAt(0).toUpperCase() + word.slice(1));
     }
     const raw = currentSensorType === 1 ? nearest.VALORLECTURA : nearest.VALORLECTURA ?? nearest.HUMEDAD;
     const v = raw == null || (raw as unknown) === '' ? NaN : Number(raw);
@@ -205,10 +206,10 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
       : [['Donde más ha llovido', stats.maxRainStation]];
   const places = (where as Array<[string, Station | null]>)
     .filter(([, s]) => s)
-    .map(([what, s]) => `${what}: ${named(s!.LOCALIDAD || 'Bogotá')}`)
+    .map(([what, s]) => `${T(what)}: ${named(s!.LOCALIDAD || 'Bogotá')}`)
     .join(' · ');
 
-  const only = onlyRaining && currentSensorType === 5 ? 'Lloviendo ahora' : ranges.find((c) => c.key === selectedCategory)?.label;
+  const only = onlyRaining && currentSensorType === 5 ? T('Lloviendo ahora') : T(ranges.find((c) => c.key === selectedCategory)?.label ?? '');
   const Chevron = isCollapsed ? ChevronUp : ChevronDown;
 
   return (
@@ -221,14 +222,14 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
           className={`nv-cell pl-4 !flex-none ${currentSensorType === 5 ? 'w-[34%]' : 'w-[27%]'}`}
           disabled={isLocatingGps && !nearest}
           onClick={() => (nearest ? onSelectStation(nearest) : onTriggerGps())}
-          title={nearest ? `Estación más cercana: ${nearest.ESTACION || 'Estación'} (${nearestDistance})` : 'Detectar la estación más cercana por GPS'}
+          title={nearest ? T('Estación más cercana: {name} ({distance})', { name: nearest.ESTACION || T('Estación'), distance: nearestDistance ?? '' }) : T('Detectar la estación más cercana por GPS')}
         >
           <span className="nv-label">
             {nearest ? <Navigation /> : isLocatingGps ? <Loader2 className="animate-spin" /> : <MapPin />}
-            Cerca
+            {T('Cerca')}
           </span>
           <span className="nv-fig">
-            {near ?? (isLocatingGps ? 'Ubicando' : 'Ubicar')}
+            {near ?? (isLocatingGps ? T('Ubicando') : T('Ubicar'))}
             {nearRaining && <span className="nv-dot nv-attention inline-block ml-1.5 align-middle" />}
           </span>
         </button>
@@ -236,12 +237,12 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
           type="button"
           onClick={() => setIsCollapsed(!isCollapsed)}
           className="flex-1 min-w-0 flex items-center pr-3.5"
-          title={isCollapsed ? 'Expandir leyenda' : 'Colapsar leyenda'}
+          title={isCollapsed ? T('Expandir leyenda') : T('Colapsar leyenda')}
           aria-expanded={!isCollapsed}
         >
           {figures.map(([name, v]) => (
             <span key={name} className="nv-cell">
-              <span className="nv-label">{name}</span>
+              <span className="nv-label">{T(name)}</span>
               <span className="nv-fig">{v}</span>
             </span>
           ))}
@@ -250,8 +251,8 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
       </div>
 
       {isCollapsed && hasFilterActive && (
-        <button type="button" onClick={onResetFilters} className="w-full flex items-center gap-2 pl-4 pr-3.5 h-10 text-left" title="Quitar el filtro">
-          <span className="nv-hint flex-1 truncate">Solo: {only}</span>
+        <button type="button" onClick={onResetFilters} className="w-full flex items-center gap-2 pl-4 pr-3.5 h-10 text-left" title={T('Quitar el filtro')}>
+          <span className="nv-hint flex-1 truncate">{T('Solo: {what}', { what: only })}</span>
           <X className="w-[18px] h-[18px] text-[var(--soft)] shrink-0" />
         </button>
       )}
@@ -261,21 +262,21 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
           {places && <p className="nv-hint px-4 pt-3.5">{places}</p>}
           {currentSensorType === 1 && (
             <>
-              <p className="nv-section px-4 pt-5 pb-1">Estaciones por rango</p>
-              {tempCategories.map((c) => rangeRow(c.key, c.icon, c.range.replace(/°C/g, '°').replace(' - ', ' a '), c.label, c.count))}
+              <p className="nv-section px-4 pt-5 pb-1">{T('Estaciones por rango')}</p>
+              {tempCategories.map((c) => rangeRow(c.key, c.icon, c.range.replace(/°C/g, '°').replace(' - ', T(' a ')), c.label, c.count))}
             </>
           )}
 
           {currentSensorType === 2 && (
             <>
-              <p className="nv-section px-4 pt-5 pb-1">Estaciones por rango</p>
-              {humidityCategories.map((c) => rangeRow(c.key, c.icon, c.range.replace(' - ', ' a '), c.label, c.count))}
+              <p className="nv-section px-4 pt-5 pb-1">{T('Estaciones por rango')}</p>
+              {humidityCategories.map((c) => rangeRow(c.key, c.icon, c.range.replace(' - ', T(' a ')), c.label, c.count))}
             </>
           )}
 
           {currentSensorType === 5 && (
             <>
-              <p className="nv-section px-4 pt-5 pb-1">Ahora</p>
+              <p className="nv-section px-4 pt-5 pb-1">{T('Ahora')}</p>
               <button
                 type="button"
                 onClick={onToggleOnlyRaining}
@@ -288,18 +289,18 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
                   className={`w-[18px] h-[18px] shrink-0 ${stats.activeRainingCount > 0 ? 'animate-blink' : ''}`}
                 />
                 <span className="nv-words">
-                  <span className="nv-name block">Lloviendo ahora</span>
+                  <span className="nv-name block">{T('Lloviendo ahora')}</span>
                   <span className="nv-detail block">
                     {stats.activeRainingCount > 0
-                      ? `${stats.activeRainingCount} registrando lluvia en este momento`
-                      : 'Ninguna estación registra lluvia en este minuto'}
+                      ? T('{n} registrando lluvia en este momento', { n: stats.activeRainingCount })
+                      : T('Ninguna estación registra lluvia en este minuto')}
                   </span>
                 </span>
                 <span className="nv-value">{stats.activeRainingCount}</span>
                 <span className={`nv-dot ${stats.activeRainingCount > 0 ? 'nv-attention' : ''}`} />
                 {onlyRaining && <Check className="w-[18px] h-[18px] text-[var(--light-key)] shrink-0" />}
               </button>
-              <p className="nv-section px-4 pt-8 pb-1">Estaciones por lluvia de hoy</p>
+              <p className="nv-section px-4 pt-8 pb-1">{T('Estaciones por lluvia de hoy')}</p>
               {rainCategories.map((c) => rangeRow(c.key, c.icon, c.label, c.sublabel, c.count))}
             </>
           )}
@@ -308,11 +309,11 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
             <div className="px-4 pt-3">
               <button type="button" onClick={onResetFilters} className="nv-btn w-full">
                 <RotateCcw className="!w-4 !h-4" />
-                Quitar filtros
+                {T('Quitar filtros')}
               </button>
             </div>
           )}
-          <p className="nv-hint px-4 pt-3">Toca un rango para ver solo esas estaciones en el mapa.</p>
+          <p className="nv-hint px-4 pt-3">{T('Toca un rango para ver solo esas estaciones en el mapa.')}</p>
         </div>
       )}
     </div>

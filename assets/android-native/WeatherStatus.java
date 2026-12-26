@@ -41,14 +41,14 @@ final class WeatherStatus {
             ? String.format(Locale.US, "%.1f °C", temp.optDouble("VALORLECTURA")) : "-- °C";
         String humText = hum != null
             ? String.format(Locale.US, "%d %%", Math.round(hum.optDouble("VALORLECTURA"))) : "-- %";
-        String title = tempText + "  •  Humedad " + humText;
+        String title = tempText + "  •  " + Lang.t(ctx, "Humedad ", "Humidity ") + humText;
         // where the readings are from: the localidad alone, not the station (its name only when it has no localidad)
         String text;
         String big = null;
         if (temp == null || hum == null || place(temp).equalsIgnoreCase(place(hum))) {
             text = place(temp != null ? temp : hum);
         } else {
-            text = "Temp.: " + place(temp) + "  ·  Humedad: " + place(hum);
+            text = "Temp.: " + place(temp) + Lang.t(ctx, "  ·  Humedad: ", "  ·  Humidity: ") + place(hum);
         }
         long now = System.currentTimeMillis();
         try {
@@ -71,7 +71,7 @@ final class WeatherStatus {
     static Notification current(Context ctx) {
         SharedPreferences p = ctx.getSharedPreferences(RainChecker.PREFS, Context.MODE_PRIVATE);
         String title = p.getString(KEY_TITLE, null);
-        if (title == null) return build(ctx, "SAB Monitor", "Buscando la estación más cercana…", null, 0);
+        if (title == null) return build(ctx, "SAB Monitor", Lang.t(ctx, "Buscando la estación más cercana…", "Looking for the nearest station…"), null, 0);
         return build(ctx, title, p.getString(KEY_TEXT, ""), p.getString(KEY_BIG, null), p.getLong(KEY_POSTED, 0));
     }
 
@@ -91,8 +91,9 @@ final class WeatherStatus {
     static void ensureChannel(Context ctx) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel ch = new NotificationChannel(
-                CHANNEL_ID, "Temperatura y humedad", NotificationManager.IMPORTANCE_LOW);
-            ch.setDescription("Notificación fija con la temperatura y humedad cerca de ti");
+                CHANNEL_ID, Lang.t(ctx, "Temperatura y humedad", "Temperature and humidity"), NotificationManager.IMPORTANCE_LOW);
+            ch.setDescription(Lang.t(ctx, "Notificación fija con la temperatura y humedad cerca de ti",
+                "Ongoing notification with the temperature and humidity near you"));
             ch.setShowBadge(false);
             ctx.getSystemService(NotificationManager.class).createNotificationChannel(ch);
         }

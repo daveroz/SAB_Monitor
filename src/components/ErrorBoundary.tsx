@@ -1,5 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { T } from '../i18n';
 
 interface Props {
   children: ReactNode;
@@ -39,11 +40,11 @@ export class ErrorBoundary extends Component<Props, State> {
                 <AlertTriangle className="!text-[var(--amber)]" />
               </span>
               <div>
-                <h1 className="nv-title !text-[15px]">Algo falló</h1>
-                <p className="nv-sub">La app se detuvo al cargar los datos.</p>
+                <h1 className="nv-title !text-[15px]">{T('Algo falló')}</h1>
+                <p className="nv-sub">{T('La app se detuvo al cargar los datos.')}</p>
               </div>
             </div>
-            <p className="nv-hint pt-5">Recárgala para volver a los datos en vivo.</p>
+            <p className="nv-hint pt-5">{T('Recárgala para volver a los datos en vivo.')}</p>
             {this.state.error && (
               <div className="mt-4 p-3 rounded-xl bg-black/50 shadow-[inset_0_0_0_1px_var(--edge)] text-[11px] text-left text-[var(--muted)] overflow-x-auto max-h-32">
                 {this.state.error.message}
@@ -51,7 +52,7 @@ export class ErrorBoundary extends Component<Props, State> {
             )}
             <button type="button" onClick={this.handleReset} className="nv-btn nv-rim nv-lit w-full mt-5">
               <RefreshCw />
-              Recargar
+              {T('Recargar')}
             </button>
           </div>
         </div>
