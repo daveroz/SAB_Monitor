@@ -27,33 +27,46 @@ signed with another key (an older build): uninstall it once and install the new 
 
 Install on a phone: allow "install unknown apps", then open the APK.
 
-## The look: Nova 2, the driver display
+## The look: Nova
 
-Since 3.0 the app is drawn in [Nova 2](https://github.com/daveroz/Nova_Visuals), the driver display: black and steps
-of grey, square corners, thin grey frames, one accent (clay #C18B68) on what's chosen and on the line under a figure.
-Sage means "fine"; clay with a word means "needs a look" (rain now, a station raining near you); the map's official
-IDIGER symbols keep their colours, and the base map is turned to greys. Futura 100: bold spaced capitals for what acts
-and names, sentences for what's read.
+The app is drawn in [Nova](https://github.com/daveroz/Nova_Visuals) as of 26 December 2026 (since 3.1): black and
+steps of grey, no frames. What can be tapped sits on a lighter ground, what's chosen on a lighter one still with its
+word in clay; what floats over the map (the legend, the panels, the round buttons) is kept apart from it by its shadow,
+never a line. Every button with words is a pill; round buttons are discs. Sage means "fine"; clay with a word means
+"needs a look" (rain now, a station raining near you); the map's official IDIGER symbols keep their colours, and the
+base map is turned to greys.
 
-A station's card is one list: first its reading (today's rain and the latest reading, whether it's raining, and the
-category with its range; or the temperature or humidity, the station's state and the category), then the station
-itself (altitude, coordinates, technology, last report). Until 3.0.5 the reading sat above the list as a driver
-display, the figure with four framed readouts round it. Changing tab, a light glides along the tab bar; a switch's frame slides to your choice with a glint
-through it; a round button's ring lights once round. Buttons, tabs and switches give a light tick (the phone's own
-touch feedback, so it follows the phone's setting). With "remove animations" on, nothing moves.
+Type is Futura 100 in its four cuts, at Budgetwise's sizes: Bold for the page's title (34) and buttons, Text Medium
+for labels, section titles (13) and switches (12), Text Book for what's read (rows 16, details and notes 13), Medium,
+the display cut, for figures. The page's margin, rows, switches (44 px tall) and dialogs are Budgetwise's.
 
-- `src/index.css`: Nova's tokens and kit (its `tokens/nova.css`, prefixed `nv-`): cards, buttons, readings, lists,
-  the switch, the slider, the bars and tab bar, the driver display; Tailwind's colours and corners mapped to Nova's.
-- `src/nova/`: `motion.js` (Nova's motion, as in Nova_Visuals), `kit.ts` (the tick, the touch's time, the ring),
-  `Readout.tsx` (a display's framed readout; kept with Nova's kit, unused since 3.0.5), `Segmented.tsx` (the switch: tap or swipe).
+- The head: kicker, the page's title, a line, and the refresh button opposite; then what matters now as readings on
+  the ground, the nearest station's a button.
+- The legend: a card over the foot of the map; open, it shows today's lowest, average and highest (in the figures'
+  face) and the ranges as rows, the chosen one on a lighter ground with its name in clay.
+- The map's panels (the base map, the radar) are cards with section titles, settings as rows with their switch.
+- A station's card is a dialog over the page dimmed to 72%: its head with the round button that closes it, then one
+  list a step lighter: its reading (today's rain and the latest reading, whether it's raining, the category; or the
+  temperature or humidity, the station's state and the category), then the station itself.
+
+Changing tab, a white light glides along the tab bar and the head puts itself together: the title wipes in, the
+kicker and the line light up, the readings arrive one after another, all within 1.2 s of the touch. A round button's
+edge lights once round. Buttons, tabs and switches give a light tick (the phone's own touch feedback, so it follows the
+phone's setting). With "remove animations" on, nothing moves.
+
+- `src/index.css`: Nova's tokens and kit (its `tokens/nova.css`, prefixed `nv-`): cards, dialogs, buttons, readings,
+  lists, the switch, the slider, the tab bar; Tailwind's colours and corners mapped to Nova's.
+- `src/nova/`: `motion.js` (Nova's motion, as in Nova_Visuals), `kit.ts` (the tick, the touch's time, the head
+  assembling), `Segmented.tsx` (the switch: tap or swipe).
 - `assets/android-native/FeelPlugin.java`: the tick, through Android's haptic feedback.
-- `public/fonts/`: Futura 100 Text Medium and Bold, never in the repository (since 3.0.6): it's a licensed face, so
-  `.github/futura100.tar.enc` holds the two cuts locked with AES-256 and the APK build unlocks them here with the
-  `FUTURA100_KEY` secret, the same one the other Nova apps use. Without them (a local build, a build without the
-  secret) the app shows the system's sans.
-- The page: `Header.tsx` (kicker, name, a line, refresh; framed readings), the map with its round buttons and panels
-  (`SABMap.tsx`), the legend card (`StationLegendTable.tsx`), a station's card (`StationDetailsModal.tsx`), and the
-  tab bar (Lluvias, Temperatura, Humedad) in `App.tsx`.
+- `public/fonts/`: Futura 100 (Text Book, Text Medium, Bold, Medium), never in the repository: it's a licensed face,
+  so `.github/futura100.tar.enc` holds the four cuts locked with AES-256 (the same web cuts as Budgetwise's) and the
+  APK build unlocks them here with the `FUTURA100_KEY` secret, the same one the other Nova apps use. Without them (a
+  local build, a build without the secret) the app shows Jost (`public/fonts/jost/`, an open face drawn after
+  Futura).
+- The page: `Header.tsx` (the head and its readings), the map with its round buttons and panels (`SABMap.tsx`), the
+  legend card (`StationLegendTable.tsx`), a station's card (`StationDetailsModal.tsx`), and the tab bar (Lluvias,
+  Temperatura, Humedad) in `App.tsx`.
 
 ## The temperature and humidity notification
 

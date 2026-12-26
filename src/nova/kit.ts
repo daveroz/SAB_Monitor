@@ -1,21 +1,25 @@
 /*
- * Nova 2 for SAB Monitor's React code: the tick under the finger, the time of the touch that every animation is
- * timed from, and the light that runs (a glint through a switch's frame, a light round a round button's ring, a light
- * gliding along the tab bar). The animations are motion.js's (window.Motion), the same as Nova_Visuals' web kit.
+ * Nova for SAB Monitor's React code: the tick under the finger, the time of the touch that every animation is timed
+ * from, the light that runs (round a round button's edge, along the tab bar) and the head assembling itself when a tab
+ * opens. The animations are motion.js's (window.Motion), the same as Nova_Visuals' web kit.
  */
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import './motion.js';
 
 export type Feel = 'tap' | 'switch' | 'step';
 
+type Els = Element | Iterable<Element> | null | undefined;
 interface MotionApi {
   at(t: number | undefined, fn: () => void): void;
-  boot(el: Element, format: (n: number) => string): void;
-  countUp(el: Element, format: (n: number) => string, delay?: number, duration?: number): void;
-  glint(el: Element): void;
+  countUp(el: Element, format: (n: number) => string, delay?: number, duration?: number, was?: number): void;
   ring(el: Element): void;
   navigate(sweep: Element | null, glide: Element | null, from: number, to: number, count: number, origin?: number): void;
+  wipe(el: Els, delay?: number, duration?: number): void;
+  light(els: Els, delay?: number, step?: number): void;
+  focus(els: Els, delay?: number, duration?: number): void;
+  cascade(els: Els, delay?: number, step?: number, duration?: number): void;
   still(): boolean;
+  SETTLED: number;
 }
 export const Motion = (window as unknown as { Motion: MotionApi }).Motion;
 
@@ -48,7 +52,7 @@ export function touchedAt(): number | undefined {
   return touch && gap >= 0 && gap < 600 ? touch : undefined;
 }
 
-/* Round buttons: a light runs once round the ring when pressed, and a tick. */
+/* Round buttons: a light runs once round the edge when pressed, and a tick. */
 addEventListener('click', (e) => {
   const b = (e.target as Element | null)?.closest?.('.nv-btn.nv-round');
   if (!b || (b as HTMLButtonElement).disabled) return;
@@ -56,9 +60,17 @@ addEventListener('click', (e) => {
   Motion.ring(b);
 }, true);
 
-/** The six edges of a readout's frame, which the start-up's light runs along, from its inner side outwards. */
-export const FRAME_EDGES = (inner: 'l' | 'r') => {
-  const outer = inner === 'r' ? 'l' : 'r', way = inner === 'r' ? 'L' : 'R';
-  return ([[`v ${inner} up`, 'U', 0], [`v ${inner} dn`, 'D', 0], ['h t', way, 1], ['h b', way, 1], [`v ${outer} up`, 'D', 2], [`v ${outer} dn`, 'U', 2]] as const)
-    .map(([cls, w, phase]) => ({ cls, way: w, phase, to: ({ L: 'left', R: 'right', U: 'top', D: 'bottom' } as const)[w] }));
-};
+/**
+ * The head puts itself together when a tab opens, timed from the touch on the tab, beside the light along the tab bar:
+ * the title wipes in, the kicker and the line under the title light up, the readings arrive one after another. All
+ * settled within 1.2 s of the touch.
+ */
+export function assembleHead(head: Element | null, t?: number) {
+  if (!head) return;
+  Motion.at(t, () => {
+    Motion.wipe(head.querySelector('.nv-title'), 60, 640);
+    Motion.light(head.querySelectorAll('.nv-kicker, .nv-sub'), 140, 90);
+    const chips = head.querySelectorAll('.nv-chip');
+    Motion.cascade(chips, 300, Math.min(70, 320 / Math.max(1, chips.length - 1)), 420);
+  });
+}

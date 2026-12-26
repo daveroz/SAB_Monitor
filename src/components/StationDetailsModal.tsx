@@ -67,18 +67,10 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
   );
 
   return (
-    <div
-      className="fixed inset-0 z-[1000] flex items-end sm:items-center justify-center p-[18px] bg-black/60 animate-fade-in"
-      onClick={onClose}
-    >
-      <div
-        className="nv-card nv-dialog w-full max-w-md max-h-[88vh] overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-label={stationName}
-      >
-        {/* The head: what it measures, the station's name and where it is */}
-        <div className="flex items-center gap-3.5 px-[18px] pt-[18px]">
+    <div className="nv-layer animate-fade-in" onClick={onClose}>
+      <div className="nv-dialog" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={stationName}>
+        {/* The head: what it measures, the station's name and where it is, and the round button that closes it */}
+        <div className="flex items-start gap-3.5">
           <span className="nv-disc">
             <HeadIcon />
           </span>
@@ -86,22 +78,17 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
             <p className="nv-kicker truncate">
               {localidad} · IDIGER {stationId}
             </p>
-            <h2 className="nv-title !text-[18px] !leading-tight mt-1.5">{stationName}</h2>
+            <h2 className="nv-title nv-sm mt-2">{stationName}</h2>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="nv-btn nv-rim nv-round shrink-0"
-            title="Cerrar ventana"
-            aria-label="Cerrar"
-          >
+          <button type="button" onClick={onClose} className="nv-btn nv-round" title="Cerrar ventana" aria-label="Cerrar">
             <X />
           </button>
         </div>
 
-        {/* The station: its reading first (until 3.0.5 a driver display above this list), then the station itself */}
-        <p className="nv-section px-[22px] pt-6 pb-2">Estación</p>
-        <div className="mx-[10px] bg-black shadow-[inset_0_0_0_1px_var(--div)]">
+        {/* The station: its reading first (until 3.0.5 a driver display above this list), then the station itself, as
+            one list a step lighter than the dialog */}
+        <p className="nv-section px-0.5 pt-8 pb-3">Estación</p>
+        <div className="nv-inset">
           {isRain ? (
             <>
               {row(CloudRain, 'Lluvia hoy', reading(num(station.ACUMULADODIA ?? 0), 1, 'mm'), 'Acumulado del día')}
@@ -127,15 +114,9 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
           {row(Cpu, 'Tecnología', <span className="block max-w-[150px] truncate">{tecnologia}</span>, `Sensor ${tipoSensor}`)}
           {row(Clock, 'Último reporte', time, date)}
         </div>
-        <p className="nv-hint px-[22px] pt-3">
+        <p className="nv-hint px-0.5 pt-3">
           Estación telemétrica oficial del SAB, el Sistema de Alerta de Bogotá (IDIGER).
         </p>
-
-        <div className="px-[18px] pt-5 pb-[18px]">
-          <button type="button" onClick={onClose} className="nv-btn nv-rim w-full">
-            Cerrar
-          </button>
-        </div>
       </div>
     </div>
   );

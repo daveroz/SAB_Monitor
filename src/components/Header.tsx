@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { CloudRain, RefreshCw, MapPin, Navigation, Loader2 } from 'lucide-react';
 import { SENSOR_TYPES, SensorTypeId, Station } from '../types/sab';
 import { SABStats, formatTime24, isCurrentlyRaining } from '../utils/sabLogic';
 import { rainStatusText } from '../utils/rainStatus';
+import { assembleHead, touchedAt } from '../nova/kit';
 
 export interface ClosestStationInfo {
   station: Station;
@@ -26,7 +27,8 @@ interface HeaderProps {
 
 /**
  * The head of the page, black over the map: what it is (a kicker), the page's name and a line saying what's there,
- * the refresh button; then what matters right now, as small framed readings.
+ * the refresh button opposite; then what matters right now, as readings on the ground (pills, no frames), the nearest
+ * station's a button. When a tab opens, the head puts itself together, timed from the touch.
  */
 export const Header: React.FC<HeaderProps> = ({
   currentSensorType,
@@ -41,6 +43,8 @@ export const Header: React.FC<HeaderProps> = ({
   onSelectStation,
 }) => {
   const type = SENSOR_TYPES.find((t) => t.id === currentSensorType) ?? SENSOR_TYPES[0];
+  const head = useRef<HTMLElement>(null);
+  useEffect(() => assembleHead(head.current, touchedAt()), [currentSensorType]);
   const raining = stats.activeRainingCount > 0;
   const nearest = closestStationInfo?.station ?? null;
   const nearestRaining = nearest ? isCurrentlyRaining(nearest) : false;
@@ -80,18 +84,18 @@ export const Header: React.FC<HeaderProps> = ({
   );
 
   return (
-    <header className="nv-bar nv-top relative z-30 select-none">
-      <div className="flex items-center gap-3.5 px-[18px] pt-4 pb-3">
+    <header className="nv-bar nv-top relative z-30 select-none" ref={head}>
+      <div className="nv-head">
         <div className="flex-1 min-w-0">
           <p className="nv-kicker">SAB · Bogotá</p>
-          <h1 className="nv-title mt-1.5">{type.shortName}</h1>
+          <h1 className="nv-title">{type.shortName}</h1>
           <p className="nv-sub truncate">{line}</p>
         </div>
         <button
           type="button"
           onClick={onRefresh}
           disabled={isLoading}
-          className="nv-btn nv-rim nv-round"
+          className="nv-btn nv-round"
           title="Actualizar los datos del SAB"
           aria-label="Actualizar"
         >
@@ -99,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
       </div>
 
-      <div className="flex items-center gap-2 px-[18px] pb-3.5 overflow-x-auto [scrollbar-width:none]">
+      <div className="flex items-center gap-2 px-[var(--page)] pt-4 pb-4 overflow-x-auto [scrollbar-width:none]">
         {currentSensorType === 5 && (
           <>
             <span

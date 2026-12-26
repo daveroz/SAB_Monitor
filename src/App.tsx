@@ -232,7 +232,7 @@ export default function App() {
             />
 
             {/* The legend and filters, a card over the foot of the map */}
-            <div className="absolute bottom-3 left-[18px] right-[18px] sm:left-auto sm:w-96 z-20">
+            <div className="absolute bottom-4 left-[var(--page)] right-[var(--page)] sm:left-auto sm:w-96 z-20">
               <StationLegendTable
                 currentSensorType={currentSensorType}
                 stats={stats}
@@ -255,7 +255,8 @@ export default function App() {
         )}
       </main>
 
-      {/* The tabs: one per thing the SAB measures, across the bottom under a grey line */}
+      {/* The tabs: one per thing the SAB measures, across the bottom under a grey line; a white light glides to the
+          one you open, and the head puts itself together (Header) */}
       <nav className="nv-bar nv-bottom nv-tabbar relative z-30 h-[72px] shrink-0" role="tablist" aria-label="Variables">
         <span className="nv-glide" ref={glideRef} style={{ width: `${100 / SENSOR_TYPES.length}%` }} aria-hidden="true" />
         {SENSOR_TYPES.map((type) => {

@@ -327,11 +327,11 @@ export const SABMap: React.FC<SABMapProps> = ({
           marker.bindPopup(`
             <div class="px-4 pt-3.5 pb-3 min-w-[220px]">
               <div class="nv-section">Tu ubicación</div>
-              <div class="mt-3 flex justify-between gap-4 text-[11px]">
+              <div class="mt-3 flex justify-between gap-4 text-[13px]">
                 <span class="text-[var(--muted)]">Coordenadas</span>
                 <span class="text-[var(--text)]">${latitude.toFixed(5)}, ${longitude.toFixed(5)}</span>
               </div>
-              <div class="mt-2 flex justify-between gap-4 text-[11px]">
+              <div class="mt-2 flex justify-between gap-4 text-[13px]">
                 <span class="text-[var(--muted)]">Precisión</span>
                 <span class="text-[var(--text)]">±${Math.round(accuracy)} m</span>
               </div>
@@ -813,15 +813,16 @@ export const SABMap: React.FC<SABMapProps> = ({
       />
       {/* A faint veil of the stage's haze over the map, under the stations */}
 
-      {/* The map's buttons: a column of round dark glass on the right, lit in the light when on */}
-      <div className="absolute top-3 right-[18px] z-20 flex flex-col items-end gap-2.5">
+      {/* The map's buttons: a column of discs on the ground at the right, white while their panel is open or while
+          they show you */}
+      <div className="absolute top-4 right-[var(--page)] z-20 flex flex-col items-end gap-3">
         <button
           type="button"
           onClick={() => {
             setShowBasemapMenu(!showBasemapMenu);
             setShowRadarControls(false);
           }}
-          className={`nv-btn nv-rim nv-round ${showBasemapMenu ? 'nv-lit' : ''}`}
+          className={`nv-btn nv-round nv-float ${showBasemapMenu ? 'nv-lit' : ''}`}
           title="Cambiar mapa base"
           aria-label="Cambiar mapa base"
           aria-expanded={showBasemapMenu}
@@ -833,7 +834,7 @@ export const SABMap: React.FC<SABMapProps> = ({
           type="button"
           onClick={() => handleGetLocation(true)}
           disabled={isLocating}
-          className={`nv-btn nv-rim nv-round ${hasLocation && !isLocating ? 'nv-lit' : ''}`}
+          className={`nv-btn nv-round nv-float ${hasLocation && !isLocating ? 'nv-lit' : ''}`}
           title="Mi ubicación GPS actual"
           aria-label="Obtener mi ubicación GPS"
         >
@@ -843,7 +844,7 @@ export const SABMap: React.FC<SABMapProps> = ({
         <button
           type="button"
           onClick={handleResetView}
-          className="nv-btn nv-rim nv-round"
+          className="nv-btn nv-round nv-float"
           title="Centrar en Bogotá"
           aria-label="Centrar en Bogotá"
         >
@@ -856,7 +857,7 @@ export const SABMap: React.FC<SABMapProps> = ({
             setShowRadarControls(!showRadarControls);
             setShowBasemapMenu(false);
           }}
-          className={`nv-btn nv-rim nv-round ${showRadarControls ? 'nv-lit' : ''}`}
+          className={`nv-btn nv-round nv-float ${showRadarControls ? 'nv-lit' : ''}`}
           title="Ajustes de Radar Meteorológico"
           aria-label="Ajustes del radar"
           aria-expanded={showRadarControls}
@@ -865,21 +866,20 @@ export const SABMap: React.FC<SABMapProps> = ({
         </button>
       </div>
 
-      {/* The panels open beside the buttons, as glass */}
-      <div className="absolute top-3 right-[74px] left-[18px] z-40 flex flex-col items-end gap-2.5 pointer-events-none">
+      {/* The panels open beside the buttons: cards with no frame, kept apart from the map by their shadow */}
+      <div className="absolute top-4 right-[calc(var(--page)+56px)] left-[var(--page)] z-40 flex flex-col items-end gap-3 pointer-events-none">
         {/* Can't find you: needs a look */}
         {locationError && (
-          <div className="nv-card nv-small pointer-events-auto max-w-xs px-4 py-3 flex items-center gap-3 animate-fade-in">
+          <div className="nv-card pointer-events-auto max-w-xs px-4 py-3.5 flex items-center gap-3 animate-fade-in">
             <span className="nv-dot nv-attention" />
-            <span className="text-[11px] leading-snug text-[var(--text-soft)]">{locationError}</span>
+            <span className="text-[13px] leading-snug text-[var(--text-soft)]">{locationError}</span>
           </div>
         )}
 
         {showBasemapMenu && (
-          <div className="nv-card nv-dialog pointer-events-auto w-full max-w-[290px] px-3 pt-4 pb-3 animate-fade-in">
-            <p className="nv-section px-1 pb-3">Mapa</p>
+          <div className="nv-card pointer-events-auto w-full max-w-[300px] px-4 pt-5 pb-4 animate-fade-in">
+            <p className="nv-section pb-3">Mapa</p>
             <Segmented
-              small
               label="Mapa base"
               value={currentBasemap}
               onChange={(v) => setCurrentBasemap(v)}
@@ -888,29 +888,28 @@ export const SABMap: React.FC<SABMapProps> = ({
                 label: key === 'satellite' ? 'Satélite' : config.name,
               }))}
             />
-            <p className="nv-hint px-1 pt-2.5">Oscuro deja ver mejor las estaciones y el radar.</p>
+            <p className="nv-hint pt-3">Oscuro deja ver mejor las estaciones y el radar.</p>
           </div>
         )}
 
         {showRadarControls && (
-          <div className="nv-card nv-dialog pointer-events-auto w-full max-w-[290px] pt-4 pb-3 text-[var(--text-soft)] animate-fade-in">
+          <div className="nv-card pointer-events-auto w-full max-w-[300px] pt-5 pb-4 text-[var(--text-soft)] animate-fade-in">
             <div className="flex items-center justify-between px-4 pb-3">
               <p className="nv-section">Radar IDIGER</p>
               <button
                 type="button"
                 onClick={() => setShowRadarControls(false)}
-                className="text-[var(--off)] hover:text-[var(--on)] cursor-pointer -m-1 p-1"
+                className="text-[var(--off)] hover:text-[var(--on)] cursor-pointer -m-2 p-2"
                 aria-label="Cerrar"
               >
-                <X className="w-4 h-4" />
+                <X className="w-[18px] h-[18px]" />
               </button>
             </div>
 
             <div className="px-4">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[12.5px] text-[var(--text)]">Reflectividad</span>
+                <span className="text-[16px] text-[var(--text)]">Reflectividad</span>
                 <Segmented
-                  small
                   className="w-[120px] shrink-0"
                   label="Reflectividad del radar"
                   value={showRadar ? 'on' : 'off'}
@@ -923,10 +922,10 @@ export const SABMap: React.FC<SABMapProps> = ({
               </div>
 
               {showRadar && (
-                <div className="pt-3">
-                  <div className="flex justify-between text-[10.5px] text-[var(--muted)]">
-                    <span>Opacidad de la nube</span>
-                    <span className="text-[var(--text)]">{Math.round(radarOpacity * 100)}%</span>
+                <div className="pt-4">
+                  <div className="flex justify-between items-baseline">
+                    <span className="nv-label">Opacidad de la nube</span>
+                    <span className="nv-fig text-[14px]">{Math.round(radarOpacity * 100)}%</span>
                   </div>
                   <input
                     type="range"
@@ -942,10 +941,9 @@ export const SABMap: React.FC<SABMapProps> = ({
                 </div>
               )}
 
-              <div className="flex items-center justify-between gap-3 pt-3">
-                <span className="text-[12.5px] text-[var(--text)]">Localidades</span>
+              <div className="flex items-center justify-between gap-3 pt-4">
+                <span className="text-[16px] text-[var(--text)]">Localidades</span>
                 <Segmented
-                  small
                   className="w-[120px] shrink-0"
                   label="Polígonos de localidades"
                   value={showLocalidades ? 'on' : 'off'}
@@ -958,14 +956,14 @@ export const SABMap: React.FC<SABMapProps> = ({
               </div>
             </div>
 
-            <div className="mx-4 mt-4 h-px bg-[var(--div)]" />
+            <div className="mx-4 mt-5 h-px bg-[var(--div)]" />
 
-            <div className="flex items-center gap-3 px-4 pt-3">
+            <div className="flex items-center gap-3 px-4 pt-4">
               <span className="nv-dot" />
               <span className="flex-1 min-w-0">
-                <span className="block text-[12px] text-[var(--text)]">En vivo, cada 45 s</span>
+                <span className="block text-[14px] text-[var(--text)]">En vivo, cada 45 s</span>
                 {radarScanTime && (
-                  <span className="block text-[10px] text-[var(--muted)] mt-0.5">Último escaneo {radarScanTime}</span>
+                  <span className="block text-[12px] text-[var(--muted)] mt-1">Último escaneo {radarScanTime}</span>
                 )}
               </span>
               {onRefreshRadar && (
@@ -976,11 +974,11 @@ export const SABMap: React.FC<SABMapProps> = ({
                     onRefreshRadar();
                     setTimeout(() => setIsRadarRefreshing(false), 1200);
                   }}
-                  className="nv-btn nv-rim nv-small"
+                  className="nv-btn nv-round"
                   title="Refrescar capa de radar ahora"
+                  aria-label="Actualizar el radar"
                 >
-                  <RefreshCw className={`!w-3.5 !h-3.5 ${isRadarRefreshing ? 'animate-spin' : ''}`} />
-                  Actualizar
+                  <RefreshCw className={isRadarRefreshing ? 'animate-spin' : ''} />
                 </button>
               )}
             </div>
@@ -988,14 +986,14 @@ export const SABMap: React.FC<SABMapProps> = ({
             <button
               type="button"
               onClick={() => setShowRadarScale(!showRadarScale)}
-              className="w-full flex items-center justify-between px-4 pt-3.5 text-[11px] text-[var(--muted)] hover:text-[var(--on)] cursor-pointer"
+              className="w-full flex items-center justify-between px-4 pt-4 text-[13px] text-[var(--muted)] hover:text-[var(--on)] cursor-pointer"
               aria-expanded={showRadarScale}
             >
               <span>Escala de reflectividad (dBZ)</span>
               {showRadarScale ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </button>
             {showRadarScale && (
-              <div className="mx-4 mt-2.5 p-2 rounded-xl bg-black/60 shadow-[inset_0_0_0_1px_var(--edge)] flex justify-center">
+              <div className="mx-4 mt-3 p-2 bg-[var(--raised)] flex justify-center">
                 <img
                   src="/sab-assets/barraRadar.png"
                   alt="Escala de reflectividad radar IDIGER (dBZ)"
@@ -1009,8 +1007,9 @@ export const SABMap: React.FC<SABMapProps> = ({
 
       {/* The radar's time: live, or the last hours playing */}
       {showRadar && currentSensorType === 5 && radarFrames.length > 0 && (
-        <div className="absolute top-3 left-[18px] z-10 w-[200px]">
+        <div className="absolute top-4 left-[var(--page)] z-10 w-[200px]">
           <Segmented
+            className="nv-float"
             label="Radar"
             value={isLiveMode ? 'live' : 'loop'}
             onChange={(v) => {
