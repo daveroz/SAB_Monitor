@@ -199,10 +199,6 @@ export default function App() {
         dataSource={dataSource}
         isLoading={isLoading}
         onRefresh={() => loadData(currentSensorType)}
-        closestStationInfo={closestStationInfo}
-        isLocatingGps={isLocatingGps}
-        onTriggerGps={handleTriggerGps}
-        onSelectStation={handleSelectStationOnMap}
       />
 
       {/* Main View Area */}
@@ -241,6 +237,11 @@ export default function App() {
                 onlyRaining={onlyRaining}
                 onToggleOnlyRaining={() => setOnlyRaining(!onlyRaining)}
                 onResetFilters={handleResetFilters}
+                nearest={closestStationInfo?.station ?? null}
+                nearestDistance={closestStationInfo?.distanceFormatted}
+                isLocatingGps={isLocatingGps}
+                onTriggerGps={handleTriggerGps}
+                onSelectStation={handleSelectStationOnMap}
               />
             </div>
           </div>

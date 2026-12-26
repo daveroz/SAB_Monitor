@@ -217,6 +217,13 @@ a:focus-visible,
   .nv-navy { --light: url("/light/navy.png"); --lead-label: #AAB9CD; --lead-soft: #CBD5E3; --lit: #5D6E84, #45566D 15%, #1D293B 78%, #1A212C; --key: #718096; }
   .nv-sand { --light: url("/light/sand.png"); --lead-label: #D6C3A5; --lead-soft: #D6C3A5; --lit: #86745B, #6F5D44 15%, #322A1E 78%, #28221A; --key: #8D7A61; }
   .nv-spruce { --light: url("/light/spruce.png"); --lead-label: #C6D9D7; --lead-soft: #C6D9D7; --lit: #5B7B7A, #476767 15%, #1D2F2F 78%, #1A2524; --key: #618584; }
+  /* a low lead card (the one at the foot of the map): the same sweep, smaller, its bright end in the corner by the arrow, clear of the figures */
+  .nv-lead.nv-low { background-position: left -8px; background-size: 125% 110px; }
+  .nv-cell { flex: 1 1 0; min-width: 0; padding: 11px 0; text-align: left; }
+  .nv-cell > span { display: block; white-space: nowrap; }
+  .nv-cell .nv-label { font-size: 10px; line-height: 12px; }
+  .nv-cell .nv-label .lucide { float: left; width: 11px; height: 11px; margin-right: 4px; }
+  .nv-cell .nv-fig { margin-top: 5px; font-size: 18px; line-height: 20px; }
   .nv-lead .nv-label, .nv-lead .nv-kicker { color: var(--lead-label); }
   .nv-lead .nv-detail, .nv-lead .nv-unit { color: var(--lead-soft); }
   .nv-lead > .nv-btn.nv-round, .nv-lead .nv-btn.nv-round { background: rgb(11 10 9 / 0.62); }
@@ -355,41 +362,6 @@ a:focus-visible,
   /* the map's buttons float over it */
   .nv-btn.nv-float {
     box-shadow: 0 6px 18px rgb(0 0 0 / 0.6);
-  }
-
-  /* A reading in the head, or a button beside it: a pill on the ground, no frame; its words read, its figures in the
-     figures' face. */
-  .nv-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 36px;
-    padding: 0 14px;
-    border: 0;
-    border-radius: 18px;
-    background: var(--ground);
-    color: var(--soft);
-    font: 400 13px/1 var(--font-sans);
-    white-space: nowrap;
-    transition: background-color 360ms ease;
-  }
-  button.nv-chip {
-    cursor: pointer;
-    color: var(--ink);
-  }
-  button.nv-chip:active {
-    background: var(--chosen);
-    transition: none;
-  }
-  .nv-chip .lucide {
-    width: 15px;
-    height: 15px;
-    color: var(--soft);
-  }
-  .nv-chip b {
-    font: 500 14px/1 var(--fig);
-    letter-spacing: -0.01em;
-    color: var(--ink);
   }
 
   /* An icon on a round ground. */
@@ -935,6 +907,6 @@ div[tabindex]:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nv-btn, .nv-chip, .nv-row, .nv-row .nv-name, .nv-seg button, .nv-tabbar button { transition: none; }
+  .nv-btn, .nv-row, .nv-row .nv-name, .nv-seg button, .nv-tabbar button { transition: none; }
   .nv-page-in, .animate-blink, .animate-fade-in { animation: none; }
 }
