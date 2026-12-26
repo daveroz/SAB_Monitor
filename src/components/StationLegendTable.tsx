@@ -219,7 +219,7 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
       <div className="nv-lead nv-low flex">
         <button
           type="button"
-          className={`nv-cell pl-4 !flex-none ${currentSensorType === 5 ? 'w-[34%]' : 'w-[27%]'}`}
+          className={`nv-cell nv-mine pl-4 !flex-none ${currentSensorType === 5 ? 'w-[34%]' : 'w-[27%]'}`}
           disabled={isLocatingGps && !nearest}
           onClick={() => (nearest ? onSelectStation(nearest) : onTriggerGps())}
           title={nearest ? T('Estación más cercana: {name} ({distance})', { name: nearest.ESTACION || T('Estación'), distance: nearestDistance ?? '' }) : T('Detectar la estación más cercana por GPS')}

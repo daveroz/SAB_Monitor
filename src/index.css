@@ -224,6 +224,10 @@ a:focus-visible,
   .nv-cell .nv-label { font-size: 10px; line-height: 12px; }
   .nv-cell .nv-label .lucide { float: left; width: 11px; height: 11px; margin-right: 4px; }
   .nv-cell .nv-fig { margin-top: 5px; font-size: 18px; line-height: 20px; }
+  /* the one that's yours, the nearest station: a clay edge and a clay label; the city's figures beside it are quieter */
+  .nv-cell.nv-mine { box-shadow: inset 3px 0 0 var(--accent); }
+  .nv-lead .nv-mine .nv-label { color: var(--accent); }
+  .nv-lead .nv-cell:not(.nv-mine) .nv-fig { color: var(--lead-soft); }
   .nv-lead .nv-label, .nv-lead .nv-kicker { color: var(--lead-label); }
   .nv-lead .nv-detail, .nv-lead .nv-unit { color: var(--lead-soft); }
   .nv-lead > .nv-btn.nv-round, .nv-lead .nv-btn.nv-round { background: rgb(11 10 9 / 0.62); }
