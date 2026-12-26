@@ -27,6 +27,17 @@ grep -q 'RainAlarm' "$MANIFEST" || sed -i 's#</application>#    <receiver androi
 # The foreground service that holds the temperature/humidity notification and follows your location (WeatherService.java)
 grep -q 'WeatherService' "$MANIFEST" || sed -i 's#</application>#    <service android:name=".WeatherService" android:exported="false" android:foregroundServiceType="specialUse|location">\n            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Ongoing notification with the temperature and humidity at the weather station nearest to the user, refreshed every few minutes" />\n        </service>\n    </application>#' "$MANIFEST"
 grep -q 'android:foregroundServiceType="specialUse|location"' "$MANIFEST" || { echo "Could not add WeatherService to the manifest"; exit 1; }
+# The languages it speaks, so Android 13 and later offers them in Settings, Apps, SAB Monitor, Language (Lang.java)
+mkdir -p android/app/src/main/res/xml
+cat > android/app/src/main/res/xml/locales_config.xml <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="es" />
+</locale-config>
+XML
+grep -q 'localeConfig' "$MANIFEST" || sed -i 's#<application#<application android:localeConfig="@xml/locales_config"#' "$MANIFEST"
+grep -q 'localeConfig' "$MANIFEST" || { echo "Could not add the languages to the manifest"; exit 1; }
 grep -q 'screenOrientation' "$MANIFEST" || sed -i 's#<activity#<activity android:screenOrientation="portrait"#' "$MANIFEST"
 
 # Launcher icon: the radar, in Nova 2's app icon family (drawn by scripts/make_icon.py into assets/android-icons): an adaptive icon with

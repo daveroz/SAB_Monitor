@@ -35,6 +35,12 @@ import java.util.concurrent.TimeUnit;
     }
 )
 public class RainAlertsPlugin extends Plugin {
+    /** Before the page loads, so it can ask for the language as it starts (Lang.java). */
+    @Override
+    public void load() {
+        getBridge().getWebView().addJavascriptInterface(new Lang.Bridge(getContext()), "SabLang");
+    }
+
     static final String BACKGROUND_LOCATION = "backgroundLocation";
 
     /** The open app's GPS fix: where the checks start from, until Android has a newer one. */
@@ -117,19 +123,23 @@ public class RainAlertsPlugin extends Plugin {
             return;
         }
         prefs().edit().putBoolean("asked_bg_location", true).apply();
-        String choice = Build.VERSION.SDK_INT >= 30
-            ? "elige «Permitir todo el tiempo» en la pantalla que se abre."
-            : "elige «Permitir todo el tiempo».";
+        final String choice = Build.VERSION.SDK_INT >= 30
+            ? Lang.t(ctx, "elige «Permitir todo el tiempo» en la pantalla que se abre.",
+                "choose “Allow all the time” on the screen that opens.")
+            : Lang.t(ctx, "elige «Permitir todo el tiempo».", "choose “Allow all the time”.");
         getActivity().runOnUiThread(() -> {
             try {
                 new AlertDialog.Builder(getActivity())
-                    .setTitle("Ubicación con la app cerrada")
-                    .setMessage("Para que la notificación de temperatura y humedad muestre siempre la estación "
-                        + "más cercana a ti, también cuando la app está cerrada, " + choice)
+                    .setTitle(Lang.t(ctx, "Ubicación con la app cerrada", "Location with the app closed"))
+                    .setMessage(Lang.t(ctx,
+                        "Para que la notificación de temperatura y humedad muestre siempre la estación "
+                            + "más cercana a ti, también cuando la app está cerrada, ",
+                        "So the temperature and humidity notification always shows the station nearest to you, "
+                            + "also when the app is closed, ") + choice)
                     .setCancelable(false)
-                    .setPositiveButton("Continuar",
+                    .setPositiveButton(Lang.t(ctx, "Continuar", "Continue"),
                         (d, w) -> requestPermissionForAlias(BACKGROUND_LOCATION, call, "onBackgroundLocation"))
-                    .setNegativeButton("Ahora no", (d, w) -> askBatteryUnrestricted(call))
+                    .setNegativeButton(Lang.t(ctx, "Ahora no", "Not now"), (d, w) -> askBatteryUnrestricted(call))
                     .show();
             } catch (RuntimeException e) {
                 askBatteryUnrestricted(call);

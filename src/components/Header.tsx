@@ -3,6 +3,7 @@ import { RefreshCw } from 'lucide-react';
 import { SENSOR_TYPES, SensorTypeId, Station } from '../types/sab';
 import { SABStats, formatTime24 } from '../utils/sabLogic';
 import { assembleHead, touchedAt } from '../nova/kit';
+import { T } from '../i18n';
 
 export interface ClosestStationInfo {
   station: Station;
@@ -39,8 +40,8 @@ export const Header: React.FC<HeaderProps> = ({
   useEffect(() => assembleHead(head.current, touchedAt()), [currentSensorType]);
   const when = lastUpdated ? formatTime24(lastUpdated) : '';
   const line = [
-    `${stats.totalStations} estaciones`,
-    isLoading ? 'actualizando' : when ? (dataSource === 'cache' ? `guardado ${when}` : `en vivo ${when}`) : '',
+    T('{n} estaciones', { n: stats.totalStations }),
+    isLoading ? T('actualizando') : when ? (dataSource === 'cache' ? T('guardado {time}', { time: when }) : T('en vivo {time}', { time: when })) : '',
   ]
     .filter(Boolean)
     .join(' · ');
@@ -50,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="nv-head pb-4">
         <div className="flex-1 min-w-0">
           <p className="nv-kicker">SAB · Bogotá</p>
-          <h1 className="nv-title">{type.shortName}</h1>
+          <h1 className="nv-title">{T(type.shortName)}</h1>
           <p className="nv-sub truncate">{line}</p>
         </div>
         <button
@@ -58,8 +59,8 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={onRefresh}
           disabled={isLoading}
           className="nv-btn nv-round"
-          title="Actualizar los datos del SAB"
-          aria-label="Actualizar"
+          title={T('Actualizar los datos del SAB')}
+          aria-label={T('Actualizar')}
         >
           <RefreshCw className={isLoading ? 'animate-spin' : ''} />
         </button>

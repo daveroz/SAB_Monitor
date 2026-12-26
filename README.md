@@ -44,7 +44,7 @@ the display cut, for figures. The page's margin, rows, switches (44 px tall) and
 
 - The head: kicker, the page's title, a line, and the refresh button opposite. Nothing else, so the map has the room.
 - The legend: a low card over the foot of the map (since 3.4), its head on the tab's light (Nova's one sweep from the top
-  right: rain navy, temperature sand, humidity spruce) with what matters now: the nearest station's reading (tap it to
+  right: rain navy, temperature sand, humidity spruce) with what matters now: the nearest station's reading, marked by a clay edge and label (tap it to
   see it on the map; without your location, to find it), then the city's average, lowest and highest, or for rain how
   many stations have rain and today's most. The rest of the head opens the legend: where those were read, and the
   ranges as rows, each with a bar of how many stations are in it, the chosen one on a lighter ground. Closed with a range
@@ -76,6 +76,16 @@ phone's setting). Every chart starts with Nova's brief flash, at its speed. With
 - The page: `Header.tsx` (the head), the map with its round buttons and panels (`SABMap.tsx`), the
   legend card (`StationLegendTable.tsx`), a station's card (`StationDetailsModal.tsx`), and the tab bar (Lluvias,
   Temperatura, Humedad) in `App.tsx`.
+
+## Spanish and English
+
+The app speaks Spanish when the phone is set to Spanish (any region) and English otherwise (since 3.5), notifications
+included. On Android 13 and later its own language can be set in Settings, Apps, SAB Monitor, Language. There's no switch
+in the app. What the SAB sends (stations, localities, technologies) stays as it comes.
+
+- `src/i18n.ts`: the English for every phrase (the Spanish is the key) and which language to show; `src/i18n.test.ts`
+  checks none is missing: `node --test src/i18n.test.ts`.
+- `assets/android-native/Lang.java`: the notifications' words, and the phone's language for the page.
 
 ## The temperature and humidity notification
 

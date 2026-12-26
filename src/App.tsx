@@ -15,6 +15,7 @@ import { fetchStations, fetchLocalidadesGeoJson } from './services/sabApi';
 import { useRainAlert } from './hooks/useRainAlert';
 import { Station, SensorTypeId, SENSOR_TYPES } from './types/sab';
 import { feel, Motion, touchedAt } from './nova/kit';
+import { T } from './i18n';
 import {
   calculateStationStats,
   filterStations,
@@ -258,7 +259,7 @@ export default function App() {
 
       {/* The tabs: one per thing the SAB measures, across the bottom; a clay light glides to the
           one you open, and the head puts itself together (Header) */}
-      <nav className="nv-bar nv-bottom nv-tabbar relative z-30 h-[72px] shrink-0" role="tablist" aria-label="Variables">
+      <nav className="nv-bar nv-bottom nv-tabbar relative z-30 h-[72px] shrink-0" role="tablist" aria-label={T('Variables')}>
         <span className="nv-glide" ref={glideRef} style={{ width: `${100 / SENSOR_TYPES.length}%` }} aria-hidden="true" />
         {SENSOR_TYPES.map((type) => {
           const on = currentSensorType === type.id;
@@ -271,7 +272,7 @@ export default function App() {
               onClick={() => handleSelectSensorType(type.id)}
             >
               <NovaIcon name={type.icon} on={on} />
-              <span>{type.shortName}</span>
+              <span>{T(type.shortName)}</span>
             </button>
           );
         })}
