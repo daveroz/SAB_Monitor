@@ -554,11 +554,11 @@ export const SABMap: React.FC<SABMapProps> = ({
 
       const geoLayer = L.geoJSON(localidadesGeoJson, {
         style: {
-          color: isDark ? '#8F8F8F' : '#4D4D4D',
+          color: isDark ? '#9C958A' : '#5C574E',
           weight: 1,
           className: 'sab-locality',
           opacity: isDark ? 0.42 : 0.7,
-          fillColor: isDark ? '#8F8F8F' : '#4D4D4D',
+          fillColor: isDark ? '#9C958A' : '#5C574E',
           fillOpacity: 0.015,
           dashArray: '4, 4',
         },
