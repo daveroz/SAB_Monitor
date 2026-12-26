@@ -123,7 +123,6 @@ public class RainAlertsPlugin extends Plugin {
             return;
         }
         prefs().edit().putBoolean("asked_bg_location", true).apply();
-        final Context ctx = getActivity();
         final String choice = Build.VERSION.SDK_INT >= 30
             ? Lang.t(ctx, "elige «Permitir todo el tiempo» en la pantalla que se abre.",
                 "choose “Allow all the time” on the screen that opens.")
