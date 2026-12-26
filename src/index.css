@@ -209,6 +209,47 @@ a:focus-visible,
     background: var(--card);
   }
 
+  /* the light on a lead card: one sweep from the top right, the same shape in every colour (Nova's section totals); the
+     words' side stays near black. Rain is navy, temperature sand, humidity spruce. */
+  .nv-lead {
+    background: var(--card) var(--light) left top / max(100%, 349px) max(100%, 220px) no-repeat;
+  }
+  .nv-navy { --light: url("/light/navy.png"); --lead-label: #AAB9CD; --lead-soft: #CBD5E3; --lit: #5D6E84, #45566D 15%, #1D293B 78%, #1A212C; --key: #718096; }
+  .nv-sand { --light: url("/light/sand.png"); --lead-label: #D6C3A5; --lead-soft: #D6C3A5; --lit: #86745B, #6F5D44 15%, #322A1E 78%, #28221A; --key: #8D7A61; }
+  .nv-spruce { --light: url("/light/spruce.png"); --lead-label: #C6D9D7; --lead-soft: #C6D9D7; --lit: #5B7B7A, #476767 15%, #1D2F2F 78%, #1A2524; --key: #618584; }
+  .nv-lead .nv-label, .nv-lead .nv-kicker { color: var(--lead-label); }
+  .nv-lead .nv-detail, .nv-lead .nv-unit { color: var(--lead-soft); }
+  .nv-lead > .nv-btn.nv-round, .nv-lead .nv-btn.nv-round { background: rgb(11 10 9 / 0.62); }
+
+  /* ---------------------------------------------------------------- charts */
+  /* a ranking's bar: its light belongs to the whole track, so the same length is the same colour in every row; a thin
+     line of its own colour ends it */
+  .nv-rank {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 20px;
+  }
+  .nv-rank i {
+    display: block;
+    width: calc(var(--share) * 100%);
+    height: 100%;
+    transform-origin: 0 50%;
+    background: linear-gradient(var(--key), var(--key)) right / 1.5px 100% no-repeat,
+      linear-gradient(to right, var(--lit)) left / calc(100% / var(--share)) 100% no-repeat;
+  }
+  .nv-plot {
+    display: block;
+    width: 100%;
+    touch-action: pan-y;
+    font: 400 10.5px/1 var(--font-sans);
+    fill: var(--label);
+  }
+  .nv-plot .nv-on { fill: var(--ink); }
+  .nv-plot .nv-plot-value { font: 500 13px/1 var(--fig); fill: var(--ink); }
+  .nv-plot .nv-axis { stroke: var(--ring); fill: none; }
+  .nv-plot .nv-gridline { stroke: var(--div); fill: none; }
+  .nv-plot .nv-col { transform-box: fill-box; transform-origin: 50% 100%; }
+
   /* ---------------------------------------------------------------- bars */
   /* No lines: the head is black, the tab bar the cards' near-black. */
   .nv-bar {
