@@ -108,7 +108,7 @@ final class WeatherStatus {
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL_ID)
             .setSmallIcon(icon != 0 ? icon : android.R.drawable.ic_dialog_info)
-            .setColor(0xFFB2B2B2)
+            .setColor(0xFFBDB6A9)
             .setContentTitle(title)
             .setContentText(text)
             .setOngoing(true)

@@ -30,8 +30,9 @@ Install on a phone: allow "install unknown apps", then open the APK.
 ## The look: Nova
 
 The app is drawn in [Nova](https://github.com/daveroz/Nova_Visuals) as of 26 December 2026 (since 3.1): black and
-steps of grey, no frames. What can be tapped sits on a lighter ground, what's chosen on a lighter one still with its
-word in clay; what floats over the map (the legend, the panels, the round buttons) is kept apart from it by its shadow,
+steps of warm grey (Nova's muted, earthy palette since 3.2), no frames. What can be tapped sits on a lighter ground, what's chosen on a lighter one still with its
+word in ecru (which is for words and figures only); burnt sienna fills the main action and a round button that's on; the
+open tab is clay on the cards' near-black; what floats over the map (the legend, the panels, the round buttons) is kept apart from it by its shadow,
 never a line. Every button with words is a pill; round buttons are discs. Sage means "fine"; clay with a word means
 "needs a look" (rain now, a station raining near you); the map's official IDIGER symbols keep their colours, and the
 base map is turned to greys.
@@ -43,7 +44,7 @@ the display cut, for figures. The page's margin, rows, switches (44 px tall) and
 - The head: kicker, the page's title, a line, and the refresh button opposite; then what matters now as readings on
   the ground, the nearest station's a button.
 - The legend: a card over the foot of the map; open, it shows today's lowest, average and highest (in the figures'
-  face) and the ranges as rows, the chosen one on a lighter ground with its name in clay.
+  face) and the ranges as rows, the chosen one on a lighter ground with its name in ecru.
 - The map's panels (the base map, the radar) are cards with section titles, settings as rows with their switch.
 - A station's card is a dialog over the page dimmed to 72%: its head with the round button that closes it, then one
   list a step lighter: its reading (today's rain and the latest reading, whether it's raining, the category; or the
@@ -90,7 +91,7 @@ SAB Monitor to "no restrictions" / allow autostart there if the notification sti
 ## The app icon
 
 A weather radar in Nova 2's app icon family (the same family as the trip planner's, LotoLab's, Worldly's…): on black,
-two range rings in one light grey line and the sweep in clay. `scripts/make_icon.py` draws it with `scripts/app_icon.py` (Nova_Visuals' `tools/app_icon.py`; numpy and
+two range rings in one ecru line and the sweep in burnt sienna. `scripts/make_icon.py` draws it with `scripts/app_icon.py` (Nova_Visuals' `tools/app_icon.py`; numpy and
 Pillow) and writes the adaptive icon's layers, its themed (monochrome) version and the older launchers' icons into
 `assets/android-icons/` (which `scripts/android-setup.sh` copies into the Android project), and the web app's icons
 into `public/`. Run `python3 scripts/make_icon.py` from the repository root after changing it.
