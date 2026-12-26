@@ -1,13 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, Check, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronUp, Check, RotateCcw, Navigation, MapPin, Loader2, X } from 'lucide-react';
 import {
   SABStats,
   RainCategoryKey,
   TempCategoryKey,
   HumidityCategoryKey,
   HUMIDITY_CATEGORIES,
+  isCurrentlyRaining,
 } from '../utils/sabLogic';
-import { SensorTypeId } from '../types/sab';
+import { SensorTypeId, Station } from '../types/sab';
+import { rainStatusText } from '../utils/rainStatus';
 import { Motion, touchedAt } from '../nova/kit';
 import { TONE } from '../nova/Chart';
 
@@ -19,6 +21,12 @@ interface StationLegendTableProps {
   onlyRaining: boolean;
   onToggleOnlyRaining: () => void;
   onResetFilters: () => void;
+  /** The station nearest to you, once the phone has said where you are. */
+  nearest: Station | null;
+  nearestDistance?: string;
+  isLocatingGps: boolean;
+  onTriggerGps: () => void;
+  onSelectStation: (station: Station) => void;
 }
 
 export const StationLegendTable: React.FC<StationLegendTableProps> = ({
@@ -29,6 +37,11 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
   onlyRaining,
   onToggleOnlyRaining,
   onResetFilters,
+  nearest,
+  nearestDistance,
+  isLocatingGps,
+  onTriggerGps,
+  onSelectStation,
 }) => {
   // Minimized by default per user request
   const [isCollapsed, setIsCollapsed] = useState(true);
@@ -161,69 +174,101 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
     place.toLocaleLowerCase('es').replace(/(^|[\s-])(\p{L})/gu, (m, sep: string, c: string, at: number) =>
       at > 0 && /^(de|del|la|las|el|los|y)\b/.test(place.toLocaleLowerCase('es').slice(at + sep.length)) ? m : sep + c.toLocaleUpperCase('es'));
 
-  /** The figure on the light: today's most rain and where, or the city's average. */
-  const [label, value, unit, detail] =
-    currentSensorType === 1
-      ? ['Promedio en Bogotá', String(stats.averageTemp), '°C', `${stats.totalStations} estaciones`]
-      : currentSensorType === 2
-      ? ['Promedio en Bogotá', String(stats.averageHumidity), '%', `${stats.totalStations} estaciones`]
-      : ['Donde más ha llovido hoy', String(stats.maxRainfall), 'mm', stats.maxRainStation ? named(stats.maxRainStation.LOCALIDAD || 'Bogotá') : `${stats.totalStations} estaciones`];
+  /** What the nearest station says: its rain now in a word, its temperature or its humidity. */
+  const near = (() => {
+    if (!nearest) return null;
+    if (currentSensorType === 5) {
+      const word = rainStatusText(nearest).replace(/^Lluvia /, '');
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    }
+    const raw = currentSensorType === 1 ? nearest.VALORLECTURA : nearest.VALORLECTURA ?? nearest.HUMEDAD;
+    const v = raw == null || (raw as unknown) === '' ? NaN : Number(raw);
+    if (!Number.isFinite(v)) return '--';
+    return currentSensorType === 1 ? `${v.toFixed(1)}°` : `${Math.round(v)}%`;
+  })();
+  const nearRaining = currentSensorType === 5 && !!nearest && isCurrentlyRaining(nearest);
 
-  /** Lowest and highest, side by side under the average, each with where. */
-  const extremes = (u: string, min: React.ReactNode, max: React.ReactNode, minAt?: string, maxAt?: string) => (
-    <div className="grid grid-cols-2 border-b border-[var(--div)]">
-      {[
-        ['Mínima', min, minAt || 'Bogotá'],
-        ['Máxima', max, maxAt || 'Bogotá'],
-      ].map(([name, v, where], i) => (
-        <div key={i} className={`min-w-0 px-4 py-3.5 ${i ? 'border-l border-[var(--div)]' : ''}`}>
-          <div className="nv-label">{name}</div>
-          <div className="nv-fig text-[20px] mt-2.5">
-            {v}
-            <span className="text-[14px] text-[var(--soft)] ml-0.5">{u}</span>
-          </div>
-          <div className="nv-hint truncate mt-1.5">{named(String(where))}</div>
-        </div>
-      ))}
-    </div>
-  );
+  /** The city's figures beside it. */
+  const figures: Array<[string, string]> =
+    currentSensorType === 1
+      ? [['Prom.', `${stats.averageTemp}°`], ['Mín.', `${stats.minTemp}°`], ['Máx.', `${stats.maxTemp}°`]]
+      : currentSensorType === 2
+      ? [['Prom.', `${stats.averageHumidity}%`], ['Mín.', `${stats.minHumidity}%`], ['Máx.', `${stats.maxHumidity}%`]]
+      : [['Con lluvia', String(stats.activeRainingCount)], ['Máx. hoy', `${stats.maxRainfall} mm`]];
+
+  /** Where the figures on the head were read. */
+  const where =
+    currentSensorType === 1
+      ? [['Mínima', stats.minTempStation], ['Máxima', stats.maxTempStation]]
+      : currentSensorType === 2
+      ? [['Mínima', stats.minHumidityStation], ['Máxima', stats.maxHumidityStation]]
+      : [['Donde más ha llovido', stats.maxRainStation]];
+  const places = (where as Array<[string, Station | null]>)
+    .filter(([, s]) => s)
+    .map(([what, s]) => `${what}: ${named(s!.LOCALIDAD || 'Bogotá')}`)
+    .join(' · ');
+
+  const only = onlyRaining && currentSensorType === 5 ? 'Lloviendo ahora' : ranges.find((c) => c.key === selectedCategory)?.label;
+  const Chevron = isCollapsed ? ChevronUp : ChevronDown;
 
   return (
     <div className={`nv-card select-none overflow-hidden nv-${tone}`} ref={card}>
-      {/* The head, on the tab's light: tap to open or close the legend */}
-      <button
-        type="button"
-        onClick={() => setIsCollapsed(!isCollapsed)}
-        className="nv-lead w-full flex items-end gap-3 px-4 pt-3.5 pb-3.5 text-left"
-        title={isCollapsed ? 'Expandir leyenda' : 'Colapsar leyenda'}
-        aria-expanded={!isCollapsed}
-      >
-        <span className="flex-1 min-w-0">
-          <span className="nv-label block">{label}</span>
-          <span className="flex items-baseline gap-2 mt-2.5">
-            <span className="nv-fig text-[30px]">{value}</span>
-            <span className="nv-unit text-[15px]">{unit}</span>
-            <span className="nv-detail text-[14px] truncate ml-1">{detail}</span>
+      {/* The head, on the tab's light, low so the map has the room: the nearest station (tap: it on the map), then the
+          city's figures (tap: the legend opens or closes) */}
+      <div className="nv-lead nv-low flex">
+        <button
+          type="button"
+          className={`nv-cell pl-4 !flex-none ${currentSensorType === 5 ? 'w-[34%]' : 'w-[27%]'}`}
+          disabled={isLocatingGps && !nearest}
+          onClick={() => (nearest ? onSelectStation(nearest) : onTriggerGps())}
+          title={nearest ? `Estación más cercana: ${nearest.ESTACION || 'Estación'} (${nearestDistance})` : 'Detectar la estación más cercana por GPS'}
+        >
+          <span className="nv-label">
+            {nearest ? <Navigation /> : isLocatingGps ? <Loader2 className="animate-spin" /> : <MapPin />}
+            Cerca
           </span>
-        </span>
-        {hasFilterActive && <span className="nv-tag">Filtro</span>}
-        {isCollapsed ? <ChevronUp className="w-5 h-5 shrink-0" /> : <ChevronDown className="w-5 h-5 shrink-0" />}
-      </button>
+          <span className="nv-fig">
+            {near ?? (isLocatingGps ? 'Ubicando' : 'Ubicar')}
+            {nearRaining && <span className="nv-dot nv-attention inline-block ml-1.5 align-middle" />}
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setIsCollapsed(!isCollapsed)}
+          className="flex-1 min-w-0 flex items-center pr-3.5"
+          title={isCollapsed ? 'Expandir leyenda' : 'Colapsar leyenda'}
+          aria-expanded={!isCollapsed}
+        >
+          {figures.map(([name, v]) => (
+            <span key={name} className="nv-cell">
+              <span className="nv-label">{name}</span>
+              <span className="nv-fig">{v}</span>
+            </span>
+          ))}
+          <Chevron className="w-5 h-5 shrink-0" />
+        </button>
+      </div>
+
+      {isCollapsed && hasFilterActive && (
+        <button type="button" onClick={onResetFilters} className="w-full flex items-center gap-2 pl-4 pr-3.5 h-10 text-left" title="Quitar el filtro">
+          <span className="nv-hint flex-1 truncate">Solo: {only}</span>
+          <X className="w-[18px] h-[18px] text-[var(--soft)] shrink-0" />
+        </button>
+      )}
 
       {!isCollapsed && (
-        <div className="max-h-[min(52vh,calc(100vh-378px))] overflow-y-auto pb-3 nv-page-in">
+        <div className="max-h-[min(56vh,calc(100vh-300px))] overflow-y-auto pb-3 nv-page-in">
+          {places && <p className="nv-hint px-4 pt-3.5">{places}</p>}
           {currentSensorType === 1 && (
             <>
-              {extremes('°', stats.minTemp, stats.maxTemp, stats.minTempStation?.LOCALIDAD, stats.maxTempStation?.LOCALIDAD)}
-              <p className="nv-section px-4 pt-6 pb-1">Estaciones por rango</p>
+              <p className="nv-section px-4 pt-5 pb-1">Estaciones por rango</p>
               {tempCategories.map((c) => rangeRow(c.key, c.icon, c.range.replace(/°C/g, '°').replace(' - ', ' a '), c.label, c.count))}
             </>
           )}
 
           {currentSensorType === 2 && (
             <>
-              {extremes('%', stats.minHumidity, stats.maxHumidity, stats.minHumidityStation?.LOCALIDAD, stats.maxHumidityStation?.LOCALIDAD)}
-              <p className="nv-section px-4 pt-6 pb-1">Estaciones por rango</p>
+              <p className="nv-section px-4 pt-5 pb-1">Estaciones por rango</p>
               {humidityCategories.map((c) => rangeRow(c.key, c.icon, c.range.replace(' - ', ' a '), c.label, c.count))}
             </>
           )}

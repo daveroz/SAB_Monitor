@@ -42,12 +42,13 @@ Type is Futura 100 in its four cuts, at Budgetwise's sizes: Bold for the page's 
 for labels, section titles (13) and switches (12), Text Book for what's read (rows 16, details and notes 13), Medium,
 the display cut, for figures. The page's margin, rows, switches (44 px tall) and dialogs are Budgetwise's.
 
-- The head: kicker, the page's title, a line, and the refresh button opposite; then what matters now as readings on
-  the ground, the nearest station's a button.
-- The legend: a card over the foot of the map, its head on the tab's light (since 3.3; Nova's one sweep from the top
-  right: rain navy, temperature sand, humidity spruce) with the figure that matters: where it has rained most today, or
-  the city's average. Open, it shows the lowest and highest and the ranges as rows, each with a bar of how many stations
-  are in it, the chosen one on a lighter ground.
+- The head: kicker, the page's title, a line, and the refresh button opposite. Nothing else, so the map has the room.
+- The legend: a low card over the foot of the map (since 3.4), its head on the tab's light (Nova's one sweep from the top
+  right: rain navy, temperature sand, humidity spruce) with what matters now: the nearest station's reading (tap it to
+  see it on the map; without your location, to find it), then the city's average, lowest and highest, or for rain how
+  many stations have rain and today's most. The rest of the head opens the legend: where those were read, and the
+  ranges as rows, each with a bar of how many stations are in it, the chosen one on a lighter ground. Closed with a range
+  chosen, a line says which, and clears it.
 - The map's panels (the base map, the radar) are cards with section titles, settings as rows with their switch.
 - A station's card is a dialog over the page dimmed to 72%: its head, as low
   as the legend's, on the tab's light with its name, its reading and the round button that closes it; then its last six hours
@@ -57,7 +58,7 @@ the display cut, for figures. The page's margin, rows, switches (44 px tall) and
   says so: nothing is ever drawn that isn't a reading.
 
 Changing tab, a white light glides along the tab bar and the head puts itself together: the title wipes in, the
-kicker and the line light up, the readings arrive one after another, all within 1.2 s of the touch. A round button's
+kicker and the line light up, all within 1.2 s of the touch. A round button's
 edge lights once round. Buttons, tabs and switches give a light tick (the phone's own touch feedback, so it follows the
 phone's setting). Every chart starts with Nova's brief flash, at its speed. With "remove animations" on, nothing moves.
 
@@ -72,7 +73,7 @@ phone's setting). Every chart starts with Nova's brief flash, at its speed. With
   APK build unlocks them here with the `FUTURA100_KEY` secret, the same one the other Nova apps use. Without them (a
   local build, a build without the secret) the app shows Jost (`public/fonts/jost/`, an open face drawn after
   Futura).
-- The page: `Header.tsx` (the head and its readings), the map with its round buttons and panels (`SABMap.tsx`), the
+- The page: `Header.tsx` (the head), the map with its round buttons and panels (`SABMap.tsx`), the
   legend card (`StationLegendTable.tsx`), a station's card (`StationDetailsModal.tsx`), and the tab bar (Lluvias,
   Temperatura, Humedad) in `App.tsx`.
 

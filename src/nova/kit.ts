@@ -81,7 +81,7 @@ addEventListener('click', (e) => {
 
 /**
  * The head puts itself together when a tab opens, timed from the touch on the tab, beside the light along the tab bar:
- * the title wipes in, the kicker and the line under the title light up, the readings arrive one after another. All
+ * the title wipes in, the kicker and the line under the title light up. All
  * settled within 1.2 s of the touch.
  */
 export function assembleHead(head: Element | null, t?: number) {
@@ -89,7 +89,5 @@ export function assembleHead(head: Element | null, t?: number) {
   Motion.at(t, () => {
     Motion.wipe(head.querySelector('.nv-title'), 60, 640);
     Motion.light(head.querySelectorAll('.nv-kicker, .nv-sub'), 140, 90);
-    const chips = head.querySelectorAll('.nv-chip');
-    Motion.cascade(chips, 300, Math.min(70, 320 / Math.max(1, chips.length - 1)), 420);
   });
 }
