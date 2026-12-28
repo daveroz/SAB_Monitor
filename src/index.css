@@ -95,7 +95,7 @@
   --raised: #191B1B;  /* the same on a card */
   --chosen: #242727;  /* a button held, a tag */
   --picked: #353939;  /* what's chosen in a panel's switch or in a list, its word in ink */
-  --land: #0B0C0C;    /* the map's land outside the city (SABMap turns the tiles to it) */
+  --land: #171A1A;    /* the map's land outside the city (SABMap turns the tiles to it) */
   /* 10: chestnut 600: what's chosen in the map's own switches, the main action, a round button that's on; words on it in spruce 100 */
   --fill: #795652;
   --on-fill: #E3EEED;
