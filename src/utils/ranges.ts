@@ -42,6 +42,10 @@ export function figureOf(station: Station, type: SensorTypeId): number | null {
   return filled(type === 1 ? station.VALORLECTURA : station.VALORLECTURA ?? station.HUMEDAD);
 }
 
+/** A tab's figure as it's said: "16.7°", "74%", "8.1 mm". */
+export const said = (v: number | null, type: SensorTypeId) =>
+  v == null ? '--' : type === 1 ? `${v.toFixed(1)}°` : type === 2 ? `${Math.round(v)}%` : `${v.toFixed(1)} mm`;
+
 /** The range a station's figure is in, or null when it says nothing. */
 export function rangeOf(station: Station, type: SensorTypeId): Range | null {
   const v = figureOf(station, type);

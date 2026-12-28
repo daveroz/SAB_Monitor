@@ -2,7 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { Motion, touchedAt } from './kit';
 import { clock, type Moment } from '../utils/history';
 
-/** What each tab measures has one colour, on its card's light and in its charts: rain navy, temperature sand, humidity spruce. */
+/** What each tab measures has one colour, in its charts and its ranges' bars: rain navy, temperature sand, humidity spruce. */
 export type Tone = 'navy' | 'sand' | 'spruce';
 export const TONE: Record<number, Tone> = { 5: 'navy', 1: 'sand', 2: 'spruce' };
 
@@ -168,7 +168,7 @@ export const Area: React.FC<ChartProps> = ({ points, tone, say, label }) => {
         <path d={under} fill={`url(#${id}b)`} />
         <path d={line} fill="none" stroke={key} strokeWidth="2" />
       </g>
-      <circle cx={cx} cy={cy} r="4.5" fill="#E9E0D0" stroke="#12110F" strokeWidth="2" />
+      <circle cx={cx} cy={cy} r="4.5" fill="#E9E0D0" stroke="var(--card)" strokeWidth="2" />
       <text className="nv-plot-value" x={cx} y={wordsY} textAnchor={side}>{say(points[chosen].value)}</text>
       {[0, 1, 2, 3].map((k) => {
         const x = LEFT + (k / 3) * (W - LEFT - 5);

@@ -10,7 +10,7 @@
  * phrase has its English, with the same blanks.
  */
 export const EN: Record<string, string> = {
-  // the tabs and the head
+  // the tabs and the card over the map
   'Lluvias': 'Rain',
   'Temperatura': 'Temperature',
   'Humedad': 'Humidity',
@@ -22,7 +22,6 @@ export const EN: Record<string, string> = {
   'Actualizar': 'Refresh',
   'Actualizar los datos del SAB': 'Refresh the SAB data',
 
-  // the card at the foot of the map
   'Cerca': 'Nearby',
   'Ubicar': 'Locate',
   'Ubicando': 'Locating',
@@ -37,8 +36,9 @@ export const EN: Record<string, string> = {
   'Estación más cercana: {name} ({distance})': 'Nearest station: {name} ({distance})',
   'Detectar la estación más cercana por GPS': 'Find the nearest station by GPS',
   'Quitar el filtro': 'Clear the filter',
+  // the foot: the ranges, the legend
+  'Rangos': 'Ranges',
   'Ver la leyenda': 'Show the legend',
-  'Ver la estación': 'Show the station',
   'Ocultar': 'Hide',
   'Solo: {what}': 'Only: {what}',
   'Lloviendo ahora': 'Raining now',

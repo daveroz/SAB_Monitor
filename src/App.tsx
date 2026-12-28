@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useState, useMemo, useCallback, useRef } from 'react';
 import { NovaIcon } from './components/NovaIcon';
-import { Header, ClosestStationInfo } from './components/Header';
+import { NearCard } from './components/NearCard';
 import { Stage } from './components/Stage';
 import { SABMap } from './components/SABMap';
 import { FootPanel } from './components/FootPanel';
@@ -18,7 +18,6 @@ import { T } from './i18n';
 import {
   calculateStationStats,
   filterStations,
-  isCurrentlyRaining,
   getDistanceInMeters,
   formatDistance,
 } from './utils/sabLogic';
@@ -38,13 +37,29 @@ export default function App() {
   const [selectedLocality, setSelectedLocality] = useState<string>('TODAS');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // The station you tapped (each tap counts, so tapping it again finds it again), and whether the panel at the foot
-  // shows what's under its bar: that station, or the legend
+  // The station you tapped (each tap counts, so tapping it again finds it again), and whether the foot
+  // shows what's under its switch: that station, or the legend
   const [picked, setPicked] = useState<{ station: Station; tap: number } | null>(null);
   const [footOpen, setFootOpen] = useState<boolean>(false);
   const footRef = useRef<HTMLDivElement>(null);
-  // The place beside the page's title, for the radar's switch
-  const [besideTitle, setBesideTitle] = useState<HTMLDivElement | null>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+  // The map's own buttons stand between the card over it and the foot: how far each reaches (--top, --foot in index.css)
+  useLayoutEffect(() => {
+    const measure = () => {
+      const card = topRef.current, foot = footRef.current;
+      const set = (name: string, px: number) => document.documentElement.style.setProperty(name, `${px}px`);
+      if (card) set('--top', card.offsetTop + card.offsetHeight);
+      if (foot) set('--foot', foot.offsetHeight);
+    };
+    measure();
+    const seen = new ResizeObserver(measure);
+    for (const el of [topRef.current, footRef.current]) if (el) seen.observe(el);
+    addEventListener('sab-insets', measure);
+    return () => {
+      seen.disconnect();
+      removeEventListener('sab-insets', measure);
+    };
+  }, []);
 
   // GPS User Location & Closest Station
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
@@ -57,8 +72,6 @@ export default function App() {
   const [radarOpacity, setRadarOpacity] = useState<number>(0.4);
   const [radarNonce, setRadarNonce] = useState<number>(Date.now());
   const [radarMode, setRadarMode] = useState<'live' | 'animated'>('live');
-
-  const isRadarSlicerActive = showRadar && currentSensorType === 5;
 
   // View mode
   const [viewMode, setViewMode] = useState<'map' | 'table'>('map');
@@ -102,7 +115,7 @@ export default function App() {
   }, [allStations, currentSensorType]);
 
   // Closest station calculation based on GPS location and active sensor
-  const closestStationInfo: ClosestStationInfo | null = useMemo(() => {
+  const closestStationInfo: { station: Station; distanceFormatted: string } | null = useMemo(() => {
     if (!userLocation || allStations.length === 0) return null;
 
     const uLat = Number(userLocation.lat);
@@ -127,26 +140,11 @@ export default function App() {
 
     if (!closest) return null;
 
-    let readingFormatted = '';
-    if (currentSensorType === 1) {
-      const raw = Number(closest.VALORLECTURA);
-      readingFormatted = !isNaN(raw) ? `${raw.toFixed(1)} °C` : '-- °C';
-    } else if (currentSensorType === 2) {
-      const hum = Number(closest.VALORLECTURA ?? closest.HUMEDAD);
-      readingFormatted = !isNaN(hum) ? `${Math.round(hum)}%` : '--%';
-    } else {
-      const rain = Number(closest.ACUMULADODIA) || 0;
-      const isRainingNow = isCurrentlyRaining(closest);
-      readingFormatted = isRainingNow ? `💧 ${rain} mm` : `${rain} mm`;
-    }
-
     return {
       station: closest,
-      distanceMeters: minDistance,
       distanceFormatted: formatDistance(minDistance),
-      readingFormatted,
     };
-  }, [userLocation, allStations, currentSensorType]);
+  }, [userLocation, allStations]);
 
   // Filtered stations for display on the map or table
   const displayedStations = useMemo(() => {
@@ -177,13 +175,6 @@ export default function App() {
     setPicked(null);
   };
 
-  const handleResetFilters = () => {
-    setSelectedCategory('ALL');
-    setOnlyRaining(false);
-    setSelectedLocality('TODAS');
-    setSearchQuery('');
-  };
-
   const handleOpenStation = useCallback((station: Station) => {
     setPicked((was) => ({ station, tap: (was?.tap ?? 0) + 1 }));
     setFootOpen(true);
@@ -208,19 +199,8 @@ export default function App() {
 
   return (
     <div className="relative flex flex-col h-screen w-screen overflow-hidden font-sans select-none">
-      {/* The room behind everything: black */}
+      {/* The room behind everything */}
       <Stage />
-
-      {/* The head, over the map: it fades from black into it (SABMap) */}
-      <Header
-        currentSensorType={currentSensorType}
-        stats={stats}
-        lastUpdated={lastUpdated}
-        dataSource={dataSource}
-        isLoading={isLoading}
-        onRefresh={() => loadData(currentSensorType)}
-        besideRef={setBesideTitle}
-      />
 
       {/* Main View Area */}
       <main className="flex-1 relative z-10 overflow-hidden flex flex-col">
@@ -234,7 +214,9 @@ export default function App() {
               picked={picked}
               onOpenStation={handleOpenStation}
               footRef={footRef}
-              besideTitle={besideTitle}
+              topRef={topRef}
+              onRefresh={() => loadData(currentSensorType)}
+              isLoading={isLoading}
               footOpen={footOpen}
               localidadesGeoJson={localidadesGeoJson}
               showRadar={showRadar}
@@ -250,8 +232,23 @@ export default function App() {
               onChangeRadarMode={setRadarMode}
             />
 
-            {/* What matters now, and under it the legend or the station you tapped */}
-            <div className="absolute bottom-0 left-0 right-0 sm:left-auto sm:right-[var(--page)] sm:w-[400px] z-20" ref={footRef}>
+            {/* The card over it: the nearest station and the city's figures */}
+            <NearCard
+              currentSensorType={currentSensorType}
+              stats={stats}
+              lastUpdated={lastUpdated}
+              dataSource={dataSource}
+              isLoading={isLoading}
+              nearest={closestStationInfo?.station ?? null}
+              nearestDistance={closestStationInfo?.distanceFormatted}
+              isLocatingGps={isLocatingGps}
+              onTriggerGps={handleTriggerGps}
+              onSelectStation={handleOpenStation}
+              cardRef={topRef}
+            />
+
+            {/* The ranges, and under them the legend or the station you tapped */}
+            <div className="absolute bottom-0 left-0 right-0 z-20" ref={footRef}>
               <FootPanel
                 currentSensorType={currentSensorType}
                 stats={stats}
@@ -259,12 +256,6 @@ export default function App() {
                 onSelectCategory={setSelectedCategory}
                 onlyRaining={onlyRaining}
                 onToggleOnlyRaining={() => setOnlyRaining(!onlyRaining)}
-                onResetFilters={handleResetFilters}
-                nearest={closestStationInfo?.station ?? null}
-                nearestDistance={closestStationInfo?.distanceFormatted}
-                isLocatingGps={isLocatingGps}
-                onTriggerGps={handleTriggerGps}
-                onSelectStation={handleOpenStation}
                 station={openedStation}
                 stationDistance={openedDistance}
                 onCloseStation={handleCloseStation}
@@ -285,7 +276,7 @@ export default function App() {
       </main>
 
       {/* The tabs: one per thing the SAB measures, across the bottom; a clay light glides to the
-          one you open, and the head puts itself together (Header) */}
+          one you open, and the card puts itself together (NearCard) */}
       <nav className="nv-bar nv-bottom nv-tabbar relative z-30 h-[72px] shrink-0" role="tablist" aria-label={T('Variables')}>
         <span className="nv-glide" ref={glideRef} style={{ width: `${100 / SENSOR_TYPES.length}%` }} aria-hidden="true" />
         {SENSOR_TYPES.map((type) => {

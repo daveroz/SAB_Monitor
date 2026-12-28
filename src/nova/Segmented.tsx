@@ -9,9 +9,8 @@ export interface SegOption<T> {
 }
 
 /**
- * Nova's switch, after a car's mode selector: every cell on one ground with no edges, the chosen one a step lighter
- * with its word in clay at the same weight (the change fades from the old cell to the new). 44 px tall in 12 px type,
- * like every switch. Tap a word or swipe across; a change ticks.
+ * Nova's switch, after a car's mode selector: one ground with no edges, the chosen piece, a step lighter, sliding to the
+ * word tapped, which turns ecru at the same weight. 44 px tall, like every switch. Tap a word or swipe across; a change ticks.
  */
 export function Segmented<T extends string | number>({
   options,
@@ -41,6 +40,7 @@ export function Segmented<T extends string | number>({
       className={`nv-seg ${className}`}
       role="group"
       aria-label={label}
+      style={{ '--n': options.length, '--at': at } as React.CSSProperties}
       onPointerDown={(e) => { down.current = e.isPrimary ? { x: e.clientX, y: e.clientY } : null; }}
       onPointerUp={(e) => {
         // a swipe across moves the choice one place towards it
@@ -54,6 +54,7 @@ export function Segmented<T extends string | number>({
         pick(Math.max(0, Math.min(options.length - 1, at + (dx > 0 ? 1 : -1))));
       }}
     >
+      <i aria-hidden="true" />
       {options.map((o, i) => (
         <button
           key={String(o.value)}

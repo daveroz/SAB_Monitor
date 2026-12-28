@@ -1,15 +1,14 @@
 @import "tailwindcss";
 
 /*
- * Nova (github.com/daveroz/Nova_Visuals), as of 26 December 2026, for SAB Monitor.
+ * Nova (github.com/daveroz/Nova_Visuals), as of 28 December 2026, for SAB Monitor.
  *
- * Black and steps of warm grey for every surface, no frames: what can be tapped sits on a lighter ground, what's chosen on a
- * lighter one still, with its word in ecru, which is for words and figures only; the main action is filled in burnt
- * sienna; every button with words is a pill. Sage means fine, clay with a word needs
- * a look; the stations' triangles are drawn in Nova's families (public/marks). Futura 100 in its four cuts: Bold for the page's
- * title and buttons, Text Medium for labels, sections and switches, Text Book for what's read, Medium (the display
- * cut) for figures. Every animation ends within 1.2 s of the touch; buttons and switches tick under the finger. The
- * kit's classes are tokens/nova.css's, prefixed nv-.
+ * 60 / 30 / 10. 60: a deep violet let down almost to black, for the page, its cards and, a little lighter, the land on the
+ * map. 30: ecru, for words and figures only. 10: burnt sienna, for what's chosen and the main action, and its lighter step,
+ * clay, for lines: the open tab, the city's avenues. The stations' triangles are drawn in Nova's families (public/marks).
+ * One curve, 12 px, for every shape that stands on its own, 8 inside a switch; pills and discs for buttons. Seven sizes of
+ * type: 44, 34, 22, 16, 14, 12 and 11. Futura 100 in its four cuts. Every animation ends within 1.2 s of the touch; buttons
+ * and switches tick under the finger. The kit's classes are tokens/nova.css's, prefixed nv-.
  */
 
 /* Futura 100: its four cuts in public/fonts/ (licensed, never in the repository: the APK's build unlocks them from
@@ -27,16 +26,10 @@
 @theme {
   --font-sans: "Futura 100", "Jost", "Futura", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Futura 100 Figures", "Futura 100", "Jost", "Futura", ui-sans-serif, system-ui, sans-serif;
-  /* Square: every corner Tailwind would round is square; rounded-full stays round (dots, round buttons). */
-  --radius: 0;
-  --radius-xs: 0;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  --radius-3xl: 0;
-  --radius-4xl: 0;
+  /* Nova's one curve and its halves; rounded-full stays round (dots, round buttons). */
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
   /* Nova's greys in place of Tailwind's slate, ink down to the well. */
   --color-white: #E9E0D0;
   --color-slate-50: #E9E0D0;
@@ -45,16 +38,16 @@
   --color-slate-300: #BDB6A9;
   --color-slate-400: #9C958A;
   --color-slate-500: #7F796F;
-  --color-slate-600: #5C574E;
-  --color-slate-700: #3A3731;
-  --color-slate-800: #22201D;
-  --color-slate-900: #12110F;
-  --color-slate-950: #0B0A09;
+  --color-slate-600: #554F5B;
+  --color-slate-700: #39343F;
+  --color-slate-800: #1C1721;
+  --color-slate-900: #0D0911;
+  --color-slate-950: #050308;
   /* No blue: what was the light (cyan, sky, blue) is grey, its buttons burnt sienna; indigo, deep grey. */
   --color-cyan-200: #E1D8C8;
   --color-cyan-300: #D3CABB;
   --color-cyan-400: #BDB6A9;
-  --color-cyan-800: #3A3731;
+  --color-cyan-800: #39343F;
   --color-sky-400: #BDB6A9;
   --color-teal-400: #BDB6A9;
   --color-blue-200: #D3CABB;
@@ -62,11 +55,11 @@
   --color-blue-400: #BDB6A9;
   --color-blue-500: #60402E;
   --color-blue-600: #8B5333;
-  --color-blue-700: #3A3731;
-  --color-blue-800: #2A2824;
-  --color-blue-900: #1B1A17;
-  --color-blue-950: #12110F;
-  --color-indigo-950: #12110F;
+  --color-blue-700: #39343F;
+  --color-blue-800: #28232D;
+  --color-blue-900: #17121C;
+  --color-blue-950: #0D0911;
+  --color-indigo-950: #0D0911;
   /* Needs a look: clay, always with an icon and a word. Amber, orange, rose and red all become it. */
   --color-amber-200: #e3c9b5;
   --color-amber-300: #d6a98a;
@@ -93,20 +86,23 @@
 }
 
 :root {
-  /* black and greys, darkest to lightest */
-  --bg: #000000;      /* the page, all over */
-  --sunk: #0B0A09;
-  --card: #12110F;    /* a card, a panel, a dialog */
-  --ground: #1B1A17;  /* what can be tapped: a switch's cells, a button, a round button, a reading in the head */
-  --press: #1B1A17;   /* a row pressed */
-  --raised: #22201D;  /* a list inside a dialog */
-  --chosen: #36332D;  /* a button held, a tag */
-  --picked: #4A463E;  /* what's chosen in a switch or a list, its word in ecru */
-  --fill: #8B5333;    /* burnt sienna: the main action, a round button that's on; words on it in ecru */
+  /* 60: the ground, darkest to lightest, one violet (Nova's heather let down, as dark as Budgetwise's teal) */
+  --bg: #050308;      /* the page: what's solid under the map */
+  --sunk: #050308;
+  --card: #0D0911;    /* a card, a panel, the tab bar */
+  --ground: #17121C;  /* what can be tapped: a switch, a button, a round button */
+  --press: #17121C;   /* a row pressed */
+  --raised: #1C1721;  /* the same on a card */
+  --chosen: #28232D;  /* a button held, a tag */
+  --picked: #39343F;  /* what's chosen in a panel's switch or in a list, its word in ecru */
+  --land: #1B1323;    /* the map's land outside the city (SABMap turns the tiles to it) */
+  /* 10: burnt sienna: what's chosen in the map's own switches, the main action, a round button that's on; words on it in ecru */
+  --fill: #8B5333;
   --fill-down: #60402E;
-  --div: #2A2824;     /* the hairline between rows */
-  --edge: #3A3731;    /* a slider's track */
-  --ring: #5C574E;
+  --div: #1E1923;     /* the hairline between rows */
+  --edge: #28232D;    /* a slider's track */
+  --track: #2A252F;   /* a slim bar's track */
+  --ring: #554F5B;
   --tick: #7F796F;
   --label: #9C958A;   /* kickers, labels, not chosen */
   --soft: #BDB6A9;    /* details, secondary values */
@@ -120,6 +116,13 @@
   --fig: var(--font-mono);
   /* space: the page's margin, as Budgetwise's and the trip planner's */
   --page: clamp(16px, 5.6vw, 24px);
+  --under: 8px;       /* from the status bar to the first thing on the page */
+  /* the status bar's height, from the Android app (MainActivity.java): the map runs under it */
+  --inset-top: env(safe-area-inset-top, 0px);
+  /* how far down the card over the map reaches, and how high the solid foot stands (App.tsx measures them) */
+  --top: 196px;
+  --foot: 60px;
+  --r: 12px;
   /* what floats over the map is kept apart from it by its shadow, never a line */
   --float: 0 10px 28px rgb(0 0 0 / 0.6);
   /* the names the app's components use */
@@ -178,19 +181,20 @@ a:focus-visible,
 
 @layer components {
   /* ---------------------------------------------------------------- cards, panels and dialogs */
-  /* A #12110F square, no frame. Over the map its shadow keeps it apart from the tiles. */
+  /* No frame. Over the map its shadow keeps it apart from the tiles. */
   .nv-card {
     position: relative;
-    border-radius: 0;
+    border-radius: var(--r);
     color: var(--ink);
     background: var(--card);
     box-shadow: var(--float);
   }
   /* a list inside a dialog: a step lighter, no frame */
   .nv-inset {
+    border-radius: 6px;
     background: var(--raised);
   }
-  /* a dialog: #12110F over the page dimmed to 72%, at the top of the screen */
+  /* a dialog: a card over the page dimmed to 72%, at the top of the screen */
   .nv-layer {
     position: fixed;
     inset: 0;
@@ -205,105 +209,122 @@ a:focus-visible,
   .nv-dialog {
     position: relative;
     width: min(92vw, 410px);
+    border-radius: var(--r);
     padding: 20px 16px 16px;
     background: var(--card);
   }
 
-  /* the light on a lead card: one sweep from the top right, the same shape in every colour (Nova's section totals); the
-     words' side stays near black. Rain is navy, temperature sand, humidity spruce. */
-  .nv-lead {
-    background: var(--card) var(--light) left top / max(100%, 349px) max(100%, 220px) no-repeat;
-  }
-  .nv-navy { --light: url("/light/navy.png"); --lead-label: #AAB9CD; --lead-soft: #CBD5E3; --lit: #5D6E84, #45566D 15%, #1D293B 78%, #1A212C; --key: #718096; }
-  .nv-sand { --light: url("/light/sand.png"); --lead-label: #D6C3A5; --lead-soft: #D6C3A5; --lit: #86745B, #6F5D44 15%, #322A1E 78%, #28221A; --key: #8D7A61; }
-  .nv-spruce { --light: url("/light/spruce.png"); --lead-label: #C6D9D7; --lead-soft: #C6D9D7; --lit: #5B7B7A, #476767 15%, #1D2F2F 78%, #1A2524; --key: #618584; }
-  /* a low lead card (the one at the foot of the map): the same sweep, smaller, its bright end in the corner by the arrow, clear of the figures */
-  .nv-lead.nv-low { background-position: left -8px; background-size: 125% 110px; }
-  .nv-cell { flex: 1 1 0; min-width: 0; padding: 11px 0; text-align: left; }
-  .nv-cell > span { display: block; white-space: nowrap; }
-  .nv-cell .nv-label { font-size: 10px; line-height: 12px; }
-  .nv-cell .nv-label .lucide { float: left; width: 11px; height: 11px; margin-right: 4px; }
-  .nv-cell .nv-fig { margin-top: 5px; font-size: 18px; line-height: 20px; }
-  /* the one that's yours, the nearest station: a clay label; the city's figures beside it are quieter */
-  .nv-lead .nv-mine .nv-label { color: var(--accent); }
-  .nv-lead .nv-cell:not(.nv-mine) .nv-fig { color: var(--lead-soft); }
-  /* the panel at the foot of the map: edge to edge, on the tab bar, its shadow up over the map */
-  .nv-foot { box-shadow: 0 -14px 34px rgb(0 0 0 / 0.55); }
-  /* what opens under its bar scrolls when the screen is low */
-  .nv-under { max-height: calc(100vh - 320px); overflow-y: auto; }
-  /* what stays when it's hidden: the station you tapped, or the range you chose */
-  .nv-line { display: flex; align-items: center; gap: 12px; width: 100%; height: 46px; padding: 0 16px 0 var(--page); text-align: left; }
-  /* the head's ground: black, then the map comes out of it with no edge */
-  .nv-fade {
-    height: min(250px, 30vh);
+  /* ---------------------------------------------------------------- over the map */
+  /* the map is the page's picture, from the very top of the screen; a shade keeps the phone's clock readable on it */
+  .nv-shade {
+    height: calc(var(--inset-top) + 96px);
     pointer-events: none;
-    background: linear-gradient(#000 0, #000 30%, rgb(0 0 0 / 0.92) 42%, rgb(0 0 0 / 0.74) 55%, rgb(0 0 0 / 0.46) 69%, rgb(0 0 0 / 0.2) 84%, rgb(0 0 0 / 0));
+    background: linear-gradient(rgb(5 3 8 / 0.7), rgb(5 3 8 / 0));
   }
-  .nv-lead .nv-label, .nv-lead .nv-kicker { color: var(--lead-label); }
-  .nv-lead .nv-detail, .nv-lead .nv-unit { color: var(--lead-soft); }
-  .nv-lead > .nv-btn.nv-round, .nv-lead .nv-btn.nv-round { background: rgb(11 10 9 / 0.62); }
+  /* the card on it: the station nearest to you, and under it the city's figures */
+  .nv-top {
+    position: absolute;
+    top: calc(var(--inset-top) + var(--under));
+    left: var(--page);
+    right: var(--page);
+    overflow: hidden;
+  }
+  .nv-near { display: block; width: 100%; padding: 14px 16px 12px; text-align: left; }
+  .nv-near > span { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .nv-near > span + span { margin-top: 8px; }
+  .nv-near .nv-label .lucide { display: inline; width: 12px; height: 12px; margin: -2px 6px 0 0; color: var(--accent); }
+  .nv-near .nv-fig { font-size: 34px; line-height: 36px; white-space: nowrap; }
+  .nv-aside { font: 400 14px/1.2 var(--font-sans); color: var(--soft); white-space: nowrap; }
+  .nv-aside.nv-when { flex: none; font-size: 12px; color: var(--label); }
+  .nv-aside::first-letter { text-transform: uppercase; }
+  .nv-cells { display: flex; border-top: 1px solid var(--div); }
+  .nv-cells > span { flex: 1 1 0; min-width: 0; padding: 10px 8px 12px 16px; }
+  .nv-cells > span + span { border-left: 1px solid var(--div); }
+  .nv-cells .nv-label { display: block; font-size: 11px; white-space: nowrap; }
+  .nv-cells .nv-fig { display: block; margin-top: 6px; font-size: 16px; }
+  /* the map's round buttons: down the right side from the card to the foot; with less room they go on in a second column */
+  .nv-tools {
+    position: absolute;
+    top: calc(var(--top) + 16px);
+    bottom: calc(var(--foot) + 8px);
+    right: var(--page);
+    display: flex;
+    flex-flow: column wrap-reverse;
+    align-content: flex-start;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .nv-tools > * { pointer-events: auto; }
+  /* on a low screen what's open under the switch leaves the map a strip: its buttons wait until it's closed */
+  @media (max-height: 700px) {
+    :root:has(.nv-under.nv-open) :is(.nv-tools, .nv-seg.nv-short) { display: none; }
+  }
 
-  /* ---------------------------------------------------------------- charts */
-  /* a ranking's bar: its light belongs to the whole track, so the same length is the same colour in every row; a thin
-     line of its own colour ends it */
-  .nv-rank {
+  /* the solid foot: it rises over the map halfway behind the line of the switch */
+  .nv-sheet { position: relative; padding-top: 22px; }
+  .nv-sheet::before {
+    content: "";
+    position: absolute;
+    inset: 22px 0 0;
+    border-radius: var(--r) var(--r) 0 0;
+    background: var(--bg);
+  }
+  .nv-seam { position: absolute; z-index: 1; top: 0; left: var(--page); right: var(--page); display: flex; gap: 8px; }
+  .nv-under { position: relative; padding-top: 38px; }
+  .nv-under.nv-open { max-height: calc(100vh - var(--top) - 180px); min-height: 200px; overflow-y: auto; padding-top: 0; margin-top: 38px; padding-bottom: 12px; }
+  /* the ranges as a switch: each its triangle and how many stations are in it; the chosen one says its name */
+  .nv-strip { flex: 1; min-width: 0; display: flex; height: 44px; padding: 4px; border-radius: var(--r); background: var(--ground); }
+  .nv-strip button {
     flex: 1 1 0;
     min-width: 0;
-    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 8px;
+    font: 500 12px/1 var(--fig);
+    color: var(--soft);
+    white-space: nowrap;
+    transition: color 480ms ease, background-color 360ms ease;
   }
-  .nv-rank i {
-    display: block;
-    width: calc(var(--share) * 100%);
-    height: 100%;
-    transform-origin: 0 50%;
-    background: linear-gradient(var(--key), var(--key)) right / 1.5px 100% no-repeat,
-      linear-gradient(to right, var(--lit)) left / calc(100% / var(--share)) 100% no-repeat;
-  }
+  .nv-strip img { width: 13px; height: 13px; }
+  .nv-strip button.nv-none { color: var(--ring); }
+  .nv-strip button.nv-none img { opacity: 0.45; }
+  .nv-strip button[aria-pressed="true"] { flex: 0 0 auto; padding: 0 10px; background: var(--fill); color: var(--ink); }
+  .nv-strip button[aria-pressed="true"] img { opacity: 1; }
+  /* the longest name fits: beside it the rest are their triangles alone */
+  .nv-strip:has([aria-pressed="true"]) button:not([aria-pressed="true"]) { gap: 0; font-size: 0; }
+  /* with the legend or a station open, the same line says what's under it */
+  .nv-named { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 44px; padding: 0 16px; border-radius: var(--r); background: var(--ground); }
+  .nv-named .nv-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); }
+  .nv-block { margin: 0 var(--page); border-radius: var(--r); background: var(--card); overflow: hidden; }
+  /* what stays when the legend is hidden and only the stations where it's raining show */
+  .nv-line { display: flex; align-items: center; gap: 12px; width: 100%; height: 44px; padding: 0 var(--page) 0 calc(var(--page) + 16px); text-align: left; }
+  .nv-navy { --key: #718096; }
+  .nv-sand { --key: #8D7A61; }
+  .nv-spruce { --key: #618584; }
+
+  /* ---------------------------------------------------------------- charts */
+  /* a range's bar, as slim as every bar in a row: how many stations are in it against the fullest */
+  .nv-rank { flex: 1 1 0; min-width: 0; height: 4px; background: var(--track); }
+  .nv-rank i { display: block; width: calc(var(--share) * 100%); height: 100%; transform-origin: 0 50%; background: var(--key); }
   .nv-plot {
     display: block;
     width: 100%;
     touch-action: pan-y;
-    font: 400 10.5px/1 var(--font-sans);
+    font: 400 11px/1 var(--font-sans);
     fill: var(--label);
   }
   .nv-plot .nv-on { fill: var(--ink); }
-  .nv-plot .nv-plot-value { font: 500 13px/1 var(--fig); fill: var(--ink); }
+  .nv-plot .nv-plot-value { font: 500 14px/1 var(--fig); fill: var(--ink); }
   .nv-plot .nv-axis { stroke: var(--ring); fill: none; }
   .nv-plot .nv-gridline { stroke: var(--div); fill: none; }
   .nv-plot .nv-col { transform-box: fill-box; transform-origin: 50% 100%; }
 
   /* ---------------------------------------------------------------- bars */
-  /* No lines: the head is black, the tab bar the cards' near-black. */
-  .nv-bar {
-    background: var(--bg);
-  }
+  /* No lines: the tab bar is the cards' near-black. */
   .nv-bar.nv-bottom {
     background: var(--card);
-  }
-  /* the head: the page's title, a line, and the round button opposite */
-  .nv-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 16px var(--page) 0;
-  }
-  .nv-head .nv-title {
-    font-size: min(34px, 8.8vw); /* the longest word fits a 340 px screen */
-    margin-top: 8px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    /* room for what hangs below the line, taken back out so nothing moves */
-    padding-bottom: 0.3em;
-    margin-bottom: -0.3em;
-  }
-  /* the title, and beside it what the page switches: it takes the room that's left, and fits itself to it */
-  .nv-titled { display: flex; align-items: center; min-height: 44px; } /* on the round button's line */
-  .nv-titled .nv-title { margin-top: 0; }
-  .nv-beside { flex: 1; min-width: 0; margin: -8px 0 -8px 16px; container-type: inline-size; }
-  .nv-head .nv-sub {
-    margin-top: 10px;
   }
 
   /* ---------------------------------------------------------------- buttons */
@@ -425,18 +446,13 @@ a:focus-visible,
     color: var(--label);
     margin: 0;
   }
-  /* the page's title: the one bold heading */
+  /* a dialog's title: the one bold heading */
   .nv-title {
-    font: 700 34px/1 var(--font-sans);
+    font: 700 22px/1 var(--font-sans);
     letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--ink);
     margin: 0;
-  }
-  .nv-title.nv-sm {
-    font-size: 22px;
-    letter-spacing: 0.04em;
-    line-height: 1.1;
   }
   .nv-sub {
     font: 400 14px/1.35 var(--font-sans);
@@ -445,14 +461,14 @@ a:focus-visible,
   }
   /* a section's title names a block, so it is medium, not bold */
   .nv-section {
-    font: 500 13px/1 var(--font-sans);
+    font: 500 12px/1 var(--font-sans);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--soft);
     margin: 0;
   }
   .nv-hint {
-    font: 400 13px/1.5 var(--font-sans);
+    font: 400 14px/1.4 var(--font-sans);
     color: var(--label);
     margin: 0;
   }
@@ -487,12 +503,11 @@ a:focus-visible,
     transition: background-color 360ms ease;
   }
   /* a row on one line: the legend's */
-  .nv-row.nv-thin { min-height: 46px; padding: 0 var(--page); }
+  .nv-row.nv-thin { min-height: 44px; padding: 0 16px; }
   .nv-row.nv-thin img { width: 17px; height: 17px; flex: none; }
-  .nv-row.nv-thin .nv-name { font-size: 15px; white-space: nowrap; }
+  .nv-row.nv-thin .nv-name { font-size: 14px; white-space: nowrap; }
   .nv-row.nv-thin .nv-detail { margin: 0; white-space: nowrap; }
-  .nv-row.nv-thin .nv-rank { height: 16px; }
-  .nv-row.nv-thin .nv-value { width: 26px; padding: 0; }
+  .nv-row.nv-thin .nv-value { width: 26px; padding: 0; font-size: 14px; }
   .nv-row + .nv-row::before {
     content: "";
     position: absolute;
@@ -530,7 +545,7 @@ a:focus-visible,
     transition: color 480ms ease;
   }
   .nv-row .nv-detail {
-    font: 400 13px/1.4 var(--font-sans);
+    font: 400 14px/1.4 var(--font-sans);
     color: var(--soft);
     margin-top: 4px;
   }
@@ -564,17 +579,32 @@ a:focus-visible,
   }
 
   /* ---------------------------------------------------------------- the switch, after the car's mode selector */
-  /* Every cell on one ground, no edges: only the chosen one lighter, its word in ecru at the same weight (the change
-     fades from the old cell to the new); tap a word or swipe across. Every switch is 44 px tall in 12 px type. */
+  /* One ground, no edges; the chosen piece, lighter, slides to the word tapped, which turns ecru; tap a word or swipe across.
+     Every switch is 44 px tall, its words written as sentences. */
   .nv-seg {
     position: relative;
     display: flex;
     height: 44px;
+    padding: 4px;
+    border-radius: var(--r);
+    background: var(--ground);
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
   }
+  .nv-seg > i {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / var(--n));
+    border-radius: 8px;
+    background: var(--picked);
+    transform: translateX(calc(var(--at) * 100%));
+    transition: transform var(--slide) var(--ease);
+  }
   .nv-seg button {
+    position: relative;
     flex: 1 1 0;
     min-width: 0;
     display: flex;
@@ -583,21 +613,19 @@ a:focus-visible,
     gap: 7px;
     padding: 0 6px;
     border: 0;
-    background: var(--ground);
+    border-radius: 8px;
+    background: none;
     color: var(--label);
     cursor: pointer;
-    font: 500 12px/1.15 var(--font-sans);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font: 500 14px/1.15 var(--font-sans);
     white-space: nowrap;
     transition: color 480ms ease, background-color 360ms ease;
   }
   .nv-seg button[aria-pressed="true"] {
     color: var(--ink);
-    background: var(--picked);
   }
-  /* on a panel the ground is a step lighter, so the cells show */
-  .nv-card .nv-seg button:not([aria-pressed="true"]) {
+  /* on a panel the ground is a step lighter, so it shows */
+  .nv-card .nv-seg {
     background: var(--raised);
   }
   .nv-seg button .lucide {
@@ -607,28 +635,19 @@ a:focus-visible,
   .nv-seg button:focus-visible {
     outline-offset: -3px;
   }
-  /* the switch beside a title: the half in use says its words, the other only its icon. Lower, but it answers a touch
-     as far as any other */
-  .nv-seg.nv-short { width: max-content; height: 34px; pointer-events: auto; }
-  .nv-seg.nv-short button { position: relative; flex: none; width: 36px; padding: 0; }
-  .nv-seg.nv-short button::after { content: ""; position: absolute; inset: -7px 0; }
-  .nv-seg.nv-short button[aria-pressed="true"] { width: 76px; }
+  /* the radar's switch on the map: the half in use says its time, the other only its icon */
+  .nv-seg.nv-short { position: absolute; top: calc(var(--top) + 16px); left: var(--page); width: max-content; }
+  .nv-seg.nv-short > i { display: none; }
+  .nv-seg.nv-short button { flex: none; width: 40px; padding: 0; font-family: var(--fig); }
+  .nv-seg.nv-short button[aria-pressed="true"] { width: 80px; background: var(--fill); }
   .nv-seg.nv-short button:not([aria-pressed="true"]) span { display: none; }
-  @container (max-width: 111px) {
-    .nv-seg.nv-short button { width: 33px; gap: 5px; }
-    .nv-seg.nv-short button[aria-pressed="true"] { width: 67px; }
-  }
-  @container (max-width: 99px) {
-    .nv-seg.nv-short button[aria-pressed="true"] { width: 34px; }
-    .nv-seg.nv-short span { display: none; }
-  }
   /* over the map, the switch floats */
   .nv-seg.nv-float {
     box-shadow: 0 6px 18px rgb(0 0 0 / 0.6);
   }
 
   /* ---------------------------------------------------------------- the slider */
-  /* A thin track, clay up to the value, a square handle in clay. */
+  /* A thin track, clay up to the value, a small handle in clay. */
   .nv-slider {
     -webkit-appearance: none;
     appearance: none;
@@ -650,14 +669,14 @@ a:focus-visible,
     width: 14px;
     height: 20px;
     margin-top: -8.5px;
-    border-radius: 0;
+    border-radius: 4px;
     border: 0;
     background: var(--accent);
   }
   .nv-slider::-moz-range-thumb {
     width: 14px;
     height: 20px;
-    border-radius: 0;
+    border-radius: 4px;
     border: 0;
     background: var(--accent);
   }
@@ -681,8 +700,8 @@ a:focus-visible,
     background: none;
     color: var(--label);
     cursor: pointer;
-    font: 500 10px/1 var(--font-sans);
-    letter-spacing: 0.1em;
+    font: 500 11px/1 var(--font-sans);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     transition: color 420ms ease;
   }
@@ -714,13 +733,13 @@ a:focus-visible,
   to { opacity: 1; transform: none; }
 }
 
-/* ---- The room: black, nothing moving behind the map. ---- */
+/* ---- The room behind the map: the land. ---- */
 .sab-stage {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background: var(--bg);
+  background: var(--land);
 }
 
 /* Localities: fine dashed grey lines, no glow. */
@@ -730,7 +749,7 @@ a:focus-visible,
 
 /* ---- Leaflet, in Nova ---- */
 .leaflet-container {
-  background-color: #000 !important;
+  background-color: var(--land) !important;
   font-family: inherit !important;
   outline: none !important;
   -webkit-tap-highlight-color: transparent !important;
@@ -738,7 +757,7 @@ a:focus-visible,
 
 .leaflet-popup-content-wrapper {
   padding: 0 !important;
-  border-radius: 0 !important;
+  border-radius: var(--r) !important;
   overflow: hidden !important;
   background: var(--card) !important;
   color: var(--ink) !important;
@@ -783,10 +802,13 @@ a:focus-visible,
   color: var(--ring) !important;
 }
 
-/* Esri's dark tiles, turned to warm charcoal: the land about #1f1f1d, a step over the black head and the bar. On the
-   layer alone: Leaflet puts the class there, and on its tiles as well the filter would darken them twice. */
-.dark-tiles {
-  filter: grayscale(1) brightness(0.59) contrast(1.235) sepia(0.15) !important;
+/* Esri's dark tiles in the app's colours: the water and the land violet, the city a step lighter, its avenues copper. The curve
+   is SABMap's (#sab-night). On the layer alone: Leaflet puts the class there, and on its tiles as well it would run twice. */
+.leaflet-layer.dark-tiles {
+  filter: url(#sab-night);
+}
+.leaflet-layer.dark-labels {
+  opacity: 0.72 !important;
 }
 .labels-tiles,
 .labels-tiles .leaflet-tile,
@@ -844,12 +866,12 @@ img.map-tiles-light-minimal {
   border-color: transparent !important;
 }
 
-/* A station's value beside its symbol: its figure on a dark square, no frame. */
+/* A station's value beside its symbol: its figure on a dark ground, no frame. */
 .sab-value-chip {
   display: inline-block;
   padding: 3px 6px 2px;
-  border-radius: 0;
-  background: rgb(0 0 0 / 0.82);
+  border-radius: 4px;
+  background: rgb(5 3 8 / 0.82);
   color: var(--ink);
   font: 500 11px/1.1 var(--font-mono);
   letter-spacing: -0.01em;
@@ -873,7 +895,7 @@ img.sab-picked,
 /* The hover card over a station: its name, where and when, its reading. */
 .sab-tip {
   padding: 10px 12px;
-  border-radius: 0;
+  border-radius: 6px;
   background: var(--card);
   box-shadow: var(--float);
   font: 400 12px/1.35 var(--font-sans);
@@ -887,7 +909,7 @@ img.sab-picked,
 }
 .sab-tip .v {
   margin-top: 4px;
-  font: 500 13px/1.2 var(--font-mono);
+  font: 500 14px/1.2 var(--font-mono);
   color: var(--ink);
 }
 
@@ -913,7 +935,7 @@ img.sab-picked,
   height: 10px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px #000, 0 0 0 4.5px var(--accent);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--accent);
 }
 
 /* Eliminate the focus box when tapping the map. */
@@ -961,6 +983,6 @@ div[tabindex]:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nv-btn, .nv-row, .nv-row .nv-name, .nv-seg button, .nv-tabbar button { transition: none; }
+  .nv-btn, .nv-row, .nv-row .nv-name, .nv-seg button, .nv-seg > i, .nv-strip button, .nv-tabbar button { transition: none; }
   .nv-page-in, .animate-blink, .animate-fade-in { animation: none; }
 }

@@ -29,56 +29,53 @@ Install on a phone: allow "install unknown apps", then open the APK.
 
 ## The look: Nova
 
-The app is drawn in [Nova](https://github.com/daveroz/Nova_Visuals) as of 26 December 2026 (since 3.1): black and
-steps of warm grey (Nova's muted, earthy palette since 3.2), no frames. What can be tapped sits on a lighter ground, what's chosen on a lighter one still with its
-word in ecru (which is for words and figures only); burnt sienna fills the main action and a round button that's on; the
-open tab is clay on the cards' near-black; what floats over the map (the legend, the panels, the round buttons) is kept apart from it by its shadow,
-never a line. Every button with words is a pill; round buttons are discs. Sage means "fine"; clay with a word means
-"needs a look" (rain now, a station raining near you); the stations' triangles are Nova's too since 3.3.1
-(`public/marks/`: the IDIGER's shape and ranges, lit at the foot, in Nova's families a little deeper so that neighbouring ranges differ at 18 px), and the base map is turned to
-warm charcoal, a step lighter than the head and the bar.
+The app is drawn in [Nova](https://github.com/daveroz/Nova_Visuals), since 5.0 on a ground of its own, as Budgetwise, the
+trip planner and Worldly have theirs, split 60 / 30 / 10: a deep violet let down almost to black (page `#050308`, cards
+`#0D0911`, what can be tapped `#17121C`), ecru for words and figures only, and burnt sienna (`#8B5333`; clay, `#C18B68`, for
+lines) for what's chosen, the main action and the open tab. No card is coloured. The stations' triangles (`public/marks/`: the
+IDIGER's shape and ranges, lit at the foot, in Nova's families) keep their colours, and so do the charts.
 
-Type is Futura 100 in its four cuts, at Budgetwise's sizes: Bold for the page's title (34) and buttons, Text Medium
-for labels, section titles (13) and switches (12), Text Book for what's read (rows 16, details and notes 13), Medium,
-the display cut, for figures. The page's margin, rows, switches (44 px tall) and dialogs are Budgetwise's.
+One curve, 12 px, for every shape that stands on its own, 8 inside a switch; pills and discs for buttons. Type is Futura 100 in
+its four cuts, in Nova's seven sizes (44, 34, 22, 16, 14, 12, 11).
 
-- The map (since 4.0) fills the screen down to the tab bar. The head lies over it: the page's title, a line, and
-  the refresh button opposite; under it the map comes out of black with no edge. The map's buttons go on in a column
-  under the refresh button; on rain, the radar's switch (live or animated; the half in use says its time) is beside the title,
-  whatever else is open.
-- The foot: a bar, edge to edge on the tab bar, on the tab's light (Nova's one sweep from the top right: rain navy,
-  temperature sand, humidity spruce) with what matters now: the nearest station's reading under a clay label (tap it to
-  open that station; without your location, to find it), then the city's average, lowest and highest, or for rain how many
-  stations have rain and today's most. The app opens with only the bar.
-  - Tap the bar and the legend opens under it: where those were read, and the ranges as one-line rows, each with a bar of
-    how many stations are in it; tap one to see only those. Hidden with a range chosen, a line says which, and clears it.
-  - Tap a station and it takes the legend's place: its locality and how far it is, its name, its reading, its last six
-    hours (rain added up every half hour as columns, temperature and humidity as a line; touch or slide to read a moment)
-    and three facts. The map moves so the station is in the middle of what's left, its triangle larger with an ecru edge.
-    Tap the bar to hide it to one line, tap the line to open it again; the X lets it go.
+- **The map is the picture** the other apps have behind the top of a page: corner to corner from the very top, under the
+  phone's status bar (`MainActivity.java` tells the page how tall that is). Esri's dark tiles go through one curve
+  (`NIGHT` in `SABMap.tsx`): the land violet, the city a step lighter, its real avenues copper, at every zoom.
+- **No page has a title.** Right under the clock, one plain card (`NearCard.tsx`): the station nearest to you (tap it to open it;
+  without your location, to find it), when the data came, and under it the city's average, lowest and highest, or for rain how many
+  stations have rain and today's most.
+- Under the card, on the map: on rain, the radar's switch (live or animated; the half in use says its time), and the round
+  buttons down the right side, in a second column when there's less room.
+- **The solid foot** (`FootPanel.tsx`) rises over the map halfway behind a switch: the ranges, each its triangle and how many
+  stations are in it. Tap one to see only those.
+  - The button beside it opens the legend: a row for each range, with its figures, its name and a slim bar of how many
+    stations are in it, then where the lowest and highest were read.
+  - Tap a station and it opens in the same place: its locality and how far it is on the switch's line, then its name, its reading,
+    its last six hours (rain added up every half hour as columns, temperature and humidity as a line; touch or slide to read a
+    moment) and three facts. The map moves so the station is in the middle of what's left, its triangle larger with an ecru edge.
 - The map's panels (the base map, the radar) are cards with section titles, settings as rows with their switch.
-- The six hours come from the SAB as the station opens (`ServletLecturas`). When it has none or doesn't answer, the panel
+- The six hours come from the SAB as the station opens (`ServletLecturas`). When it has none or doesn't answer, the card
   says so: nothing is ever drawn that isn't a reading.
 
-Changing tab, a white light glides along the tab bar and the head puts itself together: the title wipes in, the
-line under it lights up, all within 1.2 s of the touch. A round button's
+Changing tab, a clay light glides along the tab bar and the card puts itself together: its words light up, its figures come
+into focus, all within 1.2 s of the touch. A round button's
 edge lights once round. Buttons, tabs and switches give a light tick (the phone's own touch feedback, so it follows the
 phone's setting). Every chart starts with Nova's brief flash, at its speed. With "remove animations" on, nothing moves.
 
 - `src/index.css`: Nova's tokens and kit (its `tokens/nova.css`, prefixed `nv-`): cards, dialogs, buttons, readings,
   lists, the switch, the slider, the tab bar; Tailwind's colours and corners mapped to Nova's.
-- `src/nova/`: `motion.js` (Nova's motion, as in Nova_Visuals), `kit.ts` (the tick, the touch's time, the head
+- `src/nova/`: `motion.js` (Nova's motion, as in Nova_Visuals), `kit.ts` (the tick, the touch's time, the card
   assembling, a line being drawn), `Segmented.tsx` (the switch: tap or swipe), `Chart.tsx` (the columns and the line;
-  the readings behind them are sorted in `src/utils/history.ts`). `public/light/`: the three lights, as Budgetwise's.
+  the readings behind them are sorted in `src/utils/history.ts`).
 - `assets/android-native/FeelPlugin.java`: the tick, through Android's haptic feedback.
 - `public/fonts/`: Futura 100 (Text Book, Text Medium, Bold, Medium), never in the repository: it's a licensed face,
   so `.github/futura100.tar.enc` holds the four cuts locked with AES-256 (the same web cuts as Budgetwise's) and the
   APK build unlocks them here with the `FUTURA100_KEY` secret, the same one the other Nova apps use. Without them (a
   local build, a build without the secret) the app shows Jost (`public/fonts/jost/`, an open face drawn after
   Futura).
-- The page: `Header.tsx` (the head), the map with its round buttons and panels (`SABMap.tsx`), the
-  foot panel and its legend (`FootPanel.tsx`), a station in it (`StationDetails.tsx`), and the tab bar (Lluvias,
-  Temperatura, Humedad) in `App.tsx`.
+- The page: the card over the map (`NearCard.tsx`), the map with its round buttons and panels (`SABMap.tsx`), the foot and
+  its legend (`FootPanel.tsx`), a station in it (`StationDetails.tsx`), and the tab bar (Lluvias, Temperatura, Humedad) in
+  `App.tsx`.
 
 ## Spanish and English
 

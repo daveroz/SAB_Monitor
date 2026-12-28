@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { createPortal } from 'react-dom';
 import L from 'leaflet';
 import {
   Layers,
@@ -45,8 +44,11 @@ interface SABMapProps {
   /** The panel over the foot of the map, and whether it's open: what the map shows is centred in what it leaves. */
   footRef: React.RefObject<HTMLDivElement | null>;
   footOpen: boolean;
-  /** The place beside the page's title: the radar's switch goes there. */
-  besideTitle: HTMLElement | null;
+  /** The card over its top, for the same. */
+  topRef: React.RefObject<HTMLDivElement | null>;
+  /** Refreshes the SAB's data. */
+  onRefresh: () => void;
+  isLoading: boolean;
   localidadesGeoJson: any;
   showRadar: boolean;
   onToggleRadar: (show: boolean) => void;
@@ -61,8 +63,20 @@ interface SABMapProps {
   onChangeRadarMode?: (mode: 'animated' | 'live') => void;
 }
 
-/** How far down the head reaches over the map. */
-const HEAD = 120;
+/**
+ * Esri's dark tiles in the app's colours, as one curve from their grey to a colour (feComponentTransfer): what's darkest is
+ * water; the land outside the city is #47, the city #4D, both violet; the roads over them, #54 to #69, go to copper.
+ */
+const NIGHT: Array<[grey: number, colour: string]> = [
+  [0, '#050308'], [35, '#0A0711'], [56, '#120C19'], [71, '#1B1323'], [77, '#241A2E'], [81, '#33232F'], [88, '#64432F'], [98, '#94644A'], [108, '#A8765A'], [150, '#BDA58F'], [255, '#E9E0D0'],
+];
+const nightTable = (channel: number) =>
+  Array.from({ length: 256 }, (_, v) => {
+    const i = Math.max(1, NIGHT.findIndex(([g]) => g >= v));
+    const [[a, from], [b, to]] = [NIGHT[i - 1], NIGHT[i]];
+    const at = (hex: string) => parseInt(hex.slice(1 + channel * 2, 3 + channel * 2), 16);
+    return ((at(from) + ((at(to) - at(from)) * (v - a)) / (b - a)) / 255).toFixed(3);
+  }).join(' ');
 
 /**
  * Where a station's 18 px triangle sits on its coordinates: its centroid, two thirds of the way down (the triangle
@@ -79,6 +93,8 @@ const BASEMAP_TILES: Record<
     attribution: string;
     subdomains: string;
     className: string;
+    /** The closest it has pictures for; closer, those are drawn larger. */
+    lastZoom?: number;
   }
 > = {
   dark: {
@@ -88,6 +104,7 @@ const BASEMAP_TILES: Record<
     attribution: '&copy; <a href="https://www.esri.com/" target="_blank" rel="noreferrer">Esri</a> &mdash; Esri, DeLorme, NAVTEQ',
     subdomains: 'abc',
     className: 'dark-tiles',
+    lastZoom: 16,
   },
   light: {
     name: 'Claro',
@@ -187,7 +204,9 @@ export const SABMap: React.FC<SABMapProps> = ({
   onOpenStation,
   footRef,
   footOpen,
-  besideTitle,
+  topRef,
+  onRefresh,
+  isLoading,
   localidadesGeoJson,
   showRadar,
   onToggleRadar,
@@ -230,12 +249,13 @@ export const SABMap: React.FC<SABMapProps> = ({
   const [hasLocation, setHasLocation] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
 
-  /** The map's centre that puts a place in the middle of what shows between the head and the panel at the foot. */
+  /** The map's centre that puts a place in the middle of what shows between the card and the foot. */
   const centreFor = useCallback((map: L.Map, lat: number, lng: number, zoom = map.getZoom()) => {
     const foot = footRef.current?.offsetHeight ?? 0;
-    const off = (foot - HEAD) / 2;
+    const card = topRef.current;
+    const off = (foot - (card ? card.offsetTop + card.offsetHeight : 0)) / 2;
     return map.unproject(map.project([lat, lng], zoom).add([0, off]), zoom);
-  }, [footRef]);
+  }, [footRef, topRef]);
 
   const onLocationChangeRef = useRef(onLocationChange);
   useEffect(() => {
@@ -346,11 +366,11 @@ export const SABMap: React.FC<SABMapProps> = ({
           marker.bindPopup(`
             <div class="px-4 pt-3.5 pb-3 min-w-[220px]">
               <div class="nv-section">${T('Tu ubicación')}</div>
-              <div class="mt-3 flex justify-between gap-4 text-[13px]">
+              <div class="mt-3 flex justify-between gap-4 text-[14px]">
                 <span class="text-[var(--muted)]">${T('Coordenadas')}</span>
                 <span class="text-[var(--text)]">${latitude.toFixed(5)}, ${longitude.toFixed(5)}</span>
               </div>
-              <div class="mt-2 flex justify-between gap-4 text-[13px]">
+              <div class="mt-2 flex justify-between gap-4 text-[14px]">
                 <span class="text-[var(--muted)]">${T('Precisión')}</span>
                 <span class="text-[var(--text)]">±${Math.round(accuracy)} m</span>
               </div>
@@ -456,6 +476,7 @@ export const SABMap: React.FC<SABMapProps> = ({
     const tileLayer = L.tileLayer(activeBasemapConfig.url, {
       attribution: activeBasemapConfig.attribution,
       subdomains: activeBasemapConfig.subdomains || 'abc',
+      maxNativeZoom: activeBasemapConfig.lastZoom ?? 19,
       className: activeBasemapConfig.className || '',
       maxZoom: 19,
     }).addTo(map);
@@ -466,6 +487,8 @@ export const SABMap: React.FC<SABMapProps> = ({
     if (activeBasemapConfig.labelsUrl) {
       const labelsLayer = L.tileLayer(activeBasemapConfig.labelsUrl, {
         subdomains: activeBasemapConfig.subdomains || 'abc',
+      maxNativeZoom: activeBasemapConfig.lastZoom ?? 19,
+        className: 'dark-labels',
         maxZoom: 19,
       }).addTo(map);
       labelsTileLayerRef.current = labelsLayer;
@@ -544,6 +567,7 @@ export const SABMap: React.FC<SABMapProps> = ({
     const newLayer = L.tileLayer(activeConfig.url, {
       attribution: activeConfig.attribution,
       subdomains: activeConfig.subdomains || 'abc',
+      maxNativeZoom: activeConfig.lastZoom ?? 19,
       className: activeConfig.className || '',
       maxZoom: 19,
     }).addTo(map);
@@ -553,6 +577,8 @@ export const SABMap: React.FC<SABMapProps> = ({
     if (activeConfig.labelsUrl) {
       const newLabels = L.tileLayer(activeConfig.labelsUrl, {
         subdomains: activeConfig.subdomains || 'abc',
+      maxNativeZoom: activeConfig.lastZoom ?? 19,
+        className: 'dark-labels',
         maxZoom: 19,
       }).addTo(map);
       labelsTileLayerRef.current = newLabels;
@@ -832,19 +858,38 @@ export const SABMap: React.FC<SABMapProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-black">
+    <div className="relative w-full h-full overflow-hidden">
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <filter id="sab-night" colorInterpolationFilters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues={nightTable(0)} />
+            <feFuncG type="table" tableValues={nightTable(1)} />
+            <feFuncB type="table" tableValues={nightTable(2)} />
+          </feComponentTransfer>
+        </filter>
+      </svg>
       {/* Map DOM Element */}
       <div
         ref={mapContainerRef}
         className="w-full h-full z-0 outline-none focus:outline-none focus:ring-0 select-none"
         aria-label={T('Mapa de Bogotá')}
       />
-      {/* Under the head the map comes out of black, with no edge */}
-      <div className="nv-fade absolute top-0 left-0 right-0 z-10" aria-hidden="true" />
+      <div className="nv-shade absolute top-0 left-0 right-0 z-10" aria-hidden="true" />
 
-      {/* The map's buttons: a column of discs on the ground at the right, white while their panel is open or while
+      {/* The map's buttons: a column of discs on the ground at the right, lit while their panel is open or while
           they show you */}
-      <div className="absolute top-[72px] right-[var(--page)] z-20 flex flex-col items-end gap-3">
+      <div className="nv-tools z-20">
+        <button
+          type="button"
+          onClick={onRefresh}
+          disabled={isLoading}
+          className="nv-btn nv-round nv-float disabled:!opacity-100"
+          title={T('Actualizar los datos del SAB')}
+          aria-label={T('Actualizar')}
+        >
+          <RefreshCw className={isLoading ? 'animate-spin' : ''} />
+        </button>
+
         <button
           type="button"
           onClick={() => {
@@ -896,12 +941,12 @@ export const SABMap: React.FC<SABMapProps> = ({
       </div>
 
       {/* The panels open beside the buttons: cards with no frame, kept apart from the map by their shadow */}
-      <div className="absolute top-[124px] right-[calc(var(--page)+56px)] left-[var(--page)] z-40 flex flex-col items-end gap-3 pointer-events-none">
+      <div className="absolute top-[calc(var(--top)+16px)] right-[calc(var(--page)+52px)] left-[var(--page)] z-40 flex flex-col items-end gap-3 pointer-events-none">
         {/* Can't find you: needs a look */}
         {locationError && (
           <div className="nv-card pointer-events-auto max-w-xs px-4 py-3.5 flex items-center gap-3 animate-fade-in">
             <span className="nv-dot nv-attention" />
-            <span className="text-[13px] leading-snug text-[var(--text-soft)]">{locationError}</span>
+            <span className="text-[14px] leading-snug text-[var(--text-soft)]">{locationError}</span>
           </div>
         )}
 
@@ -1015,7 +1060,7 @@ export const SABMap: React.FC<SABMapProps> = ({
             <button
               type="button"
               onClick={() => setShowRadarScale(!showRadarScale)}
-              className="w-full flex items-center justify-between px-4 pt-4 text-[13px] text-[var(--muted)] hover:text-[var(--on)] cursor-pointer"
+              className="w-full flex items-center justify-between px-4 pt-4 text-[14px] text-[var(--muted)] hover:text-[var(--on)] cursor-pointer"
               aria-expanded={showRadarScale}
             >
               <span>{T('Escala de reflectividad (dBZ)')}</span>
@@ -1034,10 +1079,10 @@ export const SABMap: React.FC<SABMapProps> = ({
         )}
       </div>
 
-      {/* The radar's time, beside the title: live, or the last hours playing; the half in use says the time */}
-      {besideTitle && showRadar && currentSensorType === 5 && radarFrames.length > 0 && createPortal(
+      {/* The radar's time, on the map under the card: live, or the last hours playing; the half in use says the time */}
+      {showRadar && currentSensorType === 5 && radarFrames.length > 0 && (
           <Segmented
-            className="nv-short"
+            className="nv-short nv-float z-20"
             label="Radar"
             value={isLiveMode ? 'live' : 'loop'}
             onChange={(v) => {
@@ -1066,8 +1111,7 @@ export const SABMap: React.FC<SABMapProps> = ({
                 title: T('Animado (2×)'),
               },
             ]}
-          />,
-        besideTitle,
+          />
       )}
     </div>
   );
