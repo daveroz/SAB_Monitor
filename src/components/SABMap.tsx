@@ -64,12 +64,16 @@ interface SABMapProps {
 }
 
 /**
- * Esri's dark tiles in the app's colours, as one curve from their grey to a colour (feComponentTransfer): what's darkest is
- * water; the land outside the city is #47, the city #4D, both violet; the roads over them, #54 to #69, go to copper.
+ * Esri's dark tiles let down to a ground for the stations, as one curve from their grey to a colour (feComponentTransfer):
+ * what's darkest is water; the land outside the city is #47, the city #4D, both almost black; the streets over them, #54 to
+ * #69, are a grey that shows where things are and never reads before a station. What's lighter is the
+ * streets' names, which the tiles write up close.
  */
 const NIGHT: Array<[grey: number, colour: string]> = [
-  [0, '#050308'], [35, '#0A0711'], [56, '#120C19'], [71, '#1B1323'], [77, '#241A2E'], [81, '#33232F'], [88, '#64432F'], [98, '#94644A'], [108, '#A8765A'], [150, '#BDA58F'], [255, '#E9E0D0'],
+  [0, '#000000'], [56, '#040505'], [71, '#0B0C0C'], [77, '#121414'], [83, '#141717'], [88, '#1B1F1F'], [98, '#272D2C'], [108, '#2F3635'], [150, '#5E6968'], [255, '#869593'],
 ];
+/** From this close the map also says its places' and streets' names; farther out they only stand in the stations' way. */
+const NAMES_FROM = 14;
 const nightTable = (channel: number) =>
   Array.from({ length: 256 }, (_, v) => {
     const i = Math.max(1, NIGHT.findIndex(([g]) => g >= v));
@@ -341,10 +345,10 @@ export const SABMap: React.FC<SABMapProps> = ({
           // Add accuracy buffer circle safely
           const circle = L.circle([latitude, longitude], {
             radius: accuracy,
-            color: '#C18B68',
+            color: '#B9908C',
             weight: 1,
             opacity: 0.6,
-            fillColor: '#C18B68',
+            fillColor: '#B9908C',
             fillOpacity: 0.08,
           }).addTo(map);
           userCircleRef.current = circle;
@@ -489,6 +493,7 @@ export const SABMap: React.FC<SABMapProps> = ({
         subdomains: activeBasemapConfig.subdomains || 'abc',
       maxNativeZoom: activeBasemapConfig.lastZoom ?? 19,
         className: 'dark-labels',
+        minZoom: NAMES_FROM,
         maxZoom: 19,
       }).addTo(map);
       labelsTileLayerRef.current = labelsLayer;
@@ -579,6 +584,7 @@ export const SABMap: React.FC<SABMapProps> = ({
         subdomains: activeConfig.subdomains || 'abc',
       maxNativeZoom: activeConfig.lastZoom ?? 19,
         className: 'dark-labels',
+        minZoom: NAMES_FROM,
         maxZoom: 19,
       }).addTo(map);
       labelsTileLayerRef.current = newLabels;
@@ -600,13 +606,13 @@ export const SABMap: React.FC<SABMapProps> = ({
 
       const geoLayer = L.geoJSON(localidadesGeoJson, {
         style: {
-          color: isDark ? '#9C958A' : '#5C574E',
+          color: isDark ? '#869593' : '#5C574E',
           weight: 1,
           className: 'sab-locality',
-          opacity: isDark ? 0.42 : 0.7,
-          fillColor: isDark ? '#9C958A' : '#5C574E',
+          opacity: isDark ? 0.16 : 0.7,
+          fillColor: isDark ? '#869593' : '#5C574E',
           fillOpacity: 0.015,
-          dashArray: '4, 4',
+          dashArray: isDark ? undefined : '4, 4',
         },
         onEachFeature: (feature, layer) => {
           const rawName =
@@ -824,7 +830,7 @@ export const SABMap: React.FC<SABMapProps> = ({
     });
   }, [stations, currentSensorType, onOpenStation]);
 
-  // The tapped station's triangle is larger, with an ecru edge, over the rest
+  // The tapped station's triangle is larger, with a pale edge, over the rest
   const pickedId = picked?.station.IDSENSOR;
   useEffect(() => {
     markerByStationIdRef.current.forEach((marker, id) => {

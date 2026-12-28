@@ -14,7 +14,7 @@ import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
     /** The cards' near-black, which the tab bar has too: it goes on under the phone's own bar. */
-    private static final int CARD = 0xFF0D0911;
+    private static final int CARD = 0xFF0A0B0B;
 
     /** The status bar's height, in the page's pixels: the map runs under it, the first card starts under it. */
     private volatile float top;

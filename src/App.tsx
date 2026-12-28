@@ -275,7 +275,7 @@ export default function App() {
         )}
       </main>
 
-      {/* The tabs: one per thing the SAB measures, across the bottom; a clay light glides to the
+      {/* The tabs: one per thing the SAB measures, across the bottom; a light glides to the
           one you open, and the card puts itself together (NearCard) */}
       <nav className="nv-bar nv-bottom nv-tabbar relative z-30 h-[72px] shrink-0" role="tablist" aria-label={T('Variables')}>
         <span className="nv-glide" ref={glideRef} style={{ width: `${100 / SENSOR_TYPES.length}%` }} aria-hidden="true" />

@@ -4,7 +4,7 @@ const config: CapacitorConfig = {
   appId: 'com.sabbogota.idiger',
   appName: 'SAB Monitor',
   webDir: 'dist',
-  backgroundColor: '#050308',
+  backgroundColor: '#000000',
   plugins: {
     // Routes fetch()/XHR through native HTTP so SAB / SIRE calls ignore CORS.
     CapacitorHttp: { enabled: true },

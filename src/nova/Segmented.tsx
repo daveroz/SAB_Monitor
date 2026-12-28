@@ -10,7 +10,7 @@ export interface SegOption<T> {
 
 /**
  * Nova's switch, after a car's mode selector: one ground with no edges, the chosen piece, a step lighter, sliding to the
- * word tapped, which turns ecru at the same weight. 44 px tall, like every switch. Tap a word or swipe across; a change ticks.
+ * word tapped, which turns to ink at the same weight. 44 px tall, like every switch. Tap a word or swipe across; a change ticks.
  */
 export function Segmented<T extends string | number>({
   options,

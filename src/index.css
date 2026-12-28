@@ -3,9 +3,9 @@
 /*
  * Nova (github.com/daveroz/Nova_Visuals), as of 28 December 2026, for SAB Monitor.
  *
- * 60 / 30 / 10. 60: a deep violet let down almost to black, for the page, its cards and, a little lighter, the land on the
- * map. 30: ecru, for words and figures only. 10: burnt sienna, for what's chosen and the main action, and its lighter step,
- * clay, for lines: the open tab, the city's avenues. The stations' triangles are drawn in Nova's families (public/marks).
+ * 60 / 30 / 10. 60: Nova's Black lake (5.1). Black for the page, its cards and, a little lighter, the land on the
+ * map. 30: a pale spruce, for words and figures only. 10: chestnut, for what's chosen and the main action, and its lighter step,
+ * for lines: the open tab, a chart. The stations' triangles are drawn in Nova's families (public/marks).
  * One curve, 12 px, for every shape that stands on its own, 8 inside a switch; pills and discs for buttons. Seven sizes of
  * type: 44, 34, 22, 16, 14, 12 and 11. Futura 100 in its four cuts. Every animation ends within 1.2 s of the touch; buttons
  * and switches tick under the finger. The kit's classes are tokens/nova.css's, prefixed nv-.
@@ -31,54 +31,54 @@
   --radius-lg: 8px;
   --radius-xl: 12px;
   /* Nova's greys in place of Tailwind's slate, ink down to the well. */
-  --color-white: #E9E0D0;
-  --color-slate-50: #E9E0D0;
-  --color-slate-100: #E1D8C8;
-  --color-slate-200: #D3CABB;
-  --color-slate-300: #BDB6A9;
-  --color-slate-400: #9C958A;
-  --color-slate-500: #7F796F;
-  --color-slate-600: #554F5B;
-  --color-slate-700: #39343F;
-  --color-slate-800: #1C1721;
-  --color-slate-900: #0D0911;
-  --color-slate-950: #050308;
-  /* No blue: what was the light (cyan, sky, blue) is grey, its buttons burnt sienna; indigo, deep grey. */
-  --color-cyan-200: #E1D8C8;
-  --color-cyan-300: #D3CABB;
-  --color-cyan-400: #BDB6A9;
-  --color-cyan-800: #39343F;
-  --color-sky-400: #BDB6A9;
-  --color-teal-400: #BDB6A9;
-  --color-blue-200: #D3CABB;
-  --color-blue-300: #D3CABB;
-  --color-blue-400: #BDB6A9;
-  --color-blue-500: #60402E;
-  --color-blue-600: #8B5333;
-  --color-blue-700: #39343F;
-  --color-blue-800: #28232D;
-  --color-blue-900: #17121C;
-  --color-blue-950: #0D0911;
-  --color-indigo-950: #0D0911;
-  /* Needs a look: clay, always with an icon and a word. Amber, orange, rose and red all become it. */
-  --color-amber-200: #e3c9b5;
-  --color-amber-300: #d6a98a;
-  --color-amber-400: #c18b68;
-  --color-amber-500: #c18b68;
-  --color-amber-600: #a96c49;
-  --color-amber-800: #5e3e2b;
-  --color-amber-900: #3f2a1d;
-  --color-amber-950: #22170f;
-  --color-orange-400: #c18b68;
-  --color-rose-300: #d6a98a;
-  --color-rose-400: #c18b68;
-  --color-rose-500: #c18b68;
-  --color-rose-600: #a96c49;
-  --color-rose-700: #7a4f35;
-  --color-rose-900: #3f2a1d;
-  --color-rose-950: #22170f;
-  --color-red-400: #c18b68;
-  --color-red-500: #c18b68;
+  --color-white: #C6D9D7;
+  --color-slate-50: #C6D9D7;
+  --color-slate-100: #BDD0CE;
+  --color-slate-200: #B2C4C2;
+  --color-slate-300: #A3B4B2;
+  --color-slate-400: #869593;
+  --color-slate-500: #6C7977;
+  --color-slate-600: #525857;
+  --color-slate-700: #353939;
+  --color-slate-800: #191B1B;
+  --color-slate-900: #0A0B0B;
+  --color-slate-950: #000000;
+  /* No blue: what was the light (cyan, sky, blue) is grey, its buttons chestnut; indigo, deep grey. */
+  --color-cyan-200: #BDD0CE;
+  --color-cyan-300: #B2C4C2;
+  --color-cyan-400: #A3B4B2;
+  --color-cyan-800: #353939;
+  --color-sky-400: #A3B4B2;
+  --color-teal-400: #A3B4B2;
+  --color-blue-200: #B2C4C2;
+  --color-blue-300: #B2C4C2;
+  --color-blue-400: #A3B4B2;
+  --color-blue-500: #604541;
+  --color-blue-600: #795652;
+  --color-blue-700: #353939;
+  --color-blue-800: #242727;
+  --color-blue-900: #141616;
+  --color-blue-950: #0A0B0B;
+  --color-indigo-950: #0A0B0B;
+  /* Needs a look: chestnut, always with an icon and a word. Amber, orange, rose and red all become it. */
+  --color-amber-200: #E4CFCC;
+  --color-amber-300: #CFAFAB;
+  --color-amber-400: #B9908C;
+  --color-amber-500: #B9908C;
+  --color-amber-600: #9E6F6B;
+  --color-amber-800: #604541;
+  --color-amber-900: #372625;
+  --color-amber-950: #231614;
+  --color-orange-400: #B9908C;
+  --color-rose-300: #CFAFAB;
+  --color-rose-400: #B9908C;
+  --color-rose-500: #B9908C;
+  --color-rose-600: #9E6F6B;
+  --color-rose-700: #795652;
+  --color-rose-900: #372625;
+  --color-rose-950: #231614;
+  --color-red-400: #B9908C;
+  --color-red-500: #B9908C;
   /* Fine: sage. */
   --color-emerald-400: #aaa58c;
   --color-emerald-700: #7a765f;
@@ -86,31 +86,32 @@
 }
 
 :root {
-  /* 60: the ground, darkest to lightest, one violet (Nova's heather let down, as dark as Budgetwise's teal) */
-  --bg: #050308;      /* the page: what's solid under the map */
-  --sunk: #050308;
-  --card: #0D0911;    /* a card, a panel, the tab bar */
-  --ground: #17121C;  /* what can be tapped: a switch, a button, a round button */
-  --press: #17121C;   /* a row pressed */
-  --raised: #1C1721;  /* the same on a card */
-  --chosen: #28232D;  /* a button held, a tag */
-  --picked: #39343F;  /* what's chosen in a panel's switch or in a list, its word in ecru */
-  --land: #1B1323;    /* the map's land outside the city (SABMap turns the tiles to it) */
-  /* 10: burnt sienna: what's chosen in the map's own switches, the main action, a round button that's on; words on it in ecru */
-  --fill: #8B5333;
-  --fill-down: #60402E;
-  --div: #1E1923;     /* the hairline between rows */
-  --edge: #28232D;    /* a slider's track */
-  --track: #2A252F;   /* a slim bar's track */
-  --ring: #554F5B;
-  --tick: #7F796F;
-  --label: #9C958A;   /* kickers, labels, not chosen */
-  --soft: #BDB6A9;    /* details, secondary values */
-  --ink: #E9E0D0;     /* ecru, words and figures only: titles, values */
+  /* 60: the ground, darkest to lightest, black (Nova's Black lake) */
+  --bg: #000000;      /* the page: what's solid under the map */
+  --sunk: #000000;
+  --card: #0A0B0B;    /* a card, a panel, the tab bar */
+  --ground: #141616;  /* what can be tapped: a switch, a button, a round button */
+  --press: #141616;   /* a row pressed */
+  --raised: #191B1B;  /* the same on a card */
+  --chosen: #242727;  /* a button held, a tag */
+  --picked: #353939;  /* what's chosen in a panel's switch or in a list, its word in ink */
+  --land: #0B0C0C;    /* the map's land outside the city (SABMap turns the tiles to it) */
+  /* 10: chestnut 600: what's chosen in the map's own switches, the main action, a round button that's on; words on it in spruce 100 */
+  --fill: #795652;
+  --on-fill: #E3EEED;
+  --fill-down: #604541;
+  --div: #1A1D1D;     /* the hairline between rows */
+  --edge: #242727;    /* a slider's track */
+  --track: #262929;   /* a slim bar's track */
+  --ring: #525857;
+  --tick: #6C7977;
+  --label: #869593;   /* kickers, labels, not chosen */
+  --soft: #A3B4B2;    /* details, secondary values */
+  --ink: #C6D9D7;     /* spruce 200, words and figures only: titles, values */
   /* the accent and the signals */
-  --accent: #c18b68;  /* clay: the open tab, focus, what's live */
+  --accent: #B9908C;  /* chestnut 400: the open tab, focus, what's live */
   --ok: #aaa58c;      /* sage: fine */
-  --warn: #c18b68;    /* clay: needs a look */
+  --warn: #B9908C;    /* chestnut 400: needs a look */
   /* type */
   --font: var(--font-sans);
   --fig: var(--font-mono);
@@ -219,7 +220,7 @@ a:focus-visible,
   .nv-shade {
     height: calc(var(--inset-top) + 96px);
     pointer-events: none;
-    background: linear-gradient(rgb(5 3 8 / 0.7), rgb(5 3 8 / 0));
+    background: linear-gradient(rgb(0 0 0 / 0.7), rgb(0 0 0 / 0));
   }
   /* the card on it: the station nearest to you, and beside it the city's figures */
   .nv-top {
@@ -294,7 +295,7 @@ a:focus-visible,
   .nv-strip img { width: 13px; height: 13px; }
   .nv-strip button.nv-none { color: var(--ring); }
   .nv-strip button.nv-none img { opacity: 0.45; }
-  .nv-strip button[aria-pressed="true"] { flex: 0 0 auto; padding: 0 10px; background: var(--fill); color: var(--ink); }
+  .nv-strip button[aria-pressed="true"] { flex: 0 0 auto; padding: 0 10px; background: var(--fill); color: var(--on-fill); }
   .nv-strip button[aria-pressed="true"] img { opacity: 1; }
   /* the longest name fits: beside it the rest are their triangles alone */
   .nv-strip:has([aria-pressed="true"]) button:not([aria-pressed="true"]) { gap: 0; font-size: 0; }
@@ -332,7 +333,7 @@ a:focus-visible,
   }
 
   /* ---------------------------------------------------------------- buttons */
-  /* No frames: a button sits on the ground, lighter while held; the one main action is burnt sienna. Every button with words
+  /* No frames: a button sits on the ground, lighter while held; the one main action is chestnut. Every button with words
      is a pill, the floating action's shape; round icon buttons are discs on the same ground, where a light runs once
      round the edge when pressed. */
   .nv-btn {
@@ -367,7 +368,7 @@ a:focus-visible,
   }
   .nv-btn.nv-lit {
     background: var(--fill);
-    color: var(--ink);
+    color: var(--on-fill);
   }
   .nv-btn.nv-lit:active {
     background: var(--fill-down);
@@ -396,7 +397,7 @@ a:focus-visible,
     border-radius: 50%;
     opacity: 0;
     pointer-events: none;
-    background: conic-gradient(rgb(193 139 104 / 0) 0deg, var(--accent) 60deg, rgb(193 139 104 / 0) 110deg);
+    background: conic-gradient(rgb(185 144 140 / 0) 0deg, var(--accent) 60deg, rgb(185 144 140 / 0) 110deg);
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
     mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
   }
@@ -531,7 +532,7 @@ a:focus-visible,
   .nv-inset button.nv-row:active {
     background: var(--chosen);
   }
-  /* What's chosen: a lighter ground, its word in ecru at the same weight. */
+  /* What's chosen: a lighter ground, its word in ink at the same weight. */
   .nv-row.nv-chosen {
     background: var(--picked);
   }
@@ -583,7 +584,7 @@ a:focus-visible,
   }
 
   /* ---------------------------------------------------------------- the switch, after the car's mode selector */
-  /* One ground, no edges; the chosen piece, lighter, slides to the word tapped, which turns ecru; tap a word or swipe across.
+  /* One ground, no edges; the chosen piece, lighter, slides to the word tapped, which turns to ink; tap a word or swipe across.
      Every switch is 44 px tall, its words written as sentences. */
   .nv-seg {
     position: relative;
@@ -643,7 +644,7 @@ a:focus-visible,
   .nv-seg.nv-short { position: absolute; top: calc(var(--top) + 16px); left: var(--page); width: max-content; }
   .nv-seg.nv-short > i { display: none; }
   .nv-seg.nv-short button { flex: none; width: 40px; padding: 0; font-family: var(--fig); }
-  .nv-seg.nv-short button[aria-pressed="true"] { width: 80px; background: var(--fill); }
+  .nv-seg.nv-short button[aria-pressed="true"] { width: 80px; background: var(--fill); color: var(--on-fill); }
   .nv-seg.nv-short button:not([aria-pressed="true"]) span { display: none; }
   /* over the map, the switch floats */
   .nv-seg.nv-float {
@@ -651,7 +652,7 @@ a:focus-visible,
   }
 
   /* ---------------------------------------------------------------- the slider */
-  /* A thin track, clay up to the value, a small handle in clay. */
+  /* A thin track, chestnut up to the value, its small handle too. */
   .nv-slider {
     -webkit-appearance: none;
     appearance: none;
@@ -686,7 +687,7 @@ a:focus-visible,
   }
 
   /* ---------------------------------------------------------------- the tab bar */
-  /* The cards' near-black, no line; the open tab in clay, at the same weight; a clay light glides along the top to it. */
+  /* The cards' near-black, no line; the open tab in chestnut, at the same weight; a light glides along the top to it. */
   .nv-tabbar {
     position: relative;
     display: flex;
@@ -724,7 +725,7 @@ a:focus-visible,
     height: 2px;
     opacity: 0;
     pointer-events: none;
-    background: linear-gradient(90deg, rgb(193 139 104 / 0), var(--accent) 30%, var(--accent) 70%, rgb(193 139 104 / 0));
+    background: linear-gradient(90deg, rgb(185 144 140 / 0), var(--accent) 30%, var(--accent) 70%, rgb(185 144 140 / 0));
   }
 
   .nv-page-in {
@@ -806,7 +807,7 @@ a:focus-visible,
   color: var(--ring) !important;
 }
 
-/* Esri's dark tiles in the app's colours: the water and the land violet, the city a step lighter, its avenues copper. The curve
+/* Esri's dark tiles in the app's colours: a quiet black ground, the city a step lighter, its streets a faint grey. The curve
    is SABMap's (#sab-night). On the layer alone: Leaflet puts the class there, and on its tiles as well it would run twice. */
 .leaflet-layer.dark-tiles {
   filter: url(#sab-night);
@@ -875,14 +876,14 @@ img.map-tiles-light-minimal {
   display: inline-block;
   padding: 3px 6px 2px;
   border-radius: 4px;
-  background: rgb(5 3 8 / 0.82);
+  background: rgb(0 0 0 / 0.82);
   color: var(--ink);
   font: 500 11px/1.1 var(--font-mono);
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
-/* The station you tapped: its triangle larger, edged in ecru. Rain's triangle is Leaflet's own image,
+/* The station you tapped: its triangle larger, edged in ink. Rain's triangle is Leaflet's own image,
    placed by its transform, which a scale would multiply: it gets a size, and its centroid stays on the point. */
 .sab-picked img { scale: 1.8; }
 img.sab-picked {
@@ -917,7 +918,7 @@ img.sab-picked,
   color: var(--ink);
 }
 
-/* You, on the map: a small clay point, a clay ring round it. Still. */
+/* You, on the map: a small chestnut point, a ring round it. Still. */
 .sab-you {
   /* Leaflet already centres the 32 px icon on your coordinates (its anchor); no shift of its own. */
   position: relative;
@@ -931,7 +932,7 @@ img.sab-picked,
   position: absolute;
   inset: 4px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(193 139 104 / 0.5), rgb(193 139 104 / 0));
+  background: radial-gradient(closest-side, rgb(185 144 140 / 0.5), rgb(185 144 140 / 0));
 }
 .sab-you span {
   position: relative;
