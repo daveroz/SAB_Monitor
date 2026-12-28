@@ -644,11 +644,17 @@ a:focus-visible,
     outline-offset: -3px;
   }
   /* the radar's switch on the map: the half in use says its time, the other only its icon */
-  .nv-seg.nv-short { position: absolute; top: calc(var(--top) + 16px); left: var(--page); width: max-content; }
-  .nv-seg.nv-short > i { display: none; }
-  .nv-seg.nv-short button { flex: none; width: 40px; padding: 0; font-family: var(--fig); }
-  .nv-seg.nv-short button[aria-pressed="true"] { width: 80px; background: var(--fill); color: var(--on-fill); }
-  .nv-seg.nv-short button:not([aria-pressed="true"]) span { display: none; }
+  .nv-seg.nv-short { position: absolute; top: calc(var(--top) + 16px); left: var(--page); width: 128px; overflow: clip; } /* clip, not hidden: a tap on what reaches past it would scroll it */
+  /* both halves are 80 wide, the second lying over half of the first: as the piece slides 40 the second follows it, and only
+     transforms and opacity change, so it stays smooth while the radar loads */
+  .nv-seg.nv-short > i { width: 80px; background: var(--fill); transform: translateX(calc(var(--at) * 40px)); }
+  .nv-seg.nv-short button { flex: none; width: 80px; justify-content: flex-start; padding: 0 0 0 12px; font-family: var(--fig);
+    transition: color 480ms ease, transform var(--slide) var(--ease); }
+  .nv-seg.nv-short button + button { margin-left: -40px; }
+  .nv-seg.nv-short button + button:not([aria-pressed="true"]) { transform: translateX(40px); }
+  .nv-seg.nv-short button[aria-pressed="true"] { color: var(--on-fill); }
+  .nv-seg.nv-short button span { opacity: 0; transition: opacity 120ms ease; }
+  .nv-seg.nv-short button[aria-pressed="true"] span { opacity: 1; transition: opacity 240ms ease 160ms; }
   /* over the map, the switch floats */
   .nv-seg.nv-float {
     box-shadow: 0 6px 18px rgb(0 0 0 / 0.6);
@@ -965,8 +971,9 @@ div[tabindex]:focus-visible {
   animation: fadeIn 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
-/* The radar, smoothed. */
+/* The radar, smoothed; one scan fades into the next. */
 .sab-radar-overlay {
+  transition: opacity 240ms linear;
   image-rendering: auto !important;
   filter: contrast(1.06) saturate(1.12) !important;
   will-change: opacity, transform;
@@ -991,6 +998,6 @@ div[tabindex]:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nv-btn, .nv-row, .nv-row .nv-name, .nv-seg button, .nv-seg > i, .nv-strip button, .nv-tabbar button { transition: none; }
+  .nv-btn, .nv-row, .nv-row .nv-name, .nv-seg button, .nv-seg button span, .nv-seg > i, .sab-radar-overlay, .nv-strip button, .nv-tabbar button { transition: none; }
   .nv-page-in, .animate-blink, .animate-fade-in { animation: none; }
 }
