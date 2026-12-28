@@ -12,6 +12,14 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && detect() !== lang) window.location.reload();
 });
 
+// The map runs under the phone's status bar: how tall it is (MainActivity.java), now and whenever it changes
+const insets = () => {
+  const px = (window as unknown as { SabInsets?: { top?: () => number } }).SabInsets?.top?.();
+  if (px) document.documentElement.style.setProperty('--inset-top', `${px}px`);
+};
+insets();
+addEventListener('sab-insets', insets);
+
 const rootElement = document.getElementById('root');
 if (rootElement) {
   const root = createRoot(rootElement);

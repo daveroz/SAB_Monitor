@@ -6,7 +6,7 @@ import { RANGES, figureOf, named, rangeOf } from './utils/ranges.ts';
 
 const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
 /** The screens the app opens. */
-const SCREENS = ['App', 'components/Header', 'components/FootPanel', 'components/StationDetails', 'components/SABMap', 'components/ErrorBoundary'].map((f) => read(`./${f}.tsx`));
+const SCREENS = ['App', 'components/NearCard', 'components/FootPanel', 'components/StationDetails', 'components/SABMap', 'components/ErrorBoundary'].map((f) => read(`./${f}.tsx`));
 const blanks = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
 
 test('every phrase on the screens has its English, with the same blanks', () => {
@@ -19,7 +19,7 @@ test('every phrase on the screens has its English, with the same blanks', () => 
 test('the names that arrive through a list have theirs too', () => {
   const listed = [
     ...[...read('./types/sab.ts').matchAll(/shortName: '([^']+)'/g)].map((m) => m[1]),
-    ...[...SCREENS[2].matchAll(/\['([^']+)', [`Ss]/g)].map((m) => m[1]),
+    ...[...SCREENS.slice(1, 3).join('\n').matchAll(/\['([^']+)', [`Ss]/g)].map((m) => m[1]),
     ...Object.values(RANGES).flat().flatMap((r) => [r.range, r.name]),
     'Sin lluvia', 'Leve', 'Moderada', 'Fuerte', 'Muy fuerte', 'Oscuro', 'Claro',
   ];

@@ -33,20 +33,20 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen w-screen bg-black flex items-center justify-center p-[18px]">
+        <div className="min-h-screen w-screen bg-[var(--bg)] flex items-center justify-center p-[18px]">
           <div className="nv-card nv-dialog max-w-md w-full p-[22px]">
             <div className="flex items-center gap-3.5">
               <span className="nv-disc">
                 <AlertTriangle className="!text-[var(--amber)]" />
               </span>
               <div>
-                <h1 className="nv-title !text-[15px]">{T('Algo falló')}</h1>
+                <h1 className="nv-title !text-[16px]">{T('Algo falló')}</h1>
                 <p className="nv-sub">{T('La app se detuvo al cargar los datos.')}</p>
               </div>
             </div>
             <p className="nv-hint pt-5">{T('Recárgala para volver a los datos en vivo.')}</p>
             {this.state.error && (
-              <div className="mt-4 p-3 rounded-xl bg-black/50 shadow-[inset_0_0_0_1px_var(--edge)] text-[11px] text-left text-[var(--muted)] overflow-x-auto max-h-32">
+              <div className="mt-4 p-3 rounded-md bg-[var(--bg)] text-[11px] text-left text-[var(--muted)] overflow-x-auto max-h-32">
                 {this.state.error.message}
               </div>
             )}

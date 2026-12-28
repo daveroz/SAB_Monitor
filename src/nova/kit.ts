@@ -80,14 +80,13 @@ addEventListener('click', (e) => {
 }, true);
 
 /**
- * The head puts itself together when a tab opens, timed from the touch on the tab, beside the light along the tab bar:
- * the title wipes in, the line under it lights up. All
- * settled within 1.2 s of the touch.
+ * The card over the map puts itself together when a tab opens, timed from the touch on the tab, beside the light along the
+ * tab bar: its words light up, its figures come into focus. All settled within 1.2 s of the touch.
  */
 export function assembleHead(head: Element | null, t?: number) {
   if (!head) return;
   Motion.at(t, () => {
-    Motion.wipe(head.querySelector('.nv-title'), 60, 640);
-    Motion.light(head.querySelectorAll('.nv-kicker, .nv-sub'), 140, 90);
+    Motion.focus(head.querySelectorAll('.nv-fig'), 60, 560);
+    Motion.light(head.querySelectorAll('.nv-label, .nv-aside'), 140, 60);
   });
 }

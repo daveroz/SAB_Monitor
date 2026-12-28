@@ -40,7 +40,7 @@ grep -q 'localeConfig' "$MANIFEST" || sed -i 's#<application#<application androi
 grep -q 'localeConfig' "$MANIFEST" || { echo "Could not add the languages to the manifest"; exit 1; }
 grep -q 'screenOrientation' "$MANIFEST" || sed -i 's#<activity#<activity android:screenOrientation="portrait"#' "$MANIFEST"
 
-# Launcher icon: the radar, in Nova 2's app icon family (drawn by scripts/make_icon.py into assets/android-icons): an adaptive icon with
+# Launcher icon: the radar on the app's violet (drawn by scripts/icon.py into assets/android-icons): an adaptive icon with
 # its two layers and a themed version, and plain icons for older launchers. Capacitor's own icons go first, so no
 # two files share a name.
 RES=android/app/src/main/res
