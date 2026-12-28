@@ -39,6 +39,9 @@ and humidity is chestnut.
 One curve, 12 px, for every shape that stands on its own, 8 inside a switch; pills and discs for buttons. Type is Futura 100 in
 its four cuts, in Nova's seven sizes (44, 34, 22, 16, 14, 12, 11).
 
+Since 5.2 its measures are Budgetwise's: 16 inside every card, 4 from a label to its figure, 12 between two things, icons 16 (22 in
+the tabs), a switch in a card 6 round. The type is set to the pixel: `MainActivity.java` keeps the phone's own font size out of it.
+
 - **The map is the picture** the other apps have behind the top of a page: corner to corner from the very top, under the
   phone's status bar (`MainActivity.java` tells the page how tall that is). Esri's dark tiles go through one curve
   (`NIGHT` in `SABMap.tsx`): nearly black, the city a step lighter, its real streets a faint

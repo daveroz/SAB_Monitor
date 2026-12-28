@@ -33,6 +33,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(FeelPlugin.class);
         super.onCreate(savedInstanceState);
         final WebView web = getBridge().getWebView();
+        web.getSettings().setTextZoom(100); // Nova's type is set to the pixel; the phone's font size would break its layout
         web.addJavascriptInterface(new StatusBar(), "SabInsets");
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         getWindow().setStatusBarColor(Color.TRANSPARENT);

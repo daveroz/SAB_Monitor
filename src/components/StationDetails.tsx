@@ -46,13 +46,13 @@ export const StationDetails: React.FC<StationDetailsProps> = ({ station, current
   ];
 
   return (
-    <div className="nv-block px-4 pt-3.5 pb-4">
-      <h2 className="text-[16px] leading-[1.2] text-[var(--ink)]">{station.ESTACION || T('Estación {id}', { id: station.IDESTACION || sensor })}</h2>
-      <p className="flex items-baseline gap-2.5 mt-2.5">
-        <span className="nv-fig text-[34px]">
+    <div className="nv-block p-4">
+      <h2 className="text-[16px] leading-[1.25] text-[var(--ink)]">{station.ESTACION || T('Estación {id}', { id: station.IDESTACION || sensor })}</h2>
+      <p className="flex items-baseline gap-2 mt-1">
+        <span className="nv-fig text-[34px] !tracking-[-0.02em]">
           {figure == null ? '--' : isRain ? figure.toFixed(1) : isTemp ? `${figure.toFixed(1)}°` : `${Math.round(figure)}%`}
         </span>
-        <span className="text-[14px] text-[var(--soft)]">
+        <span className="nv-sub">
           {isRain ? `${T('mm hoy')} · ${raining ? T('lloviendo ahora') : T('ahora sin lluvia')}` : range ? T(range.name) : T('Sin lectura')}
           {raining && <span className="nv-dot nv-attention inline-block ml-2 align-middle" />}
         </span>
@@ -74,9 +74,9 @@ export const StationDetails: React.FC<StationDetailsProps> = ({ station, current
 
       <div className="flex gap-3 mt-3">
         {facts.map(([name, v]) => (
-          <span key={name} className="flex-1 min-w-0">
-            <span className="nv-label block !text-[11px] truncate">{name}</span>
-            <span className="nv-fig block text-[16px] mt-1.5 truncate !leading-[1.2]">{v}</span>
+          <span key={name} className="flex-auto min-w-0">
+            <span className="nv-label block truncate">{name}</span>
+            <span className="nv-fig block text-[16px] mt-1 truncate !leading-[1.2]">{v}</span>
           </span>
         ))}
       </div>
