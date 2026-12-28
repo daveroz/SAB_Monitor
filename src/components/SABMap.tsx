@@ -65,12 +65,12 @@ interface SABMapProps {
 
 /**
  * Esri's dark tiles let down to a ground for the stations, as one curve from their grey to a colour (feComponentTransfer):
- * what's darkest is water; the land outside the city is #47, the city #4D, both almost black; the streets over them, #54 to
+ * what's darkest is water; the land outside the city is #47, the city #4D, both a deep grey, lighter than the cards on them; the streets over them, #54 to
  * #69, are a grey that shows where things are and never reads before a station. What's lighter is the
  * streets' names, which the tiles write up close.
  */
 const NIGHT: Array<[grey: number, colour: string]> = [
-  [0, '#000000'], [56, '#040505'], [71, '#0B0C0C'], [77, '#121414'], [83, '#141717'], [88, '#1B1F1F'], [98, '#272D2C'], [108, '#2F3635'], [150, '#5E6968'], [255, '#869593'],
+  [0, '#080909'], [56, '#0F1111'], [71, '#171A1A'], [77, '#202424'], [83, '#242929'], [88, '#2C3231'], [98, '#394140'], [108, '#434C4B'], [150, '#6B7775'], [255, '#94A3A1'],
 ];
 /** From this close the map also says its places' and streets' names; farther out they only stand in the stations' way. */
 const NAMES_FROM = 14;
