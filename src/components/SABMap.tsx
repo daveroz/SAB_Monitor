@@ -228,7 +228,9 @@ export const SABMap: React.FC<SABMapProps> = ({
   const labelsTileLayerRef = useRef<L.TileLayer | null>(null);
   const markersGroupRef = useRef<L.LayerGroup | null>(null);
   const localidadesLayerRef = useRef<L.GeoJSON | null>(null);
-  const radarOverlayRef = useRef<L.ImageOverlay | null>(null);
+  // the radar's two layers, one in front and one behind (see the overlay's effect), and its pictures, kept so they stay loaded
+  const radarOverlaysRef = useRef<{ layers: L.ImageOverlay[]; front: number; shown: string; wanted: string; opacity: number; busy: boolean } | null>(null);
+  const radarPicturesRef = useRef<HTMLImageElement[]>([]);
   const markerByStationIdRef = useRef<Map<number, L.Marker>>(new Map());
   const userMarkerRef = useRef<L.Marker | null>(null);
   const userCircleRef = useRef<L.Circle | null>(null);
@@ -658,10 +660,11 @@ export const SABMap: React.FC<SABMapProps> = ({
         if (isCancelled || !data?.frames?.length) return;
         setRadarFrames(data.frames);
 
-        // Preload all 2310x2310 frame images in browser memory for instantaneous flicker-free playback
-        data.frames.forEach((f: RadarFrame) => {
+        // The 2310x2310 pictures come down now, so playing them doesn't wait for the network
+        radarPicturesRef.current = data.frames.map((f: RadarFrame) => {
           const preImg = new Image();
           preImg.src = f.url;
+          return preImg;
         });
 
         // Default to latest frame
@@ -683,11 +686,14 @@ export const SABMap: React.FC<SABMapProps> = ({
     if (!isPlayingRadar || radarFrames.length <= 1) return;
 
     const intervalMs = Math.round(750 / playbackSpeed);
-    const interval = setInterval(() => {
+    const next = () => {
       setActiveFrameIndex((prevIndex) => (prevIndex + 1) % radarFrames.length);
-    }, intervalMs);
+      timer = setTimeout(next, intervalMs);
+    };
+    // the first scan waits until the switch has slid over
+    let timer = setTimeout(next, 600);
 
-    return () => clearInterval(interval);
+    return () => clearTimeout(timer);
   }, [isPlayingRadar, radarFrames.length, playbackSpeed]);
 
   // Radar Leaflet Overlay Sync (active in Lluvias, currentSensorType === 5)
@@ -696,10 +702,8 @@ export const SABMap: React.FC<SABMapProps> = ({
     if (!map) return;
 
     if (!showRadar || currentSensorType !== 5) {
-      if (radarOverlayRef.current) {
-        map.removeLayer(radarOverlayRef.current);
-        radarOverlayRef.current = null;
-      }
+      radarOverlaysRef.current?.layers.forEach((layer) => map.removeLayer(layer));
+      radarOverlaysRef.current = null;
       return;
     }
 
@@ -708,20 +712,39 @@ export const SABMap: React.FC<SABMapProps> = ({
         ? radarFrames[activeFrameIndex].url
         : BUNDLED_RADAR_URL;
 
-    if (radarOverlayRef.current) {
-      radarOverlayRef.current.setUrl(currentUrl);
-      radarOverlayRef.current.setOpacity(radarOpacity);
-      radarOverlayRef.current.setBounds(L.latLngBounds(IDIGER_RADAR_BOUNDS));
-    } else {
-      const radarLayer = L.imageOverlay(currentUrl, IDIGER_RADAR_BOUNDS, {
-        opacity: radarOpacity,
-        interactive: false,
-        zIndex: 400,
-        className: 'sab-radar-overlay',
-      }).addTo(map);
-
-      radarOverlayRef.current = radarLayer;
+    if (!radarOverlaysRef.current) {
+      const layer = (opacity: number) =>
+        L.imageOverlay(currentUrl, IDIGER_RADAR_BOUNDS, { opacity, interactive: false, zIndex: 400, className: 'sab-radar-overlay' }).addTo(map);
+      radarOverlaysRef.current = { layers: [layer(radarOpacity), layer(0)], front: 0, shown: currentUrl, wanted: currentUrl, opacity: radarOpacity, busy: false };
+      return;
     }
+
+    // Two layers: a scan is decoded in the one behind, off the main thread, then the two cross over. What's asked for meanwhile waits,
+    // and only the latest of it is shown.
+    const radar = radarOverlaysRef.current;
+    radar.wanted = currentUrl;
+    radar.opacity = radarOpacity;
+    radar.layers[radar.front].setOpacity(radarOpacity);
+    const show = async () => {
+      if (radar.busy) return;
+      radar.busy = true;
+      while (radar.wanted !== radar.shown && radarOverlaysRef.current === radar) {
+        const url = radar.wanted;
+        const behind = radar.layers[1 - radar.front];
+        let ready = true;
+        behind.setUrl(url);
+        await behind.getElement()?.decode().catch(() => { ready = false; });
+        if (radarOverlaysRef.current !== radar) break;
+        radar.shown = url;
+        if (!ready) continue; // it didn't come: the one before stays
+        radar.layers[radar.front].setOpacity(0);
+        behind.setOpacity(radar.opacity);
+        radar.front = 1 - radar.front;
+        await new Promise((done) => setTimeout(done, 240)); // faded over before the one behind is used again
+      }
+      radar.busy = false;
+    };
+    show();
   }, [showRadar, radarOpacity, currentSensorType, radarFrames, activeFrameIndex, radarNonce]);
 
   // Update Station Markers
