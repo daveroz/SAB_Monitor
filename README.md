@@ -42,7 +42,7 @@ its four cuts, in Nova's seven sizes (44, 34, 22, 16, 14, 12, 11).
   phone's status bar (`MainActivity.java` tells the page how tall that is). Esri's dark tiles go through one curve
   (`NIGHT` in `SABMap.tsx`): the land violet, the city a step lighter, its real avenues copper, at every zoom.
 - **No page has a title.** Right under the clock, one plain card (`NearCard.tsx`): the station nearest to you (tap it to open it;
-  without your location, to find it), when the data came, and under it the city's average, lowest and highest, or for rain how many
+  without your location, to find it), when the data came, and beside it the city's average, lowest and highest, or for rain how many
   stations have rain and today's most.
 - Under the card, on the map: on rain, the radar's switch (live or animated; the half in use says its time), and the round
   buttons down the right side, in a second column when there's less room.

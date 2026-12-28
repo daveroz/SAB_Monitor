@@ -3,7 +3,7 @@ import { Loader2, MapPin, Navigation } from 'lucide-react';
 import { SensorTypeId, Station } from '../types/sab';
 import { SABStats, formatTime24, isCurrentlyRaining } from '../utils/sabLogic';
 import { rainStatusText } from '../utils/rainStatus';
-import { figureOf, named, rangeOf, said } from '../utils/ranges';
+import { figureOf, named, said } from '../utils/ranges';
 import { assembleHead, touchedAt } from '../nova/kit';
 import { T } from '../i18n';
 
@@ -24,7 +24,7 @@ interface NearCardProps {
 
 /**
  * The card on the map, right under the phone's clock (no page has a title): what the station nearest to you says now,
- * and under it the city's figures. Tap it to open that station; without your location, to find it. When a tab opens
+ * and beside it the city's figures. Tap it to open that station; without your location, to find it. When a tab opens
  * it puts itself together, timed from the touch.
  */
 export const NearCard: React.FC<NearCardProps> = ({
@@ -53,8 +53,6 @@ export const NearCard: React.FC<NearCardProps> = ({
     const word = rainStatusText(nearest).replace(/^Lluvia /, '');
     return T(word.charAt(0).toUpperCase() + word.slice(1));
   })();
-  const range = nearest && !isRain ? rangeOf(nearest, currentSensorType) : null;
-  const beside = [range && T(range.name), nearest && nearestDistance && T('a {km}', { km: nearestDistance })].filter(Boolean).join(' · ');
 
   /** The city's figures. */
   const figures: Array<[string, string]> =
@@ -81,21 +79,20 @@ export const NearCard: React.FC<NearCardProps> = ({
           <span className="nv-aside nv-when">{when}</span>
         </span>
         <span>
-          <span className="nv-fig">
+          <span className={`nv-fig ${isRain && nearest ? 'nv-word' : ''}`}>
             {near ?? (isLocatingGps ? T('Ubicando') : T('Ubicar'))}
             {isRain && nearest && isCurrentlyRaining(nearest) && <span className="nv-dot nv-attention inline-block ml-2.5 align-middle" />}
           </span>
-          <span className="nv-aside">{beside}</span>
+          <span className="nv-cells">
+            {figures.map(([name, v]) => (
+              <span key={name}>
+                <span className="nv-label">{T(name)}</span>
+                <span className="nv-fig">{v}</span>
+              </span>
+            ))}
+          </span>
         </span>
       </button>
-      <div className="nv-cells">
-        {figures.map(([name, v]) => (
-          <span key={name}>
-            <span className="nv-label">{T(name)}</span>
-            <span className="nv-fig">{v}</span>
-          </span>
-        ))}
-      </div>
     </div>
   );
 };
