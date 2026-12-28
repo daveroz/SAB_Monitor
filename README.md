@@ -29,18 +29,20 @@ Install on a phone: allow "install unknown apps", then open the APK.
 
 ## The look: Nova
 
-The app is drawn in [Nova](https://github.com/daveroz/Nova_Visuals), since 5.0 on a ground of its own, as Budgetwise, the
-trip planner and Worldly have theirs, split 60 / 30 / 10: a deep violet let down almost to black (page `#050308`, cards
-`#0D0911`, what can be tapped `#17121C`), ecru for words and figures only, and burnt sienna (`#8B5333`; clay, `#C18B68`, for
+The app is drawn in [Nova](https://github.com/daveroz/Nova_Visuals), since 5.1 in its Black lake, split 60 / 30 / 10: black (page
+`#000000`, cards `#0A0B0B`, what can be tapped `#141616`), a pale spruce (`#C6D9D7`) for words and figures only, and chestnut
+(`#795652`, words on it `#E3EEED`; `#B9908C` for
 lines) for what's chosen, the main action and the open tab. No card is coloured. The stations' triangles (`public/marks/`: the
-IDIGER's shape and ranges, lit at the foot, in Nova's families) keep their colours, and so do the charts.
+IDIGER's shape and ranges, lit at the foot, in Nova's families) keep their colours, and so do the columns of rain; the line of temperature
+and humidity is chestnut.
 
 One curve, 12 px, for every shape that stands on its own, 8 inside a switch; pills and discs for buttons. Type is Futura 100 in
 its four cuts, in Nova's seven sizes (44, 34, 22, 16, 14, 12, 11).
 
 - **The map is the picture** the other apps have behind the top of a page: corner to corner from the very top, under the
   phone's status bar (`MainActivity.java` tells the page how tall that is). Esri's dark tiles go through one curve
-  (`NIGHT` in `SABMap.tsx`): the land violet, the city a step lighter, its real avenues copper, at every zoom.
+  (`NIGHT` in `SABMap.tsx`): nearly black, the city a step lighter, its real streets a faint
+  grey, so nothing on it competes with the stations. Names of places and streets come in only up close (from zoom 14).
 - **No page has a title.** Right under the clock, one plain card (`NearCard.tsx`): the station nearest to you (tap it to open it;
   without your location, to find it), when the data came, and beside it the city's average, lowest and highest, or for rain how many
   stations have rain and today's most.
@@ -52,12 +54,12 @@ its four cuts, in Nova's seven sizes (44, 34, 22, 16, 14, 12, 11).
     stations are in it, then where the lowest and highest were read.
   - Tap a station and it opens in the same place: its locality and how far it is on the switch's line, then its name, its reading,
     its last six hours (rain added up every half hour as columns, temperature and humidity as a line; touch or slide to read a
-    moment) and three facts. The map moves so the station is in the middle of what's left, its triangle larger with an ecru edge.
+    moment) and three facts. The map moves so the station is in the middle of what's left, its triangle larger with a pale edge.
 - The map's panels (the base map, the radar) are cards with section titles, settings as rows with their switch.
 - The six hours come from the SAB as the station opens (`ServletLecturas`). When it has none or doesn't answer, the card
   says so: nothing is ever drawn that isn't a reading.
 
-Changing tab, a clay light glides along the tab bar and the card puts itself together: its words light up, its figures come
+Changing tab, a light glides along the tab bar and the card puts itself together: its words light up, its figures come
 into focus, all within 1.2 s of the touch. A round button's
 edge lights once round. Buttons, tabs and switches give a light tick (the phone's own touch feedback, so it follows the
 phone's setting). Every chart starts with Nova's brief flash, at its speed. With "remove animations" on, nothing moves.
@@ -108,7 +110,7 @@ SAB Monitor to "no restrictions" / allow autostart there if the notification sti
 
 ## The app icon
 
-A weather radar, its beam solid from the middle to the rim, in the app's sienna light on its deep violet, the city's avenues
+A weather radar, its beam solid from the middle to the rim, in the app's chestnut light on its black, the city's avenues
 faint behind (since 5.0): the same family as Budgetwise's, the trip planner's and Worldly's. `scripts/icon.py` draws it (numpy,
 Pillow and shapely) and writes the adaptive icon's layers, its themed (monochrome) version and the older launchers' icons into
 `assets/android-icons/` (which `scripts/android-setup.sh` copies into the Android project), and the web app's icons

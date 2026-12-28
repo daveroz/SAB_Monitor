@@ -109,7 +109,7 @@ function scale(values: number[]): [number, number, number] {
 }
 
 /** Temperature or humidity: a smooth line, dark under it, lit only where the chosen moment is. */
-export const Area: React.FC<ChartProps> = ({ points, tone, say, label }) => {
+export const Area: React.FC<ChartProps> = ({ points, say, label }) => {
   const id = useId();
   const box = useRef<SVGSVGElement>(null);
   const n = points.length;
@@ -124,7 +124,7 @@ export const Area: React.FC<ChartProps> = ({ points, tone, say, label }) => {
     const g = box.current?.querySelectorAll('.nv-draw');
     if (g) Motion.at(touchedAt(), () => Motion.reveal(g, 160, 740));
   }, [at, n]);
-  const [, mid, key] = STEPS[tone];
+  const mid = '#795652', key = '#B9908C'; // the app's own accent, whatever is measured
   const p = points.map((q, i) => [X(i), Y(q.value)] as const);
   const slope = p.map((_, i) => {
     const a = p[Math.max(0, i - 1)];
@@ -150,8 +150,8 @@ export const Area: React.FC<ChartProps> = ({ points, tone, say, label }) => {
           <stop offset="1" stopColor={mid} stopOpacity="0.04" />
         </linearGradient>
         <radialGradient id={`${id}b`} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} r="78">
-          <stop stopColor="#A96C49" />
-          <stop offset="0.2" stopColor="#8B5333" stopOpacity="0.92" />
+          <stop stopColor="#9E6F6B" />
+          <stop offset="0.2" stopColor="#795652" stopOpacity="0.92" />
           <stop offset="0.48" stopColor={mid} stopOpacity="0.5" />
           <stop offset="0.76" stopColor={mid} stopOpacity="0.13" />
           <stop offset="1" stopColor={mid} stopOpacity="0" />
@@ -168,7 +168,7 @@ export const Area: React.FC<ChartProps> = ({ points, tone, say, label }) => {
         <path d={under} fill={`url(#${id}b)`} />
         <path d={line} fill="none" stroke={key} strokeWidth="2" />
       </g>
-      <circle cx={cx} cy={cy} r="4.5" fill="#E9E0D0" stroke="var(--card)" strokeWidth="2" />
+      <circle cx={cx} cy={cy} r="4.5" fill="#C6D9D7" stroke="var(--card)" strokeWidth="2" />
       <text className="nv-plot-value" x={cx} y={wordsY} textAnchor={side}>{say(points[chosen].value)}</text>
       {[0, 1, 2, 3].map((k) => {
         const x = LEFT + (k / 3) * (W - LEFT - 5);

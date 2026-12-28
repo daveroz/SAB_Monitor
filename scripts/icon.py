@@ -1,4 +1,4 @@
-"""SAB Monitor's icon: a weather radar, its beam solid from the middle to the rim, in sienna on the violet of the page, the
+"""SAB Monitor's icon: a weather radar, its beam solid from the middle to the rim, in chestnut on the black of the page, the
 city's avenues from the app's map behind.
 
     python3 scripts/icon.py [<file.png>]    writes the app's icons, or one 512 px picture of it (needs numpy, Pillow, shapely)
@@ -13,8 +13,8 @@ from PIL import Image, ImageChops, ImageDraw
 from shapely.geometry import Point, Polygon
 from shapely.ops import unary_union
 
-DARK, LINE = '#1A1224', '#2E2140'
-LIGHT = [(0, '#F4C79C'), (0.45, '#C9713F'), (1, '#55858C')]  # across the mark, from the upper right to the lower left
+DARK, LINE = '#0B0D0D', '#1F2525'
+LIGHT = [(0, '#F0D3CD'), (0.45, '#B5766F'), (1, '#5F8C8A')]  # across the mark, from the upper right to the lower left
 MID, RIM = 54, 28           # its middle and its radius: a round mark stands where its box does
 BEAM = (-78, -22)           # the beam's two sides, in degrees from three o'clock
 GAP = 3.2                   # between the beam and the rings
