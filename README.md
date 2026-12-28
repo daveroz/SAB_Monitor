@@ -108,11 +108,11 @@ SAB Monitor to "no restrictions" / allow autostart there if the notification sti
 
 ## The app icon
 
-A weather radar in Nova 2's app icon family (the same family as the trip planner's, LotoLab's, Worldly's…): two range
-rings and the sweep in one white line, on the family's light in teal. `scripts/make_icon.py` draws it with `scripts/app_icon.py` (Nova_Visuals' `tools/app_icon.py`; numpy and
-Pillow) and writes the adaptive icon's layers, its themed (monochrome) version and the older launchers' icons into
+A weather radar, its beam solid from the middle to the rim, in the app's sienna light on its deep violet, the city's avenues
+faint behind (since 5.0): the same family as Budgetwise's, the trip planner's and Worldly's. `scripts/icon.py` draws it (numpy,
+Pillow and shapely) and writes the adaptive icon's layers, its themed (monochrome) version and the older launchers' icons into
 `assets/android-icons/` (which `scripts/android-setup.sh` copies into the Android project), and the web app's icons
-into `public/`. Run `python3 scripts/make_icon.py` from the repository root after changing it.
+into `public/`. Run `python3 scripts/icon.py` from the repository root after changing it.
 
 The version (`package.json`) becomes the Android app's version name and code.
 

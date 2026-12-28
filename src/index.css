@@ -237,9 +237,9 @@ a:focus-visible,
   .nv-aside { font: 400 14px/1.2 var(--font-sans); color: var(--soft); white-space: nowrap; }
   .nv-aside.nv-when { flex: none; font-size: 12px; color: var(--label); }
   .nv-aside::first-letter { text-transform: uppercase; }
-  .nv-near .nv-cells { display: flex; flex: none; gap: 16px; }
-  .nv-near .nv-cells .nv-label { display: block; font-size: 11px; white-space: nowrap; }
-  .nv-near .nv-cells .nv-fig { display: block; margin-top: 4px; font-size: 16px; line-height: 18px; }
+  .nv-near .nv-cells { display: flex; flex: none; gap: 14px; }
+  .nv-near .nv-cells .nv-label { display: block; font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; }
+  .nv-near .nv-cells .nv-fig { display: block; margin-top: 4px; font-size: 14px; line-height: 16px; }
   /* the longest words of rain, on a narrow phone */
   @media (max-width: 379px) {
     .nv-near .nv-word { font-size: 22px; }
