@@ -118,7 +118,7 @@ export const FootPanel: React.FC<FootPanelProps> = ({
         {!open && isRain && onlyRaining && (
           <button type="button" onClick={onToggleOnlyRaining} className="nv-line" title={T('Quitar el filtro')}>
             <span className="nv-hint flex-1 truncate">{T('Solo: {what}', { what: T('Lloviendo ahora') })}</span>
-            <X className="w-[18px] h-[18px] text-[var(--soft)] shrink-0 mr-[13px]" />
+            <X className="w-4 h-4 text-[var(--soft)] shrink-0 mr-[14px]" />
           </button>
         )}
         {open && station && <StationDetails station={station} currentSensorType={currentSensorType} />}
