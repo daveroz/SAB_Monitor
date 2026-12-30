@@ -1,5 +1,5 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { T } from '../i18n';
 
 interface Props {
@@ -51,7 +51,6 @@ export class ErrorBoundary extends Component<Props, State> {
               </div>
             )}
             <button type="button" onClick={this.handleReset} className="nv-btn nv-rim nv-lit w-full mt-4">
-              <RefreshCw />
               {T('Recargar')}
             </button>
           </div>

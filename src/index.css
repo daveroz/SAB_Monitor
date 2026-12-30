@@ -238,10 +238,10 @@ a:focus-visible,
   .nv-near .nv-label .lucide { display: inline; width: 12px; height: 12px; margin: -2px 6px 0 0; color: var(--accent); }
   .nv-near .nv-fig { font-size: 34px; letter-spacing: -0.02em; white-space: nowrap; }
   .nv-aside { font: 400 14px/1.2 var(--font-sans); color: var(--soft); white-space: nowrap; }
-  .nv-aside.nv-when { flex: none; font-weight: 500; font-size: 12px; color: var(--label); }
+  .nv-aside.nv-when { flex: none; color: var(--label); }
   .nv-aside::first-letter { text-transform: uppercase; }
   .nv-near .nv-cells { display: flex; flex: none; gap: 14px; }
-  .nv-near .nv-cells .nv-label { display: block; font-size: 11px; line-height: 1; letter-spacing: 0.06em; white-space: nowrap; }
+  .nv-near .nv-cells .nv-label { display: block; font-size: 12px; line-height: 1; white-space: nowrap; }
   .nv-near .nv-cells .nv-fig { display: block; margin-top: 4px; font-size: 14px; line-height: 16px; letter-spacing: -0.01em; }
   /* the longest words of rain, on a narrow phone */
   @media (max-width: 379px) {
@@ -289,7 +289,7 @@ a:focus-visible,
     justify-content: center;
     gap: 5px;
     border-radius: 8px;
-    font: 500 12px/1 var(--fig);
+    font: 400 12px/1 var(--font-sans);
     color: var(--soft);
     white-space: nowrap;
     transition: color 480ms ease, background-color 360ms ease;
@@ -297,7 +297,7 @@ a:focus-visible,
   .nv-strip img { width: 13px; height: 13px; }
   .nv-strip button.nv-none { color: var(--ring); }
   .nv-strip button.nv-none img { opacity: 0.45; }
-  .nv-strip button[aria-pressed="true"] { flex: 0 0 auto; padding: 0 10px; background: var(--fill); color: var(--on-fill); }
+  .nv-strip button[aria-pressed="true"] { flex: 0 0 auto; font-weight: 700; padding: 0 10px; background: var(--fill); color: var(--on-fill); }
   .nv-strip button[aria-pressed="true"] img { opacity: 1; }
   /* the longest name fits: beside it the rest are their triangles alone */
   .nv-strip:has([aria-pressed="true"]) button:not([aria-pressed="true"]) { gap: 0; font-size: 0; }
@@ -445,15 +445,14 @@ a:focus-visible,
     white-space: nowrap;
   }
 
-  /* ---------------------------------------------------------------- text: capitals act, sentences read */
+  /* ---------------------------------------------------------------- text: capitals name a fixed part of the app and stand on every button, all that's read is a sentence;
+     bold marks titles, sections, buttons and what's chosen (Nova's docs/03) */
   .nv-kicker {
-    font: 500 12px/1.2 var(--font-sans);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 400 14px/1.2 var(--font-sans);
     color: var(--label);
     margin: 0;
   }
-  /* a dialog's title: the one bold heading */
+  /* a dialog's title */
   .nv-title {
     font: 700 22px/1 var(--font-sans);
     letter-spacing: 0.04em;
@@ -466,9 +465,9 @@ a:focus-visible,
     color: var(--soft);
     margin: 0;
   }
-  /* a section's title names a block, so it is medium, not bold */
+  /* a section's title, bold as a page's */
   .nv-section {
-    font: 500 12px/1 var(--font-sans);
+    font: 700 12px/1 var(--font-sans);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--soft);
@@ -480,9 +479,7 @@ a:focus-visible,
     margin: 0;
   }
   .nv-label {
-    font: 500 12px/1.2 var(--font-sans);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 400 14px/1.2 var(--font-sans);
     color: var(--label);
   }
   /* figures: the display cut, medium, tabular */
@@ -624,11 +621,12 @@ a:focus-visible,
     background: none;
     color: var(--label);
     cursor: pointer;
-    font: 500 14px/1.15 var(--font-sans);
+    font: 400 14px/1.15 var(--font-sans);
     white-space: nowrap;
     transition: color 480ms ease, background-color 360ms ease;
   }
   .nv-seg button[aria-pressed="true"] {
+    font-weight: 700;
     color: var(--ink);
   }
   /* on a panel the ground is a step lighter, so it shows */
@@ -650,7 +648,7 @@ a:focus-visible,
   /* both halves are 80 wide, the second lying over half of the first: as the piece slides 40 the second follows it, and only
      transforms and opacity change, so it stays smooth while the radar loads */
   .nv-seg.nv-short > i { width: 80px; background: var(--fill); transform: translateX(calc(var(--at) * 40px)); }
-  .nv-seg.nv-short button { flex: none; width: 80px; justify-content: flex-start; padding: 0 0 0 12px; font-family: var(--fig);
+  .nv-seg.nv-short button { flex: none; width: 80px; justify-content: flex-start; padding: 0 0 0 12px;
     transition: color 480ms ease, transform var(--slide) var(--ease); }
   .nv-seg.nv-short button + button { margin-left: -40px; }
   .nv-seg.nv-short button + button:not([aria-pressed="true"]) { transform: translateX(40px); }
@@ -698,7 +696,7 @@ a:focus-visible,
   }
 
   /* ---------------------------------------------------------------- the tab bar */
-  /* The cards' near-black, no line; the open tab in chestnut, at the same weight; a light glides along the top to it. */
+  /* The cards' near-black, no line; the open tab in chestnut and bold; a light glides along the top to it. */
   .nv-tabbar {
     position: relative;
     display: flex;
@@ -727,6 +725,7 @@ a:focus-visible,
     height: 22px;
   }
   .nv-tabbar button[aria-selected="true"] {
+    font-weight: 700;
     color: var(--accent);
   }
   .nv-glide {
