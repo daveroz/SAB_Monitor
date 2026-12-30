@@ -65,7 +65,7 @@ jobs:
           KEY: ${{ secrets.FUTURA100_KEY }}
         run: |
           dir="${{ env.APP_DIR }}/public/fonts"
-          files="futura100-text-400.woff2 futura100-text-500.woff2 futura100-700.woff2 futura100-figures-500.woff2"
+          files="futura100-text-400.woff2 futura100-text-500.woff2 futura100-text-600.woff2 futura100-text-700.woff2 futura100-figures-500.woff2"
           fallback() { :; }
           if [ -z "$KEY" ]; then
             echo "::warning::The FUTURA100_KEY secret isn't set, so this APK shows Jost instead of Futura 100."
