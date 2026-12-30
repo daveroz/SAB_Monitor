@@ -113,11 +113,11 @@ SAB Monitor to "no restrictions" / allow autostart there if the notification sti
 
 ## The app icon
 
-A weather radar, its beam solid from the middle to the rim, in the app's chestnut light on its black, the city's avenues
-faint behind (since 5.0): the same family as Budgetwise's, the trip planner's and Worldly's. `scripts/icon.py` draws it (numpy,
-Pillow and shapely) and writes the adaptive icon's layers, its themed (monochrome) version and the older launchers' icons into
+A weather radar, since 5.5: see-through rings on the app's dark teal, a white beam from the middle to the rim and one rose
+echo, exactly centred; the same family as Budgetwise's, the trip planner's and Worldly's. `scripts/icon.cjs` draws it
+(Playwright and its Chromium) and writes the adaptive icon's layers, its themed (monochrome) version and the older launchers' icons into
 `assets/android-icons/` (which `scripts/android-setup.sh` copies into the Android project), and the web app's icons
-into `public/`. Run `python3 scripts/icon.py` from the repository root after changing it.
+into `public/`. Run `node scripts/icon.cjs` from the repository root after changing it.
 
 The version (`package.json`) becomes the Android app's version name and code.
 

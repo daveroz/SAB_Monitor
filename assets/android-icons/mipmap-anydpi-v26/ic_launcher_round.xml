@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The app's icon, a weather radar, drawn by scripts/icon.py: its mark, the app's ground behind it, and its silhouette for
+<!-- The app's icon, a weather radar, drawn by scripts/icon.cjs: its mark, the app's ground behind it, and its silhouette for
      themed icons. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@mipmap/ic_launcher_background" />
