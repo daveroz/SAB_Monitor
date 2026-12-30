@@ -46,6 +46,8 @@ the tabs), a switch in a card 6 round. The type is set to the pixel: `MainActivi
   phone's status bar (`MainActivity.java` tells the page how tall that is). Esri's dark tiles go through one curve
   (`NIGHT` in `SABMap.tsx`): a deep grey, a step lighter than the cards on it, the city a step lighter, its real streets a faint
   grey, so nothing on it competes with the stations. Names of places and streets come in only up close (from zoom 14).
+  Under the clock the map melts (`Melt.tsx`, since 5.6; Nova's): in a strip that ends 22 px under the status bar its streets stretch
+  toward the top edge and run together, easing in from nothing, and the shade takes them into the dark.
 - **No page has a title.** Right under the clock, one plain card (`NearCard.tsx`): the station nearest to you (tap it to open it;
   without your location, to find it), when the data came, and beside it the city's average, lowest and highest, or for rain how many
   stations have rain and today's most.
