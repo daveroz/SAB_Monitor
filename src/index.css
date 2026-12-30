@@ -217,6 +217,8 @@ a:focus-visible,
 
   /* ---------------------------------------------------------------- over the map */
   /* the map is the page's picture, from the very top of the screen; a shade keeps the phone's clock readable on it */
+  .nv-melt { position: absolute; z-index: 10; left: 0; right: 0; top: 0; height: calc(var(--inset-top) + 22px); pointer-events: none; } /* Melt.tsx */
+  .nv-melt i { position: absolute; inset: 0; }
   .nv-shade {
     height: calc(var(--inset-top) + 96px);
     pointer-events: none;

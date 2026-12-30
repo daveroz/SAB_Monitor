@@ -1,3 +1,4 @@
+import { Melt } from './Melt';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import L from 'leaflet';
 import {
@@ -903,6 +904,7 @@ export const SABMap: React.FC<SABMapProps> = ({
         className="w-full h-full z-0 outline-none focus:outline-none focus:ring-0 select-none"
         aria-label={T('Mapa de Bogotá')}
       />
+      <Melt />
       <div className="nv-shade absolute top-0 left-0 right-0 z-10" aria-hidden="true" />
 
       {/* The map's buttons: a column of discs on the ground at the right, lit while their panel is open or while
