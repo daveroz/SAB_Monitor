@@ -37,7 +37,8 @@ IDIGER's shape and ranges, lit at the foot, in Nova's families) keep their colou
 and humidity is chestnut.
 
 One curve, 12 px, for every shape that stands on its own, 8 inside a switch; pills and discs for buttons. Type is Futura 100 in
-its four cuts, in Nova's seven sizes (44, 34, 22, 16, 14, 12, 11).
+its four cuts, in Nova's seven sizes (44, 34, 22, 16, 14, 12, 11). Since 5.7 capitals are for titles, tabs and buttons, and sentences for all
+that's read; bold is for titles, buttons and what's chosen. A button is words or an icon, never both.
 
 Since 5.2 its measures are Budgetwise's: 16 inside every card, 4 from a label to its figure, 12 between two things, icons 16 (22 in
 the tabs), a switch in a card 6 round. The type is set to the pixel: `MainActivity.java` keeps the phone's own font size out of it.
