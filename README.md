@@ -76,8 +76,8 @@ phone's setting). Every chart starts with Nova's brief flash, at its speed. With
   assembling, a line being drawn), `Segmented.tsx` (the switch: tap or swipe), `Chart.tsx` (the columns and the line;
   the readings behind them are sorted in `src/utils/history.ts`).
 - `assets/android-native/FeelPlugin.java`: the tick, through Android's haptic feedback.
-- `public/fonts/`: Futura 100 (Text Book, Text Medium, Bold, Medium), never in the repository: it's a licensed face,
-  so `.github/futura100.tar.enc` holds the four cuts locked with AES-256 (the same web cuts as Budgetwise's) and the
+- `public/fonts/`: Futura 100 (Text Book, Medium, Demibold and Bold, Medium for figures), never in the repository: it's a licensed face,
+  so `.github/futura100.tar.enc` holds the five cuts locked with AES-256 (the same web cuts as Budgetwise's) and the
   APK build unlocks them here with the `FUTURA100_KEY` secret, the same one the other Nova apps use. Without them (a
   local build, a build without the secret) the app shows Jost (`public/fonts/jost/`, an open face drawn after
   Futura).

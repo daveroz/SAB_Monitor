@@ -7,23 +7,26 @@
  * map. 30: a pale spruce, for words and figures only. 10: chestnut, for what's chosen and the main action, and its lighter step,
  * for lines: the open tab, a chart. The stations' triangles are drawn in Nova's families (public/marks).
  * One curve, 12 px, for every shape that stands on its own, 8 inside a switch; pills and discs for buttons. Seven sizes of
- * type: 44, 34, 22, 16, 14, 12 and 11. Futura 100 in its four cuts. Every animation ends within 1.2 s of the touch; buttons
+ * type: 44, 34, 22, 16, 14, 12 and 11. Futura 100 in its five cuts. Every animation ends within 1.2 s of the touch; buttons
  * and switches tick under the finger. The kit's classes are tokens/nova.css's, prefixed nv-.
  */
 
-/* Futura 100: its four cuts in public/fonts/ (licensed, never in the repository: the APK's build unlocks them from
+/* Futura 100: its five cuts in public/fonts/ (licensed, never in the repository: the APK's build unlocks them from
    .github/futura100.tar.enc), otherwise Jost, an open face drawn after Futura. Futura 100 draws larger than Jost at the
    same size, so it is scaled to Jost's capital height: every size here keeps its proportions in either face. */
 @font-face { font-family: "Futura 100"; font-weight: 400; font-style: normal; font-display: block; size-adjust: 92.8%; src: local("Futura 100 Text Book"), local("Futura100-TextBook"), url("/fonts/futura100-text-400.woff2") format("woff2"); }
 @font-face { font-family: "Futura 100"; font-weight: 500; font-style: normal; font-display: block; size-adjust: 92.8%; src: local("Futura 100 Text Medium"), local("Futura100-TextMedium"), url("/fonts/futura100-text-500.woff2") format("woff2"); }
-@font-face { font-family: "Futura 100"; font-weight: 700; font-style: normal; font-display: block; size-adjust: 92.8%; src: local("Futura 100 Bold"), local("Futura100-Bold"), url("/fonts/futura100-700.woff2") format("woff2"); }
+@font-face { font-family: "Futura 100"; font-weight: 600; font-style: normal; font-display: block; size-adjust: 92.8%; src: local("Futura 100 Text Demibold"), local("Futura100Text-Demibold"), local("Futura100-TextDemibold"), url("/fonts/futura100-text-600.woff2") format("woff2"); }
+@font-face { font-family: "Futura 100"; font-weight: 700; font-style: normal; font-display: block; size-adjust: 92.8%; src: local("Futura 100 Text Bold"), local("Futura100Text-Bold"), local("Futura100-TextBold"), url("/fonts/futura100-text-700.woff2") format("woff2"); }
 /* figures in Futura 100 Medium, the display cut, whose numerals are drawn for size */
 @font-face { font-family: "Futura 100 Figures"; font-weight: 500; font-style: normal; font-display: block; size-adjust: 92.8%; src: local("Futura 100 Medium"), local("Futura100-Medium"), url("/fonts/futura100-figures-500.woff2") format("woff2"); }
 @font-face { font-family: "Jost"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/jost/jost-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Jost"; font-weight: 500; font-style: normal; font-display: swap; src: url("/fonts/jost/jost-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/jost/jost-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Jost"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/jost/jost-latin-700-normal.woff2") format("woff2"); }
 
 @theme {
+  --font-weight-bold: 600; /* Demibold; Bold is a button's alone */
   --font-sans: "Futura 100", "Jost", "Futura", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Futura 100 Figures", "Futura 100", "Jost", "Futura", ui-sans-serif, system-ui, sans-serif;
   /* Nova's one curve and its halves; rounded-full stays round (dots, round buttons). */
@@ -297,7 +300,7 @@ a:focus-visible,
   .nv-strip img { width: 13px; height: 13px; }
   .nv-strip button.nv-none { color: var(--ring); }
   .nv-strip button.nv-none img { opacity: 0.45; }
-  .nv-strip button[aria-pressed="true"] { flex: 0 0 auto; font-weight: 700; padding: 0 10px; background: var(--fill); color: var(--on-fill); }
+  .nv-strip button[aria-pressed="true"] { flex: 0 0 auto; font-weight: 600; padding: 0 10px; background: var(--fill); color: var(--on-fill); }
   .nv-strip button[aria-pressed="true"] img { opacity: 1; }
   /* the longest name fits: beside it the rest are their triangles alone */
   .nv-strip:has([aria-pressed="true"]) button:not([aria-pressed="true"]) { gap: 0; font-size: 0; }
@@ -454,7 +457,7 @@ a:focus-visible,
   }
   /* a dialog's title */
   .nv-title {
-    font: 700 22px/1 var(--font-sans);
+    font: 600 22px/1 var(--font-sans);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--ink);
@@ -465,9 +468,9 @@ a:focus-visible,
     color: var(--soft);
     margin: 0;
   }
-  /* a section's title, bold as a page's */
+  /* a section's title, Demibold as a page's */
   .nv-section {
-    font: 700 12px/1 var(--font-sans);
+    font: 600 12px/1 var(--font-sans);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--soft);
@@ -626,7 +629,7 @@ a:focus-visible,
     transition: color 480ms ease, background-color 360ms ease;
   }
   .nv-seg button[aria-pressed="true"] {
-    font-weight: 700;
+    font-weight: 600;
     color: var(--ink);
   }
   /* on a panel the ground is a step lighter, so it shows */
@@ -725,7 +728,7 @@ a:focus-visible,
     height: 22px;
   }
   .nv-tabbar button[aria-selected="true"] {
-    font-weight: 700;
+    font-weight: 600;
     color: var(--accent);
   }
   .nv-glide {
