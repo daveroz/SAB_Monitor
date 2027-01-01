@@ -630,7 +630,7 @@ export const SABMap: React.FC<SABMapProps> = ({
               .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
               .join(' ');
             layer.bindTooltip(
-              `<span class="font-sans font-semibold text-xs text-slate-300 tracking-wide select-none drop-shadow-sm">${formattedName}</span>`,
+              `<span class="font-sans font-normal text-xs text-slate-300 select-none drop-shadow-sm">${formattedName}</span>`,
               {
                 permanent: true,
                 direction: 'center',
@@ -1030,7 +1030,7 @@ export const SABMap: React.FC<SABMapProps> = ({
                 <div className="pt-4">
                   <div className="flex justify-between items-baseline">
                     <span className="nv-label">{T('Opacidad de la nube')}</span>
-                    <span className="nv-fig text-[16px]">{Math.round(radarOpacity * 100)}%</span>
+                    <span className="nv-fig nv-read text-[16px]">{Math.round(radarOpacity * 100)}%</span>
                   </div>
                   <input
                     type="range"

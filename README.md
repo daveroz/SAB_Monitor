@@ -38,7 +38,8 @@ and humidity is chestnut.
 
 One curve, 12 px, for every shape that stands on its own, 8 inside a switch; pills and discs for buttons. Type is Futura 100 in
 its four cuts, in Nova's seven sizes (44, 34, 22, 16, 14, 12, 11). Since 5.7 capitals are for titles, tabs and buttons, and sentences for all
-that's read; bold is for titles, buttons and what's chosen. A button is words or an icon, never both.
+that's read. Book is for what's read, Medium for main figures (22 and up), tags and tabs, Demibold for titles, sections and what's chosen,
+Bold for a button's words. A button is words or an icon, never both.
 
 Since 5.2 its measures are Budgetwise's: 16 inside every card, 4 from a label to its figure, 12 between two things, icons 16 (22 in
 the tabs), a switch in a card 6 round. The type is set to the pixel: `MainActivity.java` keeps the phone's own font size out of it.
@@ -65,15 +66,16 @@ the tabs), a switch in a card 6 round. The type is set to the pixel: `MainActivi
 - The six hours come from the SAB as the station opens (`ServletLecturas`). When it has none or doesn't answer, the card
   says so: nothing is ever drawn that isn't a reading.
 
-Changing tab, a light glides along the tab bar and the card puts itself together: its words light up, its figures come
-into focus, all within 1.2 s of the touch. A round button's
+Changing tab, a light glides along the tab bar and the card puts itself together: its words light up and its figures roll in digit by
+digit, as a car's speed does and as in Bóveda (`Figure.tsx`), all within 1.2 s of the touch. A figure that changes while you watch (each
+minute's readings, another station) rolls from the old one to the new; the digits that stay the same stay still. A round button's
 edge lights once round. Buttons, tabs and switches give a light tick (the phone's own touch feedback, so it follows the
 phone's setting). Every chart starts with Nova's brief flash, at its speed. With "remove animations" on, nothing moves.
 
 - `src/index.css`: Nova's tokens and kit (its `tokens/nova.css`, prefixed `nv-`): cards, dialogs, buttons, readings,
   lists, the switch, the slider, the tab bar; Tailwind's colours and corners mapped to Nova's.
 - `src/nova/`: `motion.js` (Nova's motion, as in Nova_Visuals), `kit.ts` (the tick, the touch's time, the card
-  assembling, a line being drawn), `Segmented.tsx` (the switch: tap or swipe), `Chart.tsx` (the columns and the line;
+  assembling, a line being drawn), `Segmented.tsx` (the switch: tap or swipe), `Figure.tsx` (a figure whose digits roll), `Chart.tsx` (the columns and the line;
   the readings behind them are sorted in `src/utils/history.ts`).
 - `assets/android-native/FeelPlugin.java`: the tick, through Android's haptic feedback.
 - `public/fonts/`: Futura 100 (Text Book, Medium, Demibold and Bold, Medium for figures), never in the repository: it's a licensed face,
