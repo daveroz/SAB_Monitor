@@ -5,6 +5,7 @@ import { SABStats, formatTime24, isCurrentlyRaining } from '../utils/sabLogic';
 import { rainStatusText } from '../utils/rainStatus';
 import { figureOf, named, said } from '../utils/ranges';
 import { assembleHead, touchedAt } from '../nova/kit';
+import { Figure } from '../nova/Figure';
 import { T } from '../i18n';
 
 interface NearCardProps {
@@ -79,15 +80,19 @@ export const NearCard: React.FC<NearCardProps> = ({
           <span className="nv-aside nv-when">{when}</span>
         </span>
         <span>
-          <span className={`nv-fig ${isRain && nearest ? 'nv-word' : ''}`}>
-            {near ?? (isLocatingGps ? T('Ubicando') : T('Ubicar'))}
-            {isRain && nearest && isCurrentlyRaining(nearest) && <span className="nv-dot nv-attention inline-block ml-2.5 align-middle" />}
-          </span>
+          {near != null && !isRain ? (
+            <Figure>{near}</Figure>
+          ) : (
+            <span className="nv-fig nv-word">
+              {near ?? (isLocatingGps ? T('Ubicando') : T('Ubicar'))}
+              {isRain && nearest && isCurrentlyRaining(nearest) && <span className="nv-dot nv-attention inline-block ml-2.5 align-middle" />}
+            </span>
+          )}
           <span className="nv-cells">
             {figures.map(([name, v]) => (
               <span key={name}>
                 <span className="nv-label">{T(name)}</span>
-                <span className="nv-fig">{v}</span>
+                <Figure>{v}</Figure>
               </span>
             ))}
           </span>

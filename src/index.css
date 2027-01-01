@@ -245,7 +245,7 @@ a:focus-visible,
   .nv-aside::first-letter { text-transform: uppercase; }
   .nv-near .nv-cells { display: flex; flex: none; gap: 14px; }
   .nv-near .nv-cells .nv-label { display: block; font-size: 12px; line-height: 1; white-space: nowrap; }
-  .nv-near .nv-cells .nv-fig { display: block; margin-top: 4px; font-size: 14px; line-height: 16px; letter-spacing: -0.01em; }
+  .nv-near .nv-cells .nv-fig { display: block; font-family: var(--font-sans); font-weight: 400; margin-top: 4px; font-size: 14px; line-height: 16px; letter-spacing: -0.01em; }
   /* the longest words of rain, on a narrow phone */
   @media (max-width: 379px) {
     .nv-near .nv-word { font-size: 22px; line-height: 34px; letter-spacing: -0.01em; } /* the card as tall as on the other tabs */
@@ -449,7 +449,7 @@ a:focus-visible,
   }
 
   /* ---------------------------------------------------------------- text: capitals name a fixed part of the app and stand on every button, all that's read is a sentence;
-     bold marks titles, sections, buttons and what's chosen (Nova's docs/03) */
+     Book is read, Medium a main figure (22 and up), a tag and a tab, Demibold a title, a section and what's chosen, Bold a button (Nova's docs/03) */
   .nv-kicker {
     font: 400 14px/1.2 var(--font-sans);
     color: var(--label);
@@ -493,6 +493,19 @@ a:focus-visible,
     letter-spacing: -0.01em;
     color: var(--ink);
   }
+  /* under 22 a figure is read, as a row's value: Book */
+  .nv-fig.nv-read { font-family: var(--font-sans); font-weight: 400; }
+
+  /* digits on their way (nova/motion.js, "numbers that roll"): what the figure says, unseen until they settle, and over it each
+     place's strip, soft at the edges; one that only passes is dim */
+  .rolls { position: relative; display: inline-block; }
+  .rolls .said { -webkit-text-fill-color: transparent; }
+  .rolls .reels { --soft: linear-gradient(transparent calc(50% - 0.61em), #000 calc(50% - 0.43em), #000 calc(50% + 0.43em), transparent calc(50% + 0.6em));
+    position: absolute; top: 0; bottom: -0.22em; left: -0.5em; right: -0.5em; overflow: hidden; pointer-events: none; -webkit-mask-image: var(--soft); mask-image: var(--soft); }
+  .reels > span { position: absolute; top: 0; margin-left: 0.5em; height: calc(100% - 0.22em); }
+  .reels > span > span { display: block; height: 100%; }
+  .reels i { display: block; height: 100%; font-style: normal; white-space: pre; }
+  .reels .by { opacity: 0.4; text-align: center; }
 
   /* ---------------------------------------------------------------- lists */
   .nv-row {
@@ -868,7 +881,7 @@ img.map-tiles-light-minimal {
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
   padding: 3px 8px !important;
 }
 .leaflet-tooltip {
@@ -927,7 +940,7 @@ img.sab-picked,
 }
 .sab-tip .v {
   margin-top: 4px;
-  font: 500 16px/1.2 var(--font-mono);
+  font: 400 16px/1.2 var(--font-sans);
   color: var(--ink);
 }
 

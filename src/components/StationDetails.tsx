@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SensorTypeId, Station } from '../types/sab';
 import { formatReadingDateTime, isCurrentlyRaining } from '../utils/sabLogic';
 import { figureOf, rangeOf } from '../utils/ranges';
 import { fetchStationReadings } from '../services/sabApi';
 import { halfHours, recent, type Moment } from '../utils/history';
 import { Area, Columns, TONE } from '../nova/Chart';
+import { Motion, rollIn, touchedAt } from '../nova/kit';
+import { Figure } from '../nova/Figure';
 import { T } from '../i18n';
 
 interface StationDetailsProps {
@@ -32,6 +34,10 @@ export const StationDetails: React.FC<StationDetailsProps> = ({ station, current
     return () => gone.abort();
   }, [sensor]);
 
+  // its reading rolls in as it opens, beside its chart
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => Motion.at(touchedAt(), () => rollIn(box.current, 160, 740)), [sensor]);
+
   const isTemp = currentSensorType === 1;
   const isRain = currentSensorType === 5;
   const raining = isRain && isCurrentlyRaining(station);
@@ -46,12 +52,12 @@ export const StationDetails: React.FC<StationDetailsProps> = ({ station, current
   ];
 
   return (
-    <div className="nv-block p-4">
+    <div className="nv-block p-4" ref={box}>
       <h2 className="text-[16px] leading-[1.25] text-[var(--ink)]">{station.ESTACION || T('Estación {id}', { id: station.IDESTACION || sensor })}</h2>
       <p className="flex items-baseline gap-2 mt-1">
-        <span className="nv-fig text-[34px] !tracking-[-0.02em]">
+        <Figure className="text-[34px] !tracking-[-0.02em]">
           {figure == null ? '--' : isRain ? figure.toFixed(1) : isTemp ? `${figure.toFixed(1)}°` : `${Math.round(figure)}%`}
-        </span>
+        </Figure>
         <span className="nv-sub">
           {isRain ? `${T('mm hoy')} · ${raining ? T('lloviendo ahora') : T('ahora sin lluvia')}` : range ? T(range.name) : T('Sin lectura')}
           {raining && <span className="nv-dot nv-attention inline-block ml-2 align-middle" />}
@@ -76,7 +82,7 @@ export const StationDetails: React.FC<StationDetailsProps> = ({ station, current
         {facts.map(([name, v]) => (
           <span key={name} className="flex-auto min-w-0">
             <span className="nv-label block truncate">{name}</span>
-            <span className="nv-fig block text-[16px] mt-1 truncate !leading-[1.2]">{v}</span>
+            <span className="nv-fig nv-read block text-[16px] mt-1 truncate !leading-[1.2]">{v}</span>
           </span>
         ))}
       </div>

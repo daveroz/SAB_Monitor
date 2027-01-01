@@ -11,7 +11,8 @@ export type Feel = 'tap' | 'switch' | 'step';
 type Els = Element | Iterable<Element> | null | undefined;
 interface MotionApi {
   at(t: number | undefined, fn: () => void): void;
-  countUp(el: Element, format: (n: number) => string, delay?: number, duration?: number, was?: number): void;
+  /** Rolls a figure to `to` from `was` ('': in from nothing), done `duration` after `delay`; `up` false: it fell. */
+  digits(el: Element, to: string, was: string, delay?: number, duration?: number, up?: boolean): void;
   ring(el: Element): void;
   navigate(sweep: Element | null, glide: Element | null, from: number, to: number, count: number, origin?: number): void;
   wipe(el: Els, delay?: number, duration?: number): void;
@@ -79,14 +80,21 @@ addEventListener('click', (e) => {
   Motion.ring(b);
 }, true);
 
+/** The figures in `box` (Figure.tsx) roll in from nothing, done `duration` after `delay`. */
+export function rollIn(box: Element | null, delay: number, duration: number) {
+  box?.querySelectorAll<HTMLElement>('.nv-fig[data-says]').forEach((f) => Motion.digits(f, f.dataset.says ?? '', '', delay, duration, true));
+}
+
 /**
  * The card over the map puts itself together when a tab opens, timed from the touch on the tab, beside the light along the
- * tab bar: its words light up, its figures come into focus. All settled within 1.2 s of the touch.
+ * tab bar: its words light up, its figures roll in, a word as big as one (the rain's) comes into focus. All settled within 1.2 s of
+ * the touch.
  */
 export function assembleHead(head: Element | null, t?: number) {
   if (!head) return;
   Motion.at(t, () => {
-    Motion.focus(head.querySelectorAll('.nv-fig'), 60, 560);
+    rollIn(head, 300, Motion.SETTLED - 340);
+    Motion.focus(head.querySelectorAll('.nv-word'), 60, 560);
     Motion.light(head.querySelectorAll('.nv-label, .nv-aside'), 140, 60);
   });
 }
